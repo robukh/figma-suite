@@ -78,6 +78,7 @@ figma-suite does not restate the Plugin API. Before any `use_figma` call, load `
 - Setup is done only when `check-contract.mjs --setup --write-state` exits 0: it also requires the workspace files, `DESIGN.md` and `state.json`, and no leftover `design-rules.md`.
 - Verify a component: paste `scripts/verify-component.js` into `use_figma` ([component-contracts.md](reference/component-contracts.md#verification)).
 - Scan a screen for slop: paste `scripts/slop-scan.min.js` into `use_figma` ([design-screen.md](workflows/design-screen.md)).
+- Compare a build to its frame: `node "<skill-dir>/scripts/compare.mjs" <figma.png> <app.png> --width <frame pt width> [--mask-top N] [--mask-bottom N] [--out DIR] [--json]` — per band: how far it moved (`shift`) and what still differs (`mismatch`). Exit 1 = over a bar, or a gap that grew. Trust it over eyeballing a screenshot.
 
 ## Workspace and discovery
 

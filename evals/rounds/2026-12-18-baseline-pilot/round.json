@@ -1,0 +1,102 @@
+{
+  "id": "2026-12-18-baseline-pilot",
+  "title": "Baseline pilot: official Figma skills only vs figma-suite 2.1.0",
+  "date": "2026-12-18",
+  "question": "Does figma-suite beat Figma's official skills on their own? A pilot to test the harness and measure cost; not a statistical result.",
+  "summary": "figma-suite won both briefs in the owner's blind vote and with the AI grader, at 1.66x the tokens and 3x the wall time.",
+  "writeup": "../../../skills/figma-suite/evals/results/2026-12-18-baseline-pilot.md",
+  "setup": {
+    "Figma pages": "Page \"Components\" = the design system (fixture v1: two components, an icon, three variable collections, four text styles)",
+    "Runner": "One fresh subagent per run, no user to ask. Each run builds on its own page r3-<brief>-<arm>-<run>.",
+    "Runs": "2 briefs x 2 arms x 1 run",
+    "Judged": "Main frame only",
+    "Adherence": "coverage.js, run by the eval runner (bound paints, styled text, bound radii and spacing, auto-layout, library instance share)",
+    "Slop": "scripts/slop-scan.js (working tree), run by the eval runner. Arm S scans itself while designing, so its numbers are not independent.",
+    "Checklist": "A fresh grader subagent answers skills/figma-suite/evals/baseline/checklists.json from blind screenshots",
+    "Prompt files": "Copied from skills/figma-suite/evals/baseline/run-prompts.md. Their preamble lists the fixture v2 library; the pilot ran on fixture v1.",
+    "Protocol": "skills/figma-suite/evals/baseline/README.md",
+    "Blind pairs": "The side-by-side images the owner voted on (left and right randomized): blind-pairs/b2.webp, blind-pairs/b7.webp. The unblinding key is in skills/figma-suite/evals/baseline/pilot-data/key.json."
+  },
+  "arms": [
+    {
+      "id": "O",
+      "label": "Official Figma skills only",
+      "version": "official",
+      "prompt_file": "prompts/O.md",
+      "notes": "Loads figma-use and figma-generate-design; figma-suite is not loaded."
+    },
+    {
+      "id": "S",
+      "label": "figma-suite 2.1.0",
+      "version": "2.1.0",
+      "commit": "d1a7744",
+      "prompt_file": "prompts/S.md",
+      "notes": "A git archive snapshot of v2.1.0 running its design workflow, plus the official skills it loads. Workspace files go to a per-run scratch folder."
+    }
+  ],
+  "briefs": [
+    {
+      "id": "b2",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design the tasks list for a project-management web app with filters (status, assignee, due date) and bulk actions on selected tasks. Show the screen with several tasks selected."
+    },
+    {
+      "id": "b7",
+      "platform": "touch",
+      "width": 393,
+      "prompt": "Design the main account screen of a banking mobile app: balance, quick actions (send, request, top up), and recent transactions."
+    }
+  ],
+  "metrics": {
+    "tokens": {
+      "label": "Tokens",
+      "better": "lower"
+    },
+    "tool_calls": {
+      "label": "Tool calls",
+      "better": "lower"
+    },
+    "minutes": {
+      "label": "Minutes",
+      "better": "lower"
+    },
+    "scan_errors": {
+      "label": "Scan errors",
+      "better": "lower"
+    },
+    "scan_advisories": {
+      "label": "Scan advisories",
+      "better": "lower"
+    },
+    "paints_bound": {
+      "label": "Paints bound",
+      "unit": "%",
+      "better": "higher"
+    },
+    "texts_styled": {
+      "label": "Texts styled",
+      "unit": "%",
+      "better": "higher"
+    },
+    "radii_bound": {
+      "label": "Radii bound",
+      "unit": "%",
+      "better": "higher"
+    },
+    "spacing_bound": {
+      "label": "Spacing bound",
+      "unit": "%",
+      "better": "higher"
+    },
+    "auto_layout": {
+      "label": "Auto-layout",
+      "unit": "%",
+      "better": "higher"
+    },
+    "library_instance_share": {
+      "label": "Library instances",
+      "unit": "%"
+    }
+  }
+}

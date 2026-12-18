@@ -138,9 +138,12 @@ const seen = new Map();
 for (const t of texts) { const k = t.characters.trim().toLowerCase(); if (k.length >= 12 && !(t.parent && isButton(t.parent))) seen.set(k, [...(seen.get(k) || []), t]); }
 const repeated = [...seen].filter(([, list]) => list.length >= 3);
 if (repeated.length) add("S04", "advisory", repeated[0][1][0], `${repeated.length} text string(s) repeat 3+ times: ${repeated.slice(0, 4).map(([k, l]) => `"${k.slice(0, 28)}" x${l.length}`).join(", ")}; fine for names and data shown in several places, delete if it is boilerplate (units, captions)`, "C03");
+// tiles sit side by side in a row or grid; rows of a table or list stack vertically and are row-shaped
+const sideBySide = (p, kids) => p.layoutMode === "HORIZONTAL" || p.layoutMode === "GRID" || p.layoutWrap === "WRAP" ||
+  ((!p.layoutMode || p.layoutMode === "NONE") && new Set(kids.map((c) => Math.round((c.x || 0) / 8))).size >= 2);
 for (const p of all.filter((n) => "children" in n && visible(n))) {
-  const kids = p.children.filter((c) => visible(c) && ["FRAME", "INSTANCE"].includes(c.type));
-  if (kids.length < 3) continue;
+  const kids = p.children.filter((c) => visible(c) && ["FRAME", "INSTANCE"].includes(c.type) && (c.width || 0) < 4 * (c.height || 1));
+  if (kids.length < 3 || !sideBySide(p, kids)) continue;
   const sig = (c) => `${c.type}|${Math.round(c.width / 8)}|${Math.round(c.height / 8)}|${(c.findAll?.((x) => x.type === "TEXT") || []).length}|${(c.findAll?.(isIconLike) || []).length > 0}`;
   const groups = new Map();
   for (const c of kids) groups.set(sig(c), [...(groups.get(sig(c)) || []), c]);

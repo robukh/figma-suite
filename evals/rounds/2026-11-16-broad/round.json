@@ -1,0 +1,131 @@
+{
+  "id": "2026-11-16-broad",
+  "title": "Broad run: v1.4.0 vs v2.0.0-rc1, then relaxed v2",
+  "date": "2026-11-16",
+  "question": "Is the v2 design workflow better than v1.4.0 across ten varied briefs? Round 1 compared v2.0.0-rc1 with v1.4.0. Round 2 compared the relaxed v2 (rewritten after round 1) with v1.4.0 on the same briefs.",
+  "summary": "v2.0.0-rc1 lost: human 2-7, individual AI judge votes 3-16. It cut platform chrome and icons and left screens sparse. Relaxed v2 won: human 9-1, individual AI judge votes 14-6. It became 2.0.0.",
+  "writeup": "../../../skills/figma-suite/evals/results/2026-11-16-broad.md",
+  "setup": {
+    "Figma pages": "One page per run named bN-<arm>",
+    "Runner": "One fresh subagent per run with the arm's skill files and no user to answer questions",
+    "Runs": "10 briefs x 3 arms x 1 run (arm A's runs are shared by both rounds)",
+    "Judged": "Main frame only, blind, randomized unlabeled side-by-side screenshots",
+    "AI judges, round 1": "4 blind judges, 5 pairs each: two in normal order, two with left and right swapped. 19 votes; judge 1b never returned its b9 vote. (The write-up says five judges; the transcript shows four.) Prompt: prompts/judge-round1.md",
+    "AI judges, round 2": "4 blind judges (model 'sonnet') in two sets with independent random order; set B flips left and right. 20 votes. Prompt: prompts/judge-round2.md",
+    "Human judge": "The project owner, blind, in a voting page. The per-brief pair key for round 2 was rebuilt from a printed result object, not from the key file.",
+    "Scans": "Round 1: two read-only scan runners ran slop-scan.js on all 20 main frames (scan metrics on arms A and B). Round 2: no independent scan; C's numbers in the notes are its own.",
+    "Usage": "Tokens, tool calls and minutes per run from the task notifications. For a resumed run, the last notification.",
+    "Source": "Recovered on 2026-12-18 from the 2026-11-16 session transcript; summary in skills/figma-suite/evals/results/2026-11-16-broad.md",
+    "Fixture": "Thin library: two components, no icons, no display type, no spacing above 16"
+  },
+  "arms": [
+    {
+      "id": "A",
+      "label": "figma-suite 1.4.0",
+      "version": "1.4.0",
+      "commit": "v1.4.0",
+      "notes": "Mean per run: 174k tokens, 33 tool calls, 4.5 min.",
+      "prompt_file": "prompts/A.md"
+    },
+    {
+      "id": "B",
+      "label": "figma-suite 2.0.0-rc1",
+      "version": "2.0.0-rc1",
+      "commit": "v2.0.0-rc1",
+      "notes": "Round 1. Mean per run: 232k tokens, 57 tool calls, 10.5 min; critic scores 13 to 17 of 20.",
+      "prompt_file": "prompts/B.md"
+    },
+    {
+      "id": "C",
+      "label": "relaxed v2 (became 2.0.0)",
+      "version": "2.0.0-relaxed",
+      "commit": "fac438a",
+      "notes": "Round 2: completeness before restraint, platform chrome and icons allowed. Mean per run: 234k tokens, 53 tool calls, 10.9 min. Commit fac438a was local-only and no longer exists: it was lost in a git cleanup on 2026-12-18. Its changes are part of the 2.0.0 release (abcbc87).",
+      "prompt_file": "prompts/C.md"
+    }
+  ],
+  "briefs": [
+    {
+      "id": "b1",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a project overview dashboard for a project-management web app (desktop, 1440 wide): active projects with progress, tasks due this week, and recent team activity."
+    },
+    {
+      "id": "b2",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a tasks list page (desktop, 1440 wide): a table of tasks with title, assignee, status, due date and priority, with the ability to filter and to act on several selected tasks at once."
+    },
+    {
+      "id": "b3",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a billing and subscription page (desktop, 1440 wide): current plan and usage, payment method, and invoice history, with a way to change plan."
+    },
+    {
+      "id": "b4",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design the first-run empty state for a new workspace in a project-management web app (desktop, 1440 wide): the user has no projects yet and should be guided to create one and invite teammates."
+    },
+    {
+      "id": "b5",
+      "platform": "mobile",
+      "width": 393,
+      "prompt": "Design the home screen of a mobile fitness app (393 wide, 852 tall): today's planned workout with a way to start it, this week's streak and activity, and a short recent-workouts list."
+    },
+    {
+      "id": "b6",
+      "platform": "mobile",
+      "width": 393,
+      "prompt": "Design a restaurant detail screen for a mobile food-delivery app (393 wide, 852 tall): restaurant name, rating, delivery time and fee, a menu grouped by category with the ability to add items, and a persistent view-cart action."
+    },
+    {
+      "id": "b7",
+      "platform": "mobile",
+      "width": 393,
+      "prompt": "Design the main account screen of a mobile banking app (393 wide, 852 tall): current balance, quick actions for sending and requesting money, and recent transactions grouped by day."
+    },
+    {
+      "id": "b8",
+      "platform": "mobile",
+      "width": 393,
+      "prompt": "Design a now-playing screen for a mobile music app (393 wide, 852 tall): artwork, track and artist, playback progress and controls, and access to the up-next queue."
+    },
+    {
+      "id": "b9",
+      "platform": "tablet",
+      "width": 820,
+      "prompt": "Design a flight search results screen for a tablet travel app (820 wide, 1180 tall): the route and dates at the top, filters, and a list of flight options with price, times, duration and stops."
+    },
+    {
+      "id": "b10",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design the landing page for a SaaS product called Tallyfox, an invoicing tool for freelancers (desktop, 1440 wide): a hero with the main call to action, what the product does, pricing for three plans, and a closing call to action."
+    }
+  ],
+  "metrics": {
+    "tokens": {
+      "label": "Tokens",
+      "better": "lower"
+    },
+    "tool_calls": {
+      "label": "Tool calls",
+      "better": "lower"
+    },
+    "minutes": {
+      "label": "Minutes",
+      "better": "lower"
+    },
+    "scan_errors": {
+      "label": "Scan errors (independent)",
+      "better": "lower"
+    },
+    "scan_advisories": {
+      "label": "Scan advisories (independent)",
+      "better": "lower"
+    }
+  }
+}

@@ -153,6 +153,17 @@ const expect = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${labe
   const rr = (await run(rep)).findings.filter((f) => f.id === "S04");
   expect("repeated boilerplate gives one S04 advisory", rr.length === 1 && rr[0].level === "advisory" && /per seat/.test(rr[0].message) && !/download/.test(rr[0].message));
 
+  // identical tiles: a row of feature tiles is flagged, the rows of a table or list are not
+  const tile = (i) => node("FRAME", { name: `Feature ${i}`, width: 240, height: 160, x: i * 256 }, [node("VECTOR", { name: "icon/star", width: 24, height: 24 }), text(`Feature ${i}`, 16), text("Short supporting line", 14)]);
+  const tileRow = node("FRAME", { name: "Features", layoutMode: "HORIZONTAL", width: 800, height: 160, fills: white }, [tile(1), tile(2), tile(3)]);
+  const taskRow = (i) => node("FRAME", { name: `Row ${i}`, width: 1200, height: 48, y: i * 48 }, [node("VECTOR", { name: "icon/check", width: 16, height: 16 }), text(`Task ${i}`, 14), text("Dec 19", 14)]);
+  const table = stack([taskRow(1), taskRow(2), taskRow(3), taskRow(4)], { name: "Tasks table", width: 1200, height: 240 });
+  const tiles = stack([tileRow, table], { name: "Tiles check", width: 1240, height: 480 });
+  page([tiles]);
+  const tr = (await run(tiles)).findings.filter((f) => f.id === "S04" && /tiles/.test(f.message));
+  expect("a row of identical feature tiles gives an S04 advisory", tr.length === 1 && tr[0].node === tileRow.id);
+  expect("table rows are not identical tiles (S04)", !tr.some((f) => f.node === table.id));
+
   // spacing
   const nudge = stack([text("Row", 14)], { name: "Row", paddingTop: 2, paddingBottom: 2, paddingLeft: 16, paddingRight: 16 });
   const statusBar = stack([text("9:41", 14)], { name: "Status bar", paddingLeft: 7, paddingRight: 7, paddingTop: 16, paddingBottom: 16 });

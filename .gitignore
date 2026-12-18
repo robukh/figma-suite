@@ -1,0 +1,5 @@
+evals/report/
+# Figma file keys and frame ids stay on this machine. The repo never links to Figma.
+**/figma.local.json
+# Local notes, not published.
+docs/

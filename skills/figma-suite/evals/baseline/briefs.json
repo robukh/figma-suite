@@ -1,0 +1,90 @@
+{
+  "note": "Round 3 (baseline, 2026-12-18): figma-suite v2.1.0 (commit d1a7744) vs official Figma skills only. Brief texts were rewritten from the 2026-11-16 table (the original wording was not kept), so per-brief results are not comparable with rounds 1-2. The pilot ran on fixture v1; the full matrix runs on fixture v2 (see fixture.md).",
+  "fileKey": "<figma-file-key>: read it from figma.local.json in this folder (git-ignored)",
+  "pagePattern": "r3-<brief>-<arm>-<run>",
+  "arms": {
+    "O": "official Figma skills only (figma-use, figma-generate-design); figma-suite not loaded",
+    "S": "figma-suite v2.1.0 snapshot (git archive d1a7744) plus the official skills it loads"
+  },
+  "briefs": [
+    {
+      "id": "b1",
+      "platform": "desktop",
+      "width": 1440,
+      "brief": "Design a project overview dashboard for a project-management web app: project health, progress against milestones, open tasks by assignee, and recent activity."
+    },
+    {
+      "id": "b2",
+      "platform": "desktop",
+      "width": 1440,
+      "brief": "Design the tasks list for a project-management web app with filters (status, assignee, due date) and bulk actions on selected tasks. Show the screen with several tasks selected."
+    },
+    {
+      "id": "b3",
+      "platform": "desktop",
+      "width": 1440,
+      "brief": "Design a billing and subscription page for a SaaS app: current plan, usage against plan limits, payment method, and invoice history."
+    },
+    {
+      "id": "b4",
+      "platform": "desktop",
+      "width": 1440,
+      "brief": "Design the first-run empty state for a new workspace in a project-management web app, guiding the user to create their first project or import one."
+    },
+    {
+      "id": "b5",
+      "platform": "touch",
+      "width": 393,
+      "brief": "Design the home screen of a fitness mobile app: today's activity, this week's progress, and the next scheduled workout."
+    },
+    {
+      "id": "b6",
+      "platform": "touch",
+      "width": 393,
+      "brief": "Design a restaurant detail screen for a food-delivery mobile app: restaurant info, delivery time and fee, menu categories, dishes, and the cart with two items in it."
+    },
+    {
+      "id": "b7",
+      "platform": "touch",
+      "width": 393,
+      "brief": "Design the main account screen of a banking mobile app: balance, quick actions (send, request, top up), and recent transactions."
+    },
+    {
+      "id": "b8",
+      "platform": "touch",
+      "width": 393,
+      "brief": "Design the now-playing screen of a music mobile app: artwork, track info, playback controls, progress, and what plays next."
+    },
+    {
+      "id": "b9",
+      "platform": "touch",
+      "width": 820,
+      "brief": "Design flight search results for a travel tablet app (820 wide): the search summary, filters and sort, and a list of flight options with price, times, stops and airline."
+    },
+    {
+      "id": "b10",
+      "platform": "desktop",
+      "width": 1440,
+      "brief": "Design a marketing landing page for Tallyfox, a time-tracking tool for freelancers: hero, key benefits, how it works, pricing, and a final call to action."
+    }
+  ],
+  "pilot": [
+    [
+      "b2",
+      "O"
+    ],
+    [
+      "b2",
+      "S"
+    ],
+    [
+      "b7",
+      "O"
+    ],
+    [
+      "b7",
+      "S"
+    ]
+  ],
+  "fixture": "v2 (fixture.md)"
+}

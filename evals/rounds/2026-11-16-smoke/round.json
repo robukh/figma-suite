@@ -1,0 +1,39 @@
+{
+  "id": "2026-11-16-smoke",
+  "title": "Smoke run: v1.4.0 vs v2.0.0 working tree",
+  "date": "2026-11-16",
+  "question": "Do the v2 scripts work on real Figma data, and how does one v2 screen compare with v1.4.0? One brief, one run per arm; not a statistical result.",
+  "summary": "v2 gave a more restrained screen with state frames and edge content, at about 1.5x the tokens and 3x the time. The scan barely separated the arms.",
+  "writeup": "../../../skills/figma-suite/evals/results/2026-11-16-smoke.md",
+  "setup": {
+    "Figma pages": "Pages \"Eval A (v1.4.0)\" and \"Eval B (v2)\"",
+    "Fixture": "Primitives / Semantic (Light, Dark) / Spacing variables, four text styles, a Button set, a Card with a Content slot, an icon component",
+    "Runner": "One fresh subagent per arm, no user to answer questions, one after the other",
+    "Judge": "The person who ran it (no blind vote)",
+    "Usage": "Tokens, tool calls and minutes from the task notifications in the session transcript"
+  },
+  "arms": [
+    {
+      "id": "A",
+      "label": "figma-suite 1.4.0",
+      "version": "1.4.0",
+      "commit": "v1.4.0",
+      "prompt_file": "prompts/A.md"
+    },
+    {
+      "id": "B",
+      "label": "figma-suite 2.0.0 (working tree)",
+      "version": "2.0.0-dev",
+      "notes": "The uncommitted v2 working tree before 2.0.0-rc1.",
+      "prompt_file": "prompts/B.md"
+    }
+  ],
+  "briefs": [
+    {
+      "id": "settings",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a team settings page for a project-management web app (desktop, 1440 wide). It needs a members list showing each person's name, role and last active time, a way to invite a new member, and a danger zone with a delete-team action."
+    }
+  ]
+}

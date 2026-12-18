@@ -2,6 +2,26 @@
 
 All notable changes to `figma-suite`.
 
+## Unreleased
+
+### Added
+
+- **Objective build-vs-design diff.** `scripts/compare.mjs <figma.png> <app.png>` scales the app screenshot to the Figma frame's width, aligns each horizontal band vertically, runs a per-pixel YIQ diff with anti-aliasing detection (vendored from pixelmatch 6.0.0, ISC), and reports each band's shift and residual mismatch, the overall mismatch, and the height drift. `--width` normalises both images to the frame's point width. `--mask-top`/`--mask-bottom` exclude the status bar and home indicator. It fails above `--max` (default 3%) overall, above `--max-band` (10%) in any band, or when the shift changes by more than `--max-shift` (4) between neighbouring bands (exit 1); `--json` prints a machine-readable result, and `--out DIR` writes `diff.png` and `side-by-side.png`. Zero dependencies: `lib.mjs` carries a small PNG codec (8-bit gray, gray+alpha, RGB, RGBA; non-interlaced).
+- `evals/fixtures/compare.test.mjs` covers identical images, a recoloured block (fail, located in the right band), a local break under a lenient overall bar, a uniform inset (pass), a gap that grew (fail), masked changes, 2× scaling, height drift, output images, decode errors and every PNG row filter.
+
+### Fixed
+
+- `slop-scan.js` S04 "identical tiles" no longer fires on table rows or list groups. Tiles must sit side by side (a row, grid or wrap), and row-shaped children are skipped. It used to fire on 3 of 4 screens in the baseline pilot.
+
+### Evals
+
+- **Eval log and report.** `evals/` stores every eval round in one plain-file format that any agent or person can write. Each round has `round.json` (question, setup, arms with their figma-suite version and prompt, briefs), `runs.jsonl` (one line per run: screenshot, metrics, checklist), `votes.jsonl` (human and AI judgments) and `shots/`. `node evals/report.mjs` validates it and generates a static HTML report (Tailwind from its CDN, no dependencies), byte-identical for the same input. The report shows each brief's prompt with the arms' screenshots side by side, a scoreboard per round, the configuration, and a head-to-head table by version. Screenshots open in a full-screen viewer, where the arrow keys switch arms. `--check` validates only, `--open` opens the report, and `--serve` serves it on 127.0.0.1 so links work. Figma file keys and frame ids stay out of git: each round's `figma.local.json` is git-ignored, the report adds Figma links only when that file is present, `--public` builds without them, `--check` rejects Figma ids in `runs.jsonl`, and every check scans the files git could commit for a Figma URL or a known file key. The baseline harness reads its fixture key from a git-ignored `evals/baseline/figma.local.json`. Screenshots are stored as lossless WebP, about a third of the PNG size, so the repo stays light for plugin installs. The page follows figma-suite's own craft floor (no pills for metadata, no middle-dot strings, no nested cards, one accent), and tests guard the bans. Recorded so far:
+  - the two 2026-11-16 rounds and the 2026-12-18 pilot, with screenshots exported from the eval Figma file;
+  - for the November rounds, data recovered from that session's transcript: exact brief and run prompts (machine paths replaced with placeholders), per-run tokens, tool calls and minutes, independent round-1 scans, and all 39 individual AI judge votes with reasons. Round 1 had four AI judges, not five as the write-up said; the write-up is corrected.
+
+  Tests: `node evals/test.mjs`.
+- `evals/baseline/`: the round-3 baseline, which compares the official Figma skills alone with figma-suite. It holds the briefs, the checklists, `coverage.js` (design-system adherence counts) and `make-measure.mjs`, which builds one read-only script that measures several frames across pages in a single `use_figma` call. Pilot results are in `evals/results/2026-12-18-baseline-pilot.md`.
+
 ## 2.1.0
 
 Portable OpenCode support.

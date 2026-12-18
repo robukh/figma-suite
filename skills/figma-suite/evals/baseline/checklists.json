@@ -1,0 +1,30 @@
+{
+  "note": "Yes/no items a fresh grader answers from the main-frame screenshot alone. Items 'common' apply to every brief.",
+  "common": [
+    "The frame reads as a finished product screen, not a wireframe or a fragment.",
+    "The platform's navigation chrome is present (web app: navigation shell; mobile: status bar plus a tab bar or nav bar; landing page: nav and footer).",
+    "There is exactly one visually dominant primary action per section or screen.",
+    "All text is legible against its background (no low-contrast text).",
+    "No placeholder copy (Lorem ipsum, 'Title', 'Description', 'John Doe', 'Acme').",
+    "No emoji or text glyphs used as icons.",
+    "No eyebrow or kicker label above a heading.",
+    "No card nested inside another card.",
+    "Content is realistic and the viewport is filled (no large empty region).",
+    "Spacing and alignment look consistent (no obviously misaligned or cramped elements)."
+  ],
+  "b2": [
+    "A list of tasks is visible with several rows.",
+    "A status filter is visible.",
+    "An assignee filter is visible.",
+    "A due-date filter is visible.",
+    "Several tasks are shown as selected.",
+    "Bulk actions for the selected tasks are visible."
+  ],
+  "b7": [
+    "An account balance is visible.",
+    "A Send action is visible.",
+    "A Request action is visible.",
+    "A Top up action is visible.",
+    "A list of recent transactions with several rows is visible."
+  ]
+}

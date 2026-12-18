@@ -94,6 +94,7 @@ The commands and behavior are identical across hosts; only the invocation differ
 | Usage policy, taste, voice, project decisions | `DESIGN.md` (authored) | never overwritten by sync |
 
 - `scripts/check-contract.mjs` validates mappings and DESIGN.md and cross-checks them (every component has a mapping, token references resolve, variants exist, contrast, freshness). Workflows run it for you.
+- `scripts/compare.mjs figma.png app.png [--width W] [--mask-top N] [--mask-bottom N] [--max PCT] [--max-band PCT] [--max-shift N] [--bands N] [--out DIR] [--json]` diffs a Figma frame export against a screenshot of the built app. Both are scaled to `--width` (pass the frame's point width, e.g. 393, so 1x and 2x exports score alike). Each horizontal band is aligned vertically before it is diffed, so the report says how far each part of the screen moved (`shift`) and what still differs after the move (`mismatch`). It fails when the overall mismatch passes `--max` (default 3%), any band passes `--max-band` (10%), or the shift changes between neighbouring bands by more than `--max-shift` (4): a gap that grew or shrank there. A shift every band shares is an inset and passes. `--out` writes `diff.png` and `side-by-side.png`. An implementer or CI gate gets a verdict that does not depend on eyeballing its own screenshot.
 - **DESIGN.md** uses the open format (YAML tokens plus prose) with a `mode` (`operate`, `consumer`, `persuade`, `read`) and a **Project decisions** section where a team earns back an anti-slop default. Derived facts stay `inferred` until confirmed. Template: [design-md-template.md](skills/figma-suite/reference/design-md-template.md).
 - **Anti-slop** is layered: [craft-floor.md](skills/figma-suite/reference/craft-floor.md) is the short list read while drawing, [anti-slop.md](skills/figma-suite/reference/anti-slop.md) the full catalog (rule IDs, ban or default, exceptions), `scripts/slop-scan.min.js` checks about 27 patterns on a frame through `use_figma`, and [critique-rubric.md](skills/figma-suite/reference/critique-rubric.md) drives the fresh-context review.
 - **Components** get TEXT properties with Show toggles, native SLOT or INSTANCE_SWAP regions, bound variables, Text Styles, auto-layout and a verification table. Reasoning: [component-craft.md](skills/figma-suite/reference/component-craft.md).
@@ -107,9 +108,10 @@ skills/figma-suite/
 ├── SKILL.md           router, contract, safety rules (agents start here)
 ├── workflows/         setup, sync, build-library, design-screen, design-md, audit, update-guidelines
 ├── reference/         one topic per file; each workflow names the ones it needs
-├── scripts/           check-contract, discover, slop-scan(.min), verify-component (no dependencies)
+├── scripts/           check-contract, discover, compare, slop-scan(.min), verify-component (no dependencies)
 ├── schema/            JSON Schemas
 └── evals/             deterministic tests, behavior evals, fixtures, recorded results
+evals/                 every eval round as plain files; report.mjs builds the HTML report
 ```
 
 `setup` writes a workspace to `{project}/.figma-suite/` (or `~/.figma-suite/{project}/`): `config.json`, `component-mappings/`, generated notes and `state.json`. Existing `~/.claude/figma-suite/{project}/` workspaces are still discovered and need no migration. `DESIGN.md` lives at the project root.
@@ -118,11 +120,11 @@ Upgrading from 1.x: `setup` migrates `design-rules.md` into `DESIGN.md` (after a
 
 ## Security
 
-The only external runtime dependency is the [official Figma MCP server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) (`https://mcp.figma.com/mcp`), operated by Figma. `use_figma` sends Plugin API code there to run in your authenticated Figma session, limited to files you can edit. The skill never sees or stores credentials. Bundled scripts are local and read-only, except `check-contract.mjs --write-state`, which writes `state.json`. Tools that publish or upload are not pre-approved and prompt every time. Report issues through a private security advisory on this repository.
+The only external runtime dependency is the [official Figma MCP server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) (`https://mcp.figma.com/mcp`), operated by Figma. `use_figma` sends Plugin API code there to run in your authenticated Figma session, limited to files you can edit. The skill never sees or stores credentials. Bundled scripts are local and read-only, except `check-contract.mjs --write-state`, which writes `state.json`, and `compare.mjs --out DIR`, which writes two PNGs into `DIR`. Tools that publish or upload are not pre-approved and prompt every time. Report issues through a private security advisory on this repository.
 
 ## Contributing
 
-Run `node skills/figma-suite/evals/fixtures/contract.test.mjs` (it covers project, host-neutral global and legacy global workspace discovery), `node skills/figma-suite/evals/fixtures/slop-scan.test.mjs` (and again with `SCAN_FILE=slop-scan.min.js`) and `node skills/figma-suite/evals/check-links.mjs`. Maintainers: `plugin.json` sets an explicit `version`, so users only receive a change when that string is bumped (and the release is tagged); a push without a bump changes nothing for them. After editing `slop-scan.js`, rebuild the minified file with `node skills/figma-suite/scripts/build-slop-scan-min.mjs` (needs `bun`).
+Run `node skills/figma-suite/evals/fixtures/contract.test.mjs` (it covers project, host-neutral global and legacy global workspace discovery), `node skills/figma-suite/evals/fixtures/slop-scan.test.mjs` (and again with `SCAN_FILE=slop-scan.min.js`) `node skills/figma-suite/evals/check-links.mjs` and `node evals/test.mjs`. Eval rounds are recorded in [evals/](evals/README.md): `node evals/report.mjs --open` shows every round in the browser, with side-by-side screenshots, prompts, configuration and votes. Maintainers: `plugin.json` sets an explicit `version`, so users only receive a change when that string is bumped (and the release is tagged); a push without a bump changes nothing for them. After editing `slop-scan.js`, rebuild the minified file with `node skills/figma-suite/scripts/build-slop-scan-min.mjs` (needs `bun`).
 
 ## License
 

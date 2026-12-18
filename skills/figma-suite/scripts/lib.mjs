@@ -1,9 +1,10 @@
-// Shared helpers for check-contract.mjs and discover.mjs (no dependencies).
+// Shared helpers for check-contract.mjs, discover.mjs and compare.mjs (no dependencies).
 
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { deflateSync, inflateSync } from "node:zlib";
 
 export const sha = (text) =>
   "sha256:" + createHash("sha256").update(text).digest("hex").slice(0, 16);
@@ -469,4 +470,95 @@ export function setupChecklist(ws, projectRoot) {
     item("legacy-design-rules", !existsSync(join(w, "design-rules.md")), "design-rules.md still present: fold it into DESIGN.md, then rename it to design-rules.md.bak"),
     item("state", !!state && !state.corrupt, state?.corrupt ? "state.json is corrupt" : "state.json missing (written by check-contract --write-state)"),
   ];
+}
+
+// PNG codec for compare.mjs. Images are { width, height, data } with data = RGBA 8-bit, row-major.
+// Decodes 8-bit grayscale, gray+alpha, RGB and RGBA, non-interlaced, all five row filters.
+
+const PNG_SIG = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+const PNG_CHANNELS = { 0: 1, 2: 3, 4: 2, 6: 4 };
+
+export function decodePng(buf) {
+  if (buf.length < 8 || !buf.subarray(0, 8).equals(PNG_SIG)) throw new Error("not a PNG file");
+  let pos = 8;
+  let hdr = null;
+  const idat = [];
+  while (pos + 8 <= buf.length) {
+    const len = buf.readUInt32BE(pos);
+    const kind = buf.toString("latin1", pos + 4, pos + 8);
+    const body = buf.subarray(pos + 8, pos + 8 + len);
+    if (kind === "IHDR") hdr = { width: body.readUInt32BE(0), height: body.readUInt32BE(4), depth: body[8], type: body[9], interlace: body[12] };
+    else if (kind === "IDAT") idat.push(body);
+    else if (kind === "IEND") break;
+    pos += 12 + len;
+  }
+  if (!hdr || !idat.length) throw new Error("corrupt PNG: missing IHDR or IDAT");
+  const { width, height, depth, type, interlace } = hdr;
+  const ch = PNG_CHANNELS[type];
+  if (depth !== 8 || !ch || interlace) {
+    const what = type === 3 ? "palette" : depth !== 8 ? `${depth}-bit` : interlace ? "interlaced" : `colour type ${type}`;
+    throw new Error(`unsupported PNG (${what}): re-export as 8-bit RGBA, non-interlaced`);
+  }
+  const raw = inflateSync(Buffer.concat(idat));
+  const stride = width * ch;
+  if (raw.length < (stride + 1) * height) throw new Error("corrupt PNG: image data is truncated");
+  const px = new Uint8Array(stride * height);
+  const zero = new Uint8Array(stride);
+  for (let y = 0; y < height; y++) {
+    const f = raw[y * (stride + 1)];
+    const line = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
+    const cur = px.subarray(y * stride, (y + 1) * stride); // Uint8Array stores wrap mod 256, as PNG filters require
+    const prev = y ? px.subarray((y - 1) * stride, y * stride) : zero;
+    if (f === 0) cur.set(line);
+    else if (f === 1) for (let x = 0; x < stride; x++) cur[x] = line[x] + (x >= ch ? cur[x - ch] : 0);
+    else if (f === 2) for (let x = 0; x < stride; x++) cur[x] = line[x] + prev[x];
+    else if (f === 3) for (let x = 0; x < stride; x++) cur[x] = line[x] + (((x >= ch ? cur[x - ch] : 0) + prev[x]) >> 1);
+    else if (f === 4) {
+      for (let x = 0; x < stride; x++) {
+        const a = x >= ch ? cur[x - ch] : 0, b = prev[x], c = x >= ch ? prev[x - ch] : 0;
+        const e = a + b - c, pa = Math.abs(e - a), pb = Math.abs(e - b), pc = Math.abs(e - c);
+        cur[x] = line[x] + (pa <= pb && pa <= pc ? a : pb <= pc ? b : c);
+      }
+    } else throw new Error(`corrupt PNG: unknown filter ${f} on row ${y}`);
+  }
+  if (ch === 4) return { width, height, data: px };
+  const data = new Uint8Array(width * height * 4);
+  for (let i = 0, j = 0; i < width * height; i++, j += ch) {
+    const o = i * 4;
+    if (ch <= 2) data[o] = data[o + 1] = data[o + 2] = px[j];
+    else data.set(px.subarray(j, j + 3), o);
+    data[o + 3] = ch === 2 ? px[j + 1] : 255;
+  }
+  return { width, height, data };
+}
+
+const CRC_TABLE = Uint32Array.from({ length: 256 }, (_, n) => {
+  for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
+  return n;
+});
+const crc32 = (bytes) => {
+  let c = -1;
+  for (const b of bytes) c = CRC_TABLE[(c ^ b) & 255] ^ (c >>> 8);
+  return (c ^ -1) >>> 0;
+};
+
+/** RGBA 8-bit, filter 0 on every row. */
+export function encodePng({ width, height, data }) {
+  const stride = width * 4;
+  const raw = Buffer.alloc((stride + 1) * height);
+  for (let y = 0; y < height; y++) raw.set(data.subarray(y * stride, (y + 1) * stride), y * (stride + 1) + 1);
+  const chunk = (kind, body) => {
+    const out = Buffer.alloc(12 + body.length);
+    out.writeUInt32BE(body.length, 0);
+    out.write(kind, 4, "latin1");
+    out.set(body, 8);
+    out.writeUInt32BE(crc32(out.subarray(4, 8 + body.length)), 8 + body.length);
+    return out;
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 6;
+  return Buffer.concat([PNG_SIG, chunk("IHDR", ihdr), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]);
 }

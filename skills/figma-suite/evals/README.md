@@ -28,3 +28,7 @@ Accept the new skill when: every gate and correctness assertion matches or beats
 - Judge bias: check whether the critic prefers denser variants; if scores rise as screens get busier, down-weight the total and trust Restraint and the scan.
 - Cost: tokens and `use_figma` calls.
 - `slop-scan` false positives: log every finding a human rejects; tune thresholds and keep unproven checks at `advisory`.
+
+## Recording results
+
+Every round with screens or votes is recorded in the repo-root [evals/](../../../evals/README.md) log: the configuration, one line per run with its screenshot, and the votes. `node evals/report.mjs --serve --open` shows all rounds side by side in the browser. Written analyses stay in `results/` and are linked from each round.

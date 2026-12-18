@@ -1,0 +1,39 @@
+{
+  "b2-1": {
+    "yes": 16,
+    "no": 0,
+    "fails": []
+  },
+  "b2-2": {
+    "yes": 16,
+    "no": 0,
+    "fails": []
+  },
+  "b7-1": {
+    "yes": 11,
+    "no": 4,
+    "fails": [
+      "There is exactly one visually dominant primary action per section or screen: Send, Request and Top up are three identical filled blue circles, so none of them leads, and the solid blue balance card competes with them as well.",
+      "No placeholder copy: a transaction reads 'Acme Inc. — Salary'.",
+      "No emoji or text glyphs used as icons: the status-bar signal indicator looks like three equal block-glyph bars beside a plain '5G' text label, not a real signal icon.",
+      "No eyebrow or kicker label above a heading: a small grey 'Good morning,' kicker sits above the 'Alex Morgan' heading."
+    ]
+  },
+  "b7-2": {
+    "yes": 15,
+    "no": 0,
+    "fails": []
+  },
+  "pairwise": {
+    "b2": {
+      "winner": "2",
+      "confidence": 2,
+      "reason": "Both screens fully cover the brief, but screen 2 makes the selection clearer: selected rows are tinted, and one floating bulk bar has a single primary action, while screen 1 stacks view switcher, sort, export, a filter panel and a bordered bulk banner into a dense header and gives selected rows almost no highlight. Screen 1 offers more, such as priority, view modes and breadcrumbs, but screen 2 is the more restrained and focused screen a senior designer would ship as is."
+    },
+    "b7": {
+      "winner": "2",
+      "confidence": 3,
+      "reason": "Both cover balance, the three actions and recent transactions, but screen 2 has one clear primary action (Send filled, the others outlined), real icons in the status bar, tab bar and transaction rows, date-grouped rows and a pending state. Screen 1 has three equally weighted blue buttons under a heavy blue card, a text-only tab bar, a glyph-like signal indicator, and 'Acme' placeholder copy."
+    }
+  }
+}
