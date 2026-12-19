@@ -52,3 +52,50 @@ Deviations from the spec:
 - **Extra properties.** Checkbox has a Label property, and Search field has a Default/Focus state.
 - **Raw value.** Badge vertical padding is a raw 2px, because there is no 2px token.
 - **Stroke bindings.** Icon strokes are bound to the text-scoped `color/text-primary`.
+
+## v3 (2026-12-19, before the full baseline matrix)
+
+Why: v2 still left runs to hand-build most of a screen (fields, tabs, tables, lists, navigation), so results measured improvisation more than use of the system. v3 gives each brief real components to pick. It also follows an atoms-plus-slot-containers pattern: every repeating container has a slot that takes any number of atom instances, with preferred values pointing at the atom. The pilot ran on v1, and nothing ran on v2, so the full matrix is the first round on v3.
+
+Built with the official `figma-use` and `figma-generate-library` skills; no AI generation. Every component has a description that says when to use it. The audit after the build found no unbound solid paints and no unstyled text.
+
+| Area | v3 |
+|---|---|
+| Variables | Spacing `space-xs` 4 (GAP); Semantic `color/control-off` (fill; neutral-300 light, neutral-700 dark) for toggle tracks |
+| Icons | 39 more (59 total, 24px, 1.5 stroke, one flattened `Vector`, SCALE constraints, synonym descriptions for search): minus, chevron-left/up, arrow-left/right, arrows-up-down, trash, edit, download, upload, star, heart, clock, map-pin, info, alert-triangle, check-circle, trending-up/down, bar-chart, folder, list, grid, menu, log-out, lock, eye, mail, shopping-bag, plane, repeat, shuffle, volume, external-link, share, flame, activity, image, send. The v1 `icon/plus` stroke is now bound. |
+| Button `1:42` | 24 variants: Type (Primary/Secondary/Ghost/Destructive) × Size (Small 28 / Medium 36 / Large 48) × State (Default/Disabled). Leading and trailing icon booleans plus swaps, both off by default, so existing instances look the same. Secondary gained a 1px border. |
+| Avatar `84:22` | Size=Large 40 |
+| New atoms | Icon button (Type × Size, icon swap), Text field (State Default/Focus/Error/Disabled × Content Placeholder/Filled; label, helper, icons), Select (State Default/Open/Disabled × Content), Toggle, Radio, Chip (Default/Selected, icons), Tab, Segment, Progress bar (Tone × Value 0–100; the fill scales with width), Stat card (Trend Up/Down/Neutral), List item (Leading None/Icon/Avatar × Trailing None/Chevron/Text/Toggle), Table header cell (Text/Number/Checkbox), Table cell (7 types × Default/Selected), Pagination item, Sidebar item, Navigation bar item, Menu item (Default/Selected/Destructive), Alert (Info/Success/Warning/Danger), Divider (Horizontal/Vertical), Quantity stepper, App bar |
+| Slot containers | Tabs (Tabs slot), Segmented control (Segments), Sidebar (Items), Navigation bar (Items, items share width), Menu (Items), List (Items), Table header row and Table row (Cells), Pagination (Pages), Avatar group (Avatars); Card keeps its Content slot |
+
+The page is laid out in rows of sections: Actions, Inputs, Display, Navigation, Data.
+
+Known limits:
+- **Defaults override variant text.** Text and swap property defaults apply to every variant. For example, Menu item Destructive shows "Edit" with a pencil until its Label and icon are set. The descriptions say so.
+- **Raw values.** The toggle knob has a raw drop shadow, and the toggle track has 2px padding, because there is no 2px token.
+- **Swapped icon colors.** Swapping an icon usually keeps the variant's color override, because every icon is one layer named `Vector`. Swapping to the same icon resets it. Check the icon color after a swap.
+
+## v3.1 (2026-12-19, after the Sonnet round)
+
+The 2026-12-19 Sonnet round ran on v3 and found three library bugs. They are fixed here, so rounds on v3.1 are not comparable with that round item by item.
+
+- **Text properties.** On v3, the Button variants other than Medium/Default and several Table cell variants ignored `setProperties`, so agents edited the text layers directly; one run shipped a "Button" label. Fixed:
+    - all 24 Button variants now wire `Label`;
+    - Table cell wires `Text` on its text variants and gains `Name` (Avatar type) and `Number` (Number type) properties;
+    - Avatar Large wires `Initials`;
+    - Stat card gains a `Delta` property;
+    - the Filled variants of Text field and Select now wire `Value`.
+  The only text without a property is Card's slot placeholder.
+- **Contrast.** On v3, Light-mode `color/success`, `color/warning` and `color/danger` used the -600 primitives, about 3.1:1 against their tinted surfaces. They now alias new primitives `green-700` `#15803d`, `amber-700` `#b45309` and `red-700` `#b91c1c`:
+
+  | Text on background | Contrast |
+  |---|---|
+  | success on its tint | 4.79:1 |
+  | warning on its tint | 4.84:1 |
+  | danger on its tint | 5.91:1 |
+  | info on its tint | 5.68:1 |
+  | neutral badge | 4.63:1 |
+  | white on danger | 6.47:1 |
+
+  Dark mode is unchanged.
+- **Editing slot items.** One v3 run could not rename Navigation bar items. The API path works: a test renamed an item, swapped its icon, removed one item and added another. Every slot container's description now says how to edit it.

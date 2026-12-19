@@ -26,5 +26,36 @@
     "A Request action is visible.",
     "A Top up action is visible.",
     "A list of recent transactions with several rows is visible."
+  ],
+  "b1": [
+    "Overall project health is visible (a status or health indicator).",
+    "Progress against milestones is visible (milestones with progress or dates).",
+    "Open tasks broken down by assignee are visible.",
+    "A recent activity feed with several entries is visible."
+  ],
+  "b3": [
+    "The current plan is visible with its name and price.",
+    "Usage against plan limits is visible (used versus limit, e.g. meters).",
+    "A payment method is visible.",
+    "An invoice history with several rows is visible."
+  ],
+  "b5": [
+    "Today's activity is visible (for example steps, calories or active minutes).",
+    "This week's progress is visible.",
+    "The next scheduled workout is visible with its time."
+  ],
+  "b8": [
+    "Album or track artwork is visible.",
+    "The track title and artist are visible.",
+    "Playback controls (previous, play or pause, next) are visible.",
+    "A progress bar with elapsed or remaining time is visible.",
+    "What plays next (an up-next queue) is visible."
+  ],
+  "b10": [
+    "A hero with a headline and a primary call to action is visible.",
+    "A key benefits section is visible.",
+    "A how-it-works section is visible.",
+    "A pricing section with plans and prices is visible.",
+    "A final call to action near the end is visible."
   ]
 }

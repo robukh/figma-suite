@@ -1,5 +1,5 @@
 {
-  "note": "Round 3 (baseline, 2026-12-18): figma-suite v2.1.0 (commit d1a7744) vs official Figma skills only. Brief texts were rewritten from the 2026-11-16 table (the original wording was not kept), so per-brief results are not comparable with rounds 1-2. The pilot ran on fixture v1; the full matrix runs on fixture v2 (see fixture.md).",
+  "note": "Round 3 (baseline, 2026-12-18): figma-suite v2.1.0 (commit d1a7744) vs official Figma skills only. Brief texts were rewritten from the 2026-11-16 table (the original wording was not kept), so per-brief results are not comparable with rounds 1-2. The pilot ran on fixture v1; the full matrix runs on fixture v3.1 (see fixture.md); the 2026-12-19 Sonnet round ran on v3.",
   "fileKey": "<figma-file-key>: read it from figma.local.json in this folder (git-ignored)",
   "pagePattern": "r3-<brief>-<arm>-<run>",
   "arms": {
@@ -86,5 +86,5 @@
       "S"
     ]
   ],
-  "fixture": "v2 (fixture.md)"
+  "fixture": "v3.1 (fixture.md)"
 }

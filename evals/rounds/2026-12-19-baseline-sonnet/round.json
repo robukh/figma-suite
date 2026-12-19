@@ -1,0 +1,123 @@
+{
+  "id": "2026-12-19-baseline-sonnet",
+  "title": "Baseline on Sonnet: official Figma skills only vs figma-suite 2.1.0",
+  "date": "2026-12-19",
+  "question": "On the Sonnet model, does figma-suite beat Figma's official skills on their own? Five new briefs, one run per arm; not a statistical result.",
+  "setup": {
+    "Model": "sonnet for every run subagent, the grader and any measurement subagent",
+    "Fixture": "v3 library on page \"Components\": atoms plus slot containers (Button, Icon button, form controls, Tabs, Segmented control, List, Table rows, Pagination, Sidebar, Navigation bar, Menu, Alert, Stat card, Progress bar, 59 icons). Inventory: skills/figma-suite/evals/baseline/fixture.md",
+    "Runner": "One fresh subagent per run, no user to ask. Each run builds on its own page r3-<brief>-<arm>-1. At most 3 runs at once.",
+    "Runs": "5 briefs x 2 arms x 1 run",
+    "Judged": "Main frame only",
+    "Adherence": "coverage.js via make-measure.mjs, run by the eval runner in one read-only call per brief",
+    "Slop": "scripts/slop-scan.js (working tree), run by the eval runner. Arm S scans itself while designing, so its numbers are not independent.",
+    "Checklist": "A fresh Sonnet grader subagent per brief answers skills/figma-suite/evals/baseline/checklists.json from blind screenshots and gives a pairwise preference",
+    "Prompt files": "Copied from skills/figma-suite/evals/baseline/run-prompts.md (v3 preamble)",
+    "Protocol": "skills/figma-suite/evals/baseline/README.md",
+    "Blind pairs": "Side-by-side images for the owner vote (left and right randomized): blind-pairs/<brief>.webp. The unblinding key is in blind-pairs/key.json; open it only after voting.",
+    "Arm S on Sonnet": "All five S runs loaded SKILL.md, the design-screen workflow and the craft floor, but none ran the slop scan, the fresh-context critic or the DESIGN.md contract check; two ran discover.mjs. So arm S here is mostly figma-suite's instructions, not its checks.",
+    "Fixture bugs found in this round (left unfixed until it ended, so every run saw the same library)": "Button variants other than Medium/Default and the Table cell Text variants ignored their Label/Text property; agents set the text layer directly (b5 arm O shipped a \"Button\" label). Badge Success/Warning labels and the Stat card Up delta measure about 3.1:1 contrast, which shows up as S16 scan errors in runs that used them. Navigation bar default items could not be renamed without editing the slot (b8 arm O kept Home/Activity/Inbox/Profile). All three were fixed after the round in fixture v3.1 (see fixture.md).",
+    "Measurement": "Coverage and slop from make-measure.mjs, one read-only call per brief run by a Sonnet helper; the eval runner re-ran coverage on b3 and b5 and got identical numbers."
+  },
+  "arms": [
+    {
+      "id": "O",
+      "label": "Official Figma skills only",
+      "version": "official",
+      "prompt_file": "prompts/O.md",
+      "notes": "Loads figma-use and figma-generate-design; figma-suite is not loaded."
+    },
+    {
+      "id": "S",
+      "label": "figma-suite 2.1.0",
+      "version": "2.1.0",
+      "commit": "d1a7744",
+      "prompt_file": "prompts/S.md",
+      "notes": "A git archive snapshot of v2.1.0 running its design workflow, plus the official skills it loads. Workspace files go to a per-run scratch folder."
+    }
+  ],
+  "briefs": [
+    {
+      "id": "b1",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a project overview dashboard for a project-management web app: project health, progress against milestones, open tasks by assignee, and recent activity."
+    },
+    {
+      "id": "b3",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a billing and subscription page for a SaaS app: current plan, usage against plan limits, payment method, and invoice history."
+    },
+    {
+      "id": "b5",
+      "platform": "touch",
+      "width": 393,
+      "prompt": "Design the home screen of a fitness mobile app: today's activity, this week's progress, and the next scheduled workout."
+    },
+    {
+      "id": "b8",
+      "platform": "touch",
+      "width": 393,
+      "prompt": "Design the now-playing screen of a music mobile app: artwork, track info, playback controls, progress, and what plays next."
+    },
+    {
+      "id": "b10",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a marketing landing page for Tallyfox, a time-tracking tool for freelancers: hero, key benefits, how it works, pricing, and a final call to action."
+    }
+  ],
+  "metrics": {
+    "tokens": {
+      "label": "Tokens",
+      "better": "lower"
+    },
+    "tool_calls": {
+      "label": "Tool calls",
+      "better": "lower"
+    },
+    "minutes": {
+      "label": "Minutes",
+      "better": "lower"
+    },
+    "scan_errors": {
+      "label": "Scan errors",
+      "better": "lower"
+    },
+    "scan_advisories": {
+      "label": "Scan advisories",
+      "better": "lower"
+    },
+    "paints_bound": {
+      "label": "Paints bound",
+      "unit": "%",
+      "better": "higher"
+    },
+    "texts_styled": {
+      "label": "Texts styled",
+      "unit": "%",
+      "better": "higher"
+    },
+    "radii_bound": {
+      "label": "Radii bound",
+      "unit": "%",
+      "better": "higher"
+    },
+    "spacing_bound": {
+      "label": "Spacing bound",
+      "unit": "%",
+      "better": "higher"
+    },
+    "auto_layout": {
+      "label": "Auto-layout",
+      "unit": "%",
+      "better": "higher"
+    },
+    "library_instance_share": {
+      "label": "Library instances",
+      "unit": "%"
+    }
+  },
+  "summary": "figma-suite won 4 of 5 briefs in the owner's blind vote (official won b3) and 4 of 5 with the AI grader (official won b1), at 1.09x the tokens. The two judges disagreed on b1 and b3. On Sonnet the figma-suite runs skipped most of their own checks."
+}

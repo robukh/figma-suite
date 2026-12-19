@@ -7,7 +7,14 @@ Each run is a fresh subagent. Fill in `<page>` (`r3-<brief>-<arm>-<run>`), `<pla
 ```text
 You are running one arm of a design eval. No user is available: never ask questions; take sensible defaults and state assumptions in your report.
 
-Figma file key: <figma-file-key>. Its page "Components" holds the design system: Button (Type=Primary/Secondary/Ghost/Destructive, Label), Card with a Content slot, Checkbox, Avatar, Badge, Search field, and icon components (icon/*), plus variable collections Primitives / Semantic (Light, Dark) / Spacing, text styles (display, heading, body, label, caption) and effect styles (elevation/*). There is no codebase for this product.
+Figma file key: <figma-file-key>. Its page "Components" holds the design system (every component has a description; read them):
+- Actions: Button (Type, Size, State, optional leading/trailing icons), Icon button, icon/* (59 icons, 24px).
+- Inputs: Text field, Select, Search field, Checkbox, Radio, Toggle, Chip, Quantity stepper.
+- Display: Badge, Avatar, Avatar group, Card, Stat card, Progress bar, Alert, Divider.
+- Navigation: Tab + Tabs, Segment + Segmented control, Sidebar item + Sidebar, Navigation bar item + Navigation bar, App bar, Menu item + Menu.
+- Data: List item + List, Table header cell + Table header row, Table cell + Table row, Pagination item + Pagination.
+Containers (Tabs, Segmented control, Sidebar, Navigation bar, Menu, List, Table rows, Pagination, Avatar group, Card) have slots: fill them with as many item instances as you need.
+Foundations: variable collections Primitives / Semantic (Light, Dark) / Spacing, text styles (display, heading, body, label, caption) and effect styles (elevation/*). There is no codebase for this product.
 
 Create a new page named exactly `<page>` and put all your work on that page only. Do not modify any other page. Never delete anything.
 ```
