@@ -33,7 +33,7 @@ claude plugin marketplace update figma-suite   # refresh the catalog from GitHub
 claude plugin update figma-suite@figma-suite   # install the new version
 ```
 
-Then restart Claude Code, or run `/reload-plugins` in the open session. In the UI: `/plugin` → Installed → figma-suite → Update now. Third-party marketplaces do not auto-update by default; turn it on under `/plugin` → Marketplaces → figma-suite → Enable auto-update. Releases are tagged (`v2.1.0`, …); to stay on one, add the marketplace as `robukh/figma-suite#v2.1.0`.
+Then restart Claude Code, or run `/reload-plugins` in the open session. In the UI: `/plugin` → Installed → figma-suite → Update now. Third-party marketplaces do not auto-update by default; turn it on under `/plugin` → Marketplaces → figma-suite → Enable auto-update. Releases are tagged (`v2.2.0`, …); to stay on one, add the marketplace as `robukh/figma-suite#v2.2.0`.
 
 Only one copy may be installed. A skill folder from `npx skills add` or a manual copy (`~/.claude/skills/figma-suite`, `.claude/skills/figma-suite`) can load instead of the plugin, with the old workflow. If `/figma-suite` behaves like an older version, check the "Base directory for this skill" line in the skill header: it must point into `plugins/cache/figma-suite`. Remove the other copy.
 

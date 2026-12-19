@@ -2,7 +2,9 @@
 
 All notable changes to `figma-suite`.
 
-## Unreleased
+## 2.2.0
+
+An objective build-vs-design diff, a slop-scan fix, and one eval log with a browsable report.
 
 ### Added
 
