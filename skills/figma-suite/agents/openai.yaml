@@ -1,0 +1,13 @@
+# Codex and ChatGPT metadata. Other hosts ignore this file.
+interface:
+  display_name: "Figma Suite"
+  short_description: "Sync code with Figma, design and audit screens"
+  default_prompt: "Use $figma-suite to show the project snapshot and the workflow menu."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "figma"
+      description: "Official Figma MCP server"
+      transport: "streamable_http"
+      url: "https://mcp.figma.com/mcp"

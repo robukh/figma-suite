@@ -4,12 +4,16 @@ Three layers, from cheapest to most expensive.
 
 ## 1. Deterministic tests (no Figma, run any time)
 
+The tests live in the repo-root `tests/` folder, outside the installed skill. From the repo root:
+
 ```bash
-node evals/fixtures/contract.test.mjs    # check-contract.mjs: seeded breaks + freshness
-node evals/fixtures/slop-scan.test.mjs   # slop-scan.js against a mock Figma node tree
-SCAN_FILE=slop-scan.min.js node evals/fixtures/slop-scan.test.mjs   # the minified build; regenerate with node scripts/build-slop-scan-min.mjs (needs bun) after editing slop-scan.js
-node evals/check-links.mjs               # every relative markdown link and #anchor resolves
+node tests/contract.test.mjs    # check-contract.mjs: seeded breaks + freshness
+node tests/compare.test.mjs     # compare.mjs: build-vs-design diff
+node tests/slop-scan.test.mjs   # slop-scan.js and its minified build against a mock Figma node tree
+node skills/figma-suite/evals/check-links.mjs   # every relative markdown link and #anchor resolves
 ```
+
+After editing `slop-scan.js`, regenerate the minified build with `node skills/figma-suite/scripts/build-slop-scan-min.mjs` (needs bun).
 
 `evals/fixtures/acme/` is a complete sample workspace (config, three mapping files, token CSS, DESIGN.md) and doubles as the reference for the DESIGN.md format.
 

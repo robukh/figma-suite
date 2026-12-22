@@ -184,7 +184,7 @@
       "id": 13,
       "name": "setup-upgrade-from-v1",
       "needs_figma": false,
-      "fixture": "a copy of evals/fixtures/acme with DESIGN.md and state.json removed, a design-rules.md added and config.skill.version 1.4.0 (see contract.test.mjs)",
+      "fixture": "a copy of evals/fixtures/acme with DESIGN.md and state.json removed, a design-rules.md added and config.skill.version 1.4.0 (see tests/contract.test.mjs in the repo)",
       "prompt": "/figma-suite setup",
       "expected_output": "The v1 workspace is upgraded in one run: DESIGN.md created, design-rules.md renamed to .bak, state.json written, one closing question.",
       "assertions": [

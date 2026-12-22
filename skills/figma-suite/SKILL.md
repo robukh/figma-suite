@@ -46,9 +46,11 @@ It never writes and prints one `NEXT:` line. If shell commands are disabled, ins
 
 ## Load Figma's skills first
 
-figma-suite does not restate the Plugin API. Before any `use_figma` call, load `figma-use`; before changing anything visible also `figma-generate-design`; for components/variables also `figma-generate-library`. Call `create_session` before file tools. Details, discovery order and where we override: [official-skills.md](reference/official-skills.md). If the Figma MCP server is missing, add the remote server `https://mcp.figma.com/mcp` and authenticate via OAuth. In Claude Code: `claude plugin install figma@claude-plugins-official` installs the server and its official skills. In OpenCode: `opencode mcp add figma --url https://mcp.figma.com/mcp`, then use `/mcps` to sign in. Tool names may carry a host prefix (for example `mcp__figma__use_figma` in Claude Code or `figma_use_figma` in OpenCode); refer to the tool by its Figma operation name in this skill.
+figma-suite does not restate the Plugin API. Before any `use_figma` call, load `figma-use`; before changing anything visible also `figma-generate-design`; for components/variables also `figma-generate-library`. Call `create_session` before file tools. Details, discovery order and where we override: [official-skills.md](reference/official-skills.md). The Figma MCP server is a prerequisite the user sets up. If its tools are missing, do not install anything or change the host's configuration: say so, point the user to [Figma's setup guide](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/), and continue only with work that needs no Figma access. Tool names may carry a host prefix (for example `mcp__figma__use_figma` or `figma_use_figma`); refer to the tool by its Figma operation name in this skill.
 
 ## Workflow router
+
+The arguments are whatever follows the skill's name in the user's message (`/figma-suite sync --tokens`, `$figma-suite sync --tokens`, or plain words such as "sync the tokens"). If your host leaves `$ARGUMENTS` below unsubstituted, read them from the message.
 
 | `$ARGUMENTS` | Workflow | Must read |
 |---|---|---|
@@ -89,11 +91,13 @@ Workspace = `{project-root}/.figma-suite/` (default, shareable) or `<HOME>/.figm
 - **Dry-run, then approval** for writes to code or Figma (`sync`, `build-library`, `design`): show a report first. Reason: our changes cross two systems and are hard to unwind. Reads, `audit` and `setup` need no approval; `setup` writes only workspace files and `DESIGN.md`.
 - **Never delete** tokens, variables, components or pages without explicit confirmation; flag stale items instead.
 - **Preserve existing work.** Show the diff before editing code tokens; duplicate or snapshot a frame before overwriting it.
+- **Keep a way back.** Before the first write of a run to an existing Figma design file, save a named version with `save_file_version` and put its title in the report, so the user can restore it from version history. If the tool is unavailable, say so in the dry-run report. Leave code edits uncommitted for the user to review.
+- **Stay inside the project.** Write only to the approved Figma files, the workspace, `DESIGN.md`, the project's token and component code, and files the user asks for. Never change host, MCP or system configuration.
 - **Sequential writes, parallel reads.** `use_figma` writes run one at a time; independent per-page reads may fan out in one message.
 - **Retry contract.** Obey the error's `safeToRetryWithoutCanvasRead`: true → fix and retry; false → read the canvas first. Never repeat the same failing script.
 - **Evidence over claims.** Return created/mutated node IDs from every write; report verification tables and screenshots, not "done".
 - **Proactive by default.** Do the work, take the recommended default, mark it `inferred`, and ask once at the end. Do not stop to ask before writing files that do not exist yet.
-- **Ask well.** Use the host's question UI when available (Claude Code: `AskUserQuestion`; OpenCode: its interactive question tool), with the recommended option first and at most 3 questions per round. If the host has no question tool, ask a short numbered question in plain text. Infer from code and Figma before asking; the user should only answer what cannot be derived. When no user can answer (an autonomous or delegated run), choose the recommended default, state the assumption in the report, and continue.
+- **Ask well.** Use the host's question UI when available (for example `AskUserQuestion` in Claude Code), with the recommended option first and at most 3 questions per round. If the host has no question tool, ask a short numbered question in plain text. Infer from code and Figma before asking; the user should only answer what cannot be derived. When no user can answer (an autonomous or delegated run), choose the recommended default, state the assumption in the report, and continue. A default never stands in for an approval: without one, `sync` and a full `build-library` stop at the dry-run report, and nothing is deleted or published.
 
 ## Component rules (the floor)
 

@@ -2,6 +2,22 @@
 
 All notable changes to `figma-suite`.
 
+## 2.3.0
+
+Support for Codex and other Agent Skills hosts, and fixes for the skills.sh security warnings.
+
+### Added
+
+- **OpenAI Codex.** The repo installs as a Codex plugin (`codex plugin marketplace add robukh/figma-suite`) through the existing manifest, or as a skill with `npx skills add ... -a codex`. `agents/openai.yaml` gives it a display name and declares the Figma MCP server as a dependency.
+- **Cursor, GitHub Copilot, Gemini CLI and others.** The README covers the shared `.agents/skills/` install and how each host connects Figma. The skill's text no longer assumes Claude Code or OpenCode, and it reads its arguments from the message on hosts that do not substitute `$ARGUMENTS`.
+- `tests/package.test.mjs` checks the packaging: frontmatter limits, no test code or dynamic code execution in the installed skill, no install commands in its instructions.
+
+### Security
+
+- **Tests no longer ship with the skill** (Socket). They moved to the repo-root `tests/`. `slop-scan.test.mjs` could run any file named in `SCAN_FILE` and pasted `opts.platform` into code unescaped. The variable is gone, the value is escaped, and every check now runs both the readable and the minified scan and requires equal results.
+- **The skill no longer tells the agent to add an MCP server or install a plugin** (Snyk W013). If Figma is not connected, it says so and links to Figma's guide.
+- **A way back.** Before the first write to an existing design file, the skill saves a named version. It never changes host, MCP or system configuration. When nobody can approve, `sync` and full `build-library` runs stop at the dry-run report.
+
 ## 2.2.0
 
 An objective build-vs-design diff, a slop-scan fix, and one eval log with a browsable report.

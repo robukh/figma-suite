@@ -7,9 +7,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const script = join(here, "../../scripts/check-contract.mjs");
-const fixture = join(here, "acme");
-const discover = join(here, "../../scripts/discover.mjs");
+const script = join(here, "../skills/figma-suite/scripts/check-contract.mjs");
+const fixture = join(here, "../skills/figma-suite/evals/fixtures/acme");
+const discover = join(here, "../skills/figma-suite/scripts/discover.mjs");
 const next = (dir) => (spawnSync(process.execPath, [discover, "--project", dir], { encoding: "utf8" }).stdout.match(/^NEXT: (.*)$/m) ?? [])[1];
 
 function fresh() {
@@ -152,7 +152,7 @@ const dirs = [];
   const root = mkdtempSync(join(tmpdir(), "figma-suite-installed-"));
   dirs.push(root);
   const installed = join(root, ".agents", "skills", "figma-suite");
-  cpSync(join(here, "../.."), installed, { recursive: true });
+  cpSync(join(here, "../skills/figma-suite"), installed, { recursive: true });
   const project = join(root, "project");
   cpSync(fixture, project, { recursive: true });
   const out = spawnSync(process.execPath, [join(installed, "scripts", "discover.mjs"), "--project", project], { encoding: "utf8" }).stdout;

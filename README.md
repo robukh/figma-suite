@@ -2,7 +2,7 @@
 
 # figma-suite
 
-A portable Agent Skill for Claude Code and OpenCode, for teams that have both a codebase and a Figma file. It keeps tokens, components and design guidance in sync between the two, and it designs screens the way a careful senior product designer would: complete first, then clear, then restrained.
+A portable Agent Skill for Claude Code, OpenAI Codex, OpenCode, Cursor, GitHub Copilot, Gemini CLI and other hosts that read `SKILL.md`, for teams that have both a codebase and a Figma file. It keeps tokens, components and design guidance in sync between the two, and it designs screens the way a careful senior product designer would: complete first, then clear, then restrained.
 
 It builds on Figma's official skills instead of copying them, and adds:
 
@@ -12,7 +12,7 @@ It builds on Figma's official skills instead of copying them, and adds:
 
 ## Requirements
 
-- [Claude Code](https://claude.com/claude-code) or [OpenCode](https://opencode.ai/)
+- A host that supports [Agent Skills](https://agentskills.io) and remote MCP servers, such as [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex), [OpenCode](https://opencode.ai/), Cursor, GitHub Copilot or Gemini CLI. Figma lists the clients its server supports in the [MCP catalog](https://www.figma.com/mcp-catalog/)
 - The official [Figma MCP server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/). Claude Code also needs its official skills: `claude plugin install figma@claude-plugins-official`
 - Figma files with edit access
 - Node 18+ for the bundled checks (no `npm install`). The `npx skills` installer itself requires Node 22.20+
@@ -38,6 +38,51 @@ Then restart Claude Code, or run `/reload-plugins` in the open session. In the U
 Only one copy may be installed. A skill folder from `npx skills add` or a manual copy (`~/.claude/skills/figma-suite`, `.claude/skills/figma-suite`) can load instead of the plugin, with the old workflow. If `/figma-suite` behaves like an older version, check the "Base directory for this skill" line in the skill header: it must point into `plugins/cache/figma-suite`. Remove the other copy.
 
 Other routes: `npx skills add robukh/figma-suite` (update with `npx skills update`), or copy `skills/figma-suite/` into `.claude/skills/` or `~/.claude/skills/` and re-copy to update.
+
+### OpenAI Codex
+
+As a plugin, which updates with the marketplace:
+
+```bash
+codex plugin marketplace add robukh/figma-suite
+codex plugin add figma-suite@figma-suite
+```
+
+Or as a skill in the current project (`.agents/skills/figma-suite/`; add `-g` for every project):
+
+```bash
+npx skills add robukh/figma-suite --skill figma-suite -a codex
+```
+
+Use one route, not both: Codex does not merge two skills with the same name. Then connect Figma once:
+
+```bash
+codex mcp add figma --url https://mcp.figma.com/mcp
+codex mcp login figma
+```
+
+Call it by name: `$figma-suite design billing settings page`. The plugin copy is listed as `figma-suite:figma-suite`; type `$figma` and pick it. Since 0.176.0, Codex CLI shows the model only skill names by default, not descriptions, so a request that never says "figma-suite" may not trigger it.
+
+Update the plugin with `codex plugin marketplace upgrade figma-suite`, then `codex plugin add figma-suite@figma-suite`; update the skill with `npx skills update`.
+
+### Cursor, GitHub Copilot, Gemini CLI and others
+
+These hosts read the same `.agents/skills/` folder, so one install serves all of them:
+
+```bash
+npx skills add robukh/figma-suite --skill figma-suite -a cursor -a github-copilot -a gemini-cli
+```
+
+Name only the hosts you use. The installer's [agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) has the ids for the rest (Windsurf, Cline, Amp, Zed and more). Then connect Figma:
+
+| Host | Connect the Figma MCP server |
+|---|---|
+| Cursor | `/add-plugin figma` in the agent chat |
+| VS Code with GitHub Copilot | `MCP: Add Server` → HTTP → `https://mcp.figma.com/mcp` |
+| Gemini CLI | `gemini extensions install https://github.com/figma/mcp-server-guide`, then `/mcp auth figma` |
+| Others | add `https://mcp.figma.com/mcp` as a Streamable HTTP server; see [Figma's guide](https://github.com/figma/mcp-server-guide) |
+
+The bundled scripts and the install are tested; the recorded design evaluations all ran in Claude Code.
 
 ### OpenCode
 
@@ -76,7 +121,7 @@ Use only one installed copy per host. In OpenCode, `.agents/skills/figma-suite/`
 /figma-suite update-guide       # publish DESIGN.md to Figma docs, or pull notes back
 ```
 
-In OpenCode, use the same arguments in either form:
+In Codex, write `$figma-suite` in place of `/figma-suite`. In OpenCode, use the same arguments in either form:
 
 ```text
 @figma-suite sync
@@ -110,7 +155,9 @@ skills/figma-suite/
 ├── reference/         one topic per file; each workflow names the ones it needs
 ├── scripts/           check-contract, discover, compare, slop-scan(.min), verify-component (no dependencies)
 ├── schema/            JSON Schemas
-└── evals/             deterministic tests, behavior evals, fixtures, recorded results
+├── agents/            openai.yaml: display name and MCP dependency for Codex
+└── evals/             behavior evals, fixtures, recorded results
+tests/                 deterministic tests for the bundled scripts (not installed with the skill)
 evals/                 every eval round as plain files; report.mjs builds the HTML report
 ```
 
@@ -120,11 +167,11 @@ Upgrading from 1.x: `setup` migrates `design-rules.md` into `DESIGN.md` (after a
 
 ## Security
 
-The only external runtime dependency is the [official Figma MCP server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) (`https://mcp.figma.com/mcp`), operated by Figma. `use_figma` sends Plugin API code there to run in your authenticated Figma session, limited to files you can edit. The skill never sees or stores credentials. Bundled scripts are local and read-only, except `check-contract.mjs --write-state`, which writes `state.json`, and `compare.mjs --out DIR`, which writes two PNGs into `DIR`. Tools that publish or upload are not pre-approved and prompt every time. Report issues through a private security advisory on this repository.
+The only external runtime dependency is the [official Figma MCP server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) (`https://mcp.figma.com/mcp`), operated by Figma. `use_figma` sends Plugin API code there to run in your authenticated Figma session, limited to files you can edit. The skill never sees or stores credentials. Bundled scripts are local and read-only, except `check-contract.mjs --write-state`, which writes `state.json`, and `compare.mjs --out DIR`, which writes two PNGs into `DIR`. The skill does not install anything or change host or MCP configuration; connecting Figma is a step you run yourself. Before writing to an existing design file it saves a named version you can restore. Tools that publish or upload are not pre-approved and prompt every time. Report issues through a private security advisory on this repository.
 
 ## Contributing
 
-Run `node skills/figma-suite/evals/fixtures/contract.test.mjs` (it covers project, host-neutral global and legacy global workspace discovery), `node skills/figma-suite/evals/fixtures/slop-scan.test.mjs` (and again with `SCAN_FILE=slop-scan.min.js`) `node skills/figma-suite/evals/check-links.mjs` and `node evals/test.mjs`. Eval rounds are recorded in [evals/](evals/README.md): `node evals/report.mjs --open` shows every round in the browser, with side-by-side screenshots, prompts, configuration and votes. Maintainers: `plugin.json` sets an explicit `version`, so users only receive a change when that string is bumped (and the release is tagged); a push without a bump changes nothing for them. After editing `slop-scan.js`, rebuild the minified file with `node skills/figma-suite/scripts/build-slop-scan-min.mjs` (needs `bun`).
+Run `node tests/package.test.mjs` (what ships to each host), `node tests/contract.test.mjs` (it covers project, host-neutral global and legacy global workspace discovery), `node tests/compare.test.mjs`, `node tests/slop-scan.test.mjs` (it checks the readable and the minified build), `node skills/figma-suite/evals/check-links.mjs` and `node evals/test.mjs`. Eval rounds are recorded in [evals/](evals/README.md): `node evals/report.mjs --open` shows every round in the browser, with side-by-side screenshots, prompts, configuration and votes. Maintainers: `plugin.json` sets an explicit `version`, so users only receive a change when that string is bumped (and the release is tagged); a push without a bump changes nothing for them. After editing `slop-scan.js`, rebuild the minified file with `node skills/figma-suite/scripts/build-slop-scan-min.mjs` (needs `bun`).
 
 ## License
 

@@ -1,12 +1,16 @@
-// slop-scan against a mock Figma node tree. SCAN_FILE=slop-scan.min.js tests the minified build.
+// slop-scan against a mock Figma node tree. Every check runs both builds, which must agree.
 
+import { deepStrictEqual } from "node:assert";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const scanFile = process.env.SCAN_FILE || "slop-scan.js";
-const source = readFileSync(join(here, "../../scripts", scanFile), "utf8");
+const scripts = join(here, "../skills/figma-suite/scripts");
+// The scan is a script body (top-level return), not a module, so it has to be compiled here.
+// Only these two files from this repo are ever compiled.
+const readable = readFileSync(join(scripts, "slop-scan.js"), "utf8");
+const minified = readFileSync(join(scripts, "slop-scan.min.js"), "utf8");
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
 let seq = 0;
@@ -40,6 +44,12 @@ const button = (label, primary, icons = 0) =>
     [...Array.from({ length: icons }, (_, i) => node("VECTOR", { name: `icon/${i}`, width: 16, height: 16 })), text(label, 14)]);
 
 async function run(rootNode, opts = {}) {
+  const result = await runBuild(readable, rootNode, opts);
+  deepStrictEqual(await runBuild(minified, rootNode, opts), result, "slop-scan.min.js is stale: run scripts/build-slop-scan-min.mjs");
+  return result;
+}
+
+async function runBuild(source, rootNode, opts) {
   const figma = {
     mixed: Symbol("mixed"),
     currentPage: { id: "0:0" },
@@ -47,8 +57,8 @@ async function run(rootNode, opts = {}) {
     setCurrentPageAsync: async (p) => { figma.currentPage = p; },
   };
   const ids = JSON.stringify(opts.ids ?? [rootNode.id]);
-  let code = source.replace(/const ROOT_IDS = \[[^\]]*\]/, `const ROOT_IDS = ${ids}`);
-  if (opts.platform) code = code.replace(/const PLATFORM = "[^"]*"/, `const PLATFORM = "${opts.platform}"`);
+  let code = source.replace(/const ROOT_IDS = \[[^\]]*\]/, () => `const ROOT_IDS = ${ids}`);
+  if (opts.platform) code = code.replace(/const PLATFORM = "[^"]*"/, () => `const PLATFORM = ${JSON.stringify(opts.platform)}`);
   return new AsyncFunction("figma", code)(figma);
 }
 
