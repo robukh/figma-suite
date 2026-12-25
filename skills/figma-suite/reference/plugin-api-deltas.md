@@ -134,6 +134,7 @@ Found by running the design workflow on a real file; each cost an agent a failed
 - **`resize()` after setting `FILL` resets that axis to `FIXED`.** Resize first, then set the sizing mode; clipped button labels are the usual symptom.
 - **`FILL` children inside a hugging wrapper can collapse the wrapper** (a 1440 frame came out 224px high). Make the intermediate containers `HUG` on that axis.
 - **`findAll` / `findOne` skip hidden children of instances** unless `figma.skipInvisibleInstanceChildren = false`, and may return nothing inside slot content of a cloned frame. Use plain `.children` traversal and check for `null`.
+- **`page.loadAsync()` is not enough before `findAll`.** Without `setCurrentPageAsync(page)`, `findAll` can silently leave out the content of instances (195 nodes found of 360 on one screen). Switch to the page first, one page per call when you can.
 - **After `INSTANCE_SWAP` the nested layer is named after the swapped component**, not the property's layer name. Take the first `INSTANCE` child instead of finding by name.
 - **Removing a node while walking its subtree throws.** Collect first, remove after.
 - **`constraints` cannot be overridden on an instance.**
@@ -148,7 +149,7 @@ Found by running the design workflow on a real file; each cost an agent a failed
 | `figma.loadAllPagesAsync()` | `figma.root.children` for page ids, then one call per page |
 | `figma.teamLibrary.*` | `search_design_system` / `get_libraries` for discovery, then `importComponentByKeyAsync` / `importVariableByKeyAsync` |
 | `figma.getLocalComponents*()` | `page.findAllWithCriteria({ types: ["COMPONENT", "COMPONENT_SET"] })` per page |
-| `figma.createImage*()` | `upload_assets` (the only image path; `use_figma` has no network) |
+| `figma.createImage*()` | `upload_assets`, or reuse the `imageHash` of an image already in the file (`use_figma` has no network). `generate_image` spends the user's AI credits: ask first ([images.md](images.md)) |
 | `figma.currentPage = page` | `await figma.setCurrentPageAsync(page)` |
 | `figma.notify()` | `return` the message |
 | `getPluginData` / `setPluginData` | Keep a ledger of returned ids (see Process deltas); do not store workflow state on Figma objects |

@@ -99,3 +99,12 @@ The 2026-12-19 Sonnet round ran on v3 and found three library bugs. They are fix
 
   Dark mode is unchanged.
 - **Editing slot items.** One v3 run could not rename Navigation bar items. The API path works: a test renamed an item, swapped its icon, removed one item and added another. Every slot container's description now says how to edit it.
+
+## v3.2 (2026-12-25, before the 2.4.0 round)
+
+Progress bar only shows 0, 25, 50, 75 or 100, and its fill cannot be resized inside an instance, although its description said it could. Earlier rounds drew 72% as 75% and 90% as full because of it.
+
+- **Meter** (new, in the Progress bar section): a track with a slot holding one `Value` layer, which an instance can resize to any share. Tested at 38%.
+- **Progress bar:** the description now says it is for the five fixed shares and points to Meter for the rest.
+
+Rounds on v3.2 are not comparable item by item with rounds on v3 or v3.1.

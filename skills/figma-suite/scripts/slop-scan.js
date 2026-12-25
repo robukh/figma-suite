@@ -96,12 +96,14 @@ for (const b of buttons) {
 }
 if (buttons.length >= 4 && withIcon / buttons.length > 0.6) add("S01", "advisory", root, `${withIcon} of ${buttons.length} buttons carry an icon; icons in buttons are off by default`, "K02");
 
+// <advisory>
 // S02 icon tiles above headings
 const tiles = all.filter((n) => ["FRAME", "INSTANCE"].includes(n.type) && visible(n) && n.id !== root.id &&
   (n.width || 0) >= 32 && (n.width || 0) <= 128 && (n.height || 0) / (n.width || 1) > 0.7 && (n.height || 0) / (n.width || 1) < 1.4 &&
   ((num(n.cornerRadius) ?? 0) > 0 || !!solidOf(n)) && (n.children || []).length === 1 && isIconLike(n.children[0]) &&
   n.parent?.layoutMode === "VERTICAL" && (() => { const sib = n.parent.children, i = sib.indexOf(n); return sib[i + 1]?.type === "TEXT"; })());
 if (tiles.length >= 3) add("S02", "advisory", tiles[0], `${tiles.length} icon tiles above headings (the generic feature-tile pattern)`, "K04");
+// </advisory>
 
 // S03 description under title
 const stack = all.filter((n) => "children" in n && n.layoutMode === "VERTICAL" && visible(n));
@@ -130,6 +132,7 @@ for (const p of stack) {
   }
 }
 
+// <advisory>
 // S04 repeats and identical tiles
 if (pairs >= 3) add("S03", "advisory", firstPair, `${pairs} title + description pairs on one screen; run each through the redundancy test (keep a description only where it adds a reason, consequence, format, next step or data)`, "C02");
 
@@ -149,6 +152,7 @@ for (const p of all.filter((n) => "children" in n && visible(n))) {
   for (const c of kids) groups.set(sig(c), [...(groups.get(sig(c)) || []), c]);
   for (const g of groups.values()) if (g.length >= 3 && (g[0].findAll?.(isIconLike) || []).length && (g[0].findAll?.((x) => x.type === "TEXT") || []).length >= 2) add("S04", "advisory", p, `${g.length} identical icon + heading + text tiles in one row/grid`, "L07");
 }
+// </advisory>
 
 // S05 nested cards, S06 side stripes
 const cards = new Set(all.filter(isCardLike).map((n) => n.id));
@@ -201,6 +205,7 @@ for (const t of texts) {
   else if (/^0\d$/.test(ch) || /^\d{2}\s*[/.\-]/.test(ch)) add("S10", "error", t, `numbered label ("${ch}") above a heading; number only real sequences`, "C10");
 }
 
+// <advisory>
 // S11 casing
 for (const t of texts) {
   const ch = t.characters.trim(), fs = num(t.fontSize);
@@ -243,6 +248,7 @@ for (const n of all) {
   if (hasStroke(n) && Array.isArray(n.effects) && n.effects.some((e) => e.visible !== false && e.type === "DROP_SHADOW" && e.radius >= 12) && cards.has(n.id)) add("S15", "advisory", n, "hairline border plus wide shadow; pick one elevation signal", "K08");
 }
 if (radii.size > 4) add("S15", "advisory", root, `${radii.size} distinct corner radii (${[...radii].sort((a, b) => a - b).join(", ")})`, "K12");
+// </advisory>
 
 // S16 contrast, S17 tiny text, S18 readability
 const bgOf = (n) => { let p = n.parent; while (p && p.type !== "PAGE") { const s = solidOf(p); if (s && s.a >= 0.99) return s.c; if (gradientsOf(p).length || (Array.isArray(p.fills) && p.fills.some((f) => f.visible !== false && f.type === "IMAGE"))) return null; p = p.parent; } return null; };
@@ -272,10 +278,12 @@ for (const t of texts) {
   if (/\s[—–]\s/.test(ch) && ch.length < 60) add("S20", "advisory", t, "spaced dash label", "C08");
   if (BUZZ.test(ch)) add("S20", "error", t, `hype/filler word ("${ch.match(BUZZ)[0]}")`, "C07");
   if (/^welcome back\b/i.test(ch) || /\boops\b/i.test(ch) || (/!\s*$/.test(ch) && ch.length < 80)) add("S20", "advisory", t, "greeting/exclamation/apology copy", "C07");
+  if (/^(button|label|tab|text|menu item|list item|nav item|placeholder|heading text)$/i.test(ch)) add("S20", "error", t, `default component text left in place ("${ch}")`, "C09");
   if (PLACEHOLDER.test(ch)) add("S20", "error", t, `placeholder or fabricated content ("${ch.slice(0, 30)}")`, "C09");
   if (t.parent && isButton(t.parent) && /^(submit|ok|okay|click here|learn more|read more|yes|no)$/i.test(ch)) add("S20", "advisory", t, `generic button label "${ch}"`, "C04");
 }
 
+// <advisory>
 // S21 default palette
 for (const n of all) {
   if (!visible(n) || !["FRAME", "RECTANGLE", "INSTANCE"].includes(n.type) || (n.width || 0) < 200 || (n.height || 0) < 100) continue;
@@ -285,6 +293,7 @@ for (const n of all) {
   if (h >= 255 && h <= 285 && sat > 0.5 && l > 0.2 && l < 0.7) add("S21", "advisory", n, "large indigo/violet fill (default AI palette)", "T02");
   if (n.parent && (n.parent.type === "PAGE" || n.parent.id === root.id) && s.c.r >= 0.95 && s.c.g >= 0.92 && s.c.g <= 0.98 && s.c.b >= 0.82 && s.c.b <= 0.93 && s.c.r - s.c.b > 0.06) add("S21", "advisory", n, "cream page fill (reflex 'safe' palette)", "T02");
 }
+// </advisory>
 
 // S22 unbound values
 let unbound = 0;
@@ -298,6 +307,8 @@ for (const n of all) {
     }
   }
   if (!["FRAME", "RECTANGLE", "TEXT", "VECTOR", "ELLIPSE", "POLYGON", "STAR", "LINE", "BOOLEAN_OPERATION", "COMPONENT"].includes(n.type)) continue;
+  // window buttons carry the system's colors, not the product's
+  if (/traffic ?lights?|window ?(controls?|buttons?)/i.test(`${n.name} ${n.parent?.name ?? ""}`)) continue;
   const raw = (paints, styleId) => Array.isArray(paints) && paints.some((p) => p.visible !== false && p.type === "SOLID" && !(p.boundVariables && p.boundVariables.color)) && !(styleId && styleId !== figma.mixed);
   if (raw(n.fills, n.fillStyleId)) {
     // default fill equal to the parent background is clutter, not a color
@@ -309,6 +320,7 @@ for (const n of all) {
 }
 if (unbound > 20) add("S22", "error", root, `${unbound - 20} more unbound values not listed`, "T11");
 
+// <advisory>
 // S23 targets
 const MIN = PLATFORM === "touch" ? 44 : 24;
 for (const n of all) {
@@ -326,6 +338,7 @@ for (const s of root.type === "COMPONENT_SET" ? [root] : all.filter((n) => n.typ
   const defs = s.componentPropertyDefinitions || {};
   if (!Object.entries(defs).some(([k, d]) => d.type === "VARIANT" && /state|status/i.test(k))) add("S24", "advisory", s, "component set has no State variant property", "K13");
 }
+// </advisory>
 
 // S27 platform chrome and density (advisory; see L13, L14)
 if (PLATFORM === "touch" && root.width <= 480 && !isStateRoot) {
@@ -338,10 +351,72 @@ if (PLATFORM === "touch" && root.width <= 480 && !isStateRoot) {
 }
 if (PLATFORM === "touch" && root.height >= 700 && !isStateRoot) {
   const rb = root.absoluteBoundingBox;
-  const bottoms = texts.map((t) => (t.absoluteBoundingBox ? t.absoluteBoundingBox.y + t.absoluteBoundingBox.height : 0));
+  // tab bar labels are chrome, not content
+  const bar = (t) => { let p = t.parent; while (p && p.id !== root.id && p.type !== "PAGE") { if (/tab ?bar|bottom ?(nav|bar)|navigation ?bar|home ?indicator/i.test(p.name) && p.absoluteBoundingBox && p.absoluteBoundingBox.y > rb.y + root.height / 2) return true; p = p.parent; } return false; };
+  const bottoms = texts.filter((t) => rb && !bar(t)).map((t) => (t.absoluteBoundingBox ? t.absoluteBoundingBox.y + t.absoluteBoundingBox.height : 0));
   if (rb && bottoms.length) {
     const low = Math.max(...bottoms) - rb.y;
     if (low < root.height * 0.66) add("S27", "advisory", root, `content ends at ${Math.round((low / root.height) * 100)}% of the screen height; the bottom third is empty`, "L14");
+  }
+}
+
+// S28 icon contrast: an icon in a button takes the label's color
+const box = (n) => n.absoluteBoundingBox;
+const within = (n, a) => { let p = n.parent; while (p && p.id !== a.id && p.type !== "PAGE") p = p.parent; return !!p && p.id === a.id; };
+const paintOf = (n) => { const p = (hasStroke(n) ? n.strokes : Array.isArray(n.fills) ? n.fills : []).find((x) => x.visible !== false && x.type === "SOLID"); return p && (p.opacity ?? 1) >= 0.99 ? p.color : null; };
+const iconSeen = new Set();
+for (const v of all) {
+  if (!["VECTOR", "BOOLEAN_OPERATION", "STAR", "POLYGON", "LINE"].includes(v.type) || !visible(v) || Math.max(v.width || 0, v.height || 0) > 40) continue;
+  let btn = v.parent;
+  while (btn && btn.id !== root.id && btn.type !== "PAGE" && !isButton(btn)) btn = btn.parent;
+  if (!btn || !isButton(btn) || iconSeen.has(btn.id)) continue;
+  const fg = paintOf(v), bg = bgOf(v);
+  if (!fg || !bg) continue;
+  const ratio = contrast(fg, bg), label = texts.find((t) => within(t, btn)), lc = label && solidOf(label);
+  if (lc && ratio < 4.5 && contrast(lc.c, bg) > ratio * 1.3) { iconSeen.add(btn.id); add("S28", "error", btn, `icon is ${ratio.toFixed(2)}:1 on its button, the label is ${contrast(lc.c, bg).toFixed(2)}:1; give the icon the label's color`, "K04"); }
+  else if (!label && ratio < 3) { iconSeen.add(btn.id); add("S28", "error", btn, `icon contrast ${ratio.toFixed(2)}:1 (needs 3:1)`, "T03"); }
+}
+
+// S29 leftover panel fill, S30 dead space
+const filledAncestor = (n) => { let p = n.parent; while (p && p.id !== root.id && p.type !== "PAGE") { if (solidOf(p)) return p; p = p.parent; } return null; };
+for (const n of all) {
+  if (!["FRAME", "SLOT"].includes(n.type) || !visible(n) || n.id === root.id || (num(n.cornerRadius) ?? 0) > 0 || hasStroke(n) || hasShadow(n) || (n.children || []).length < 2) continue;
+  const s = solidOf(n), a = s && s.a >= 0.99 && filledAncestor(n);
+  if (!a || !(num(a.cornerRadius) > 0) || !box(n) || !box(a)) continue;
+  const same = ["r", "g", "b"].every((k) => Math.abs(s.c[k] - solidOf(a).c[k]) < 0.004);
+  const l = box(n).x - box(a).x, r = box(a).x + box(a).width - box(n).x - box(n).width;
+  if (!same && l >= 8 && r >= 8 && box(n).width >= box(a).width * 0.7 && box(n).height >= box(a).height * 0.4) add("S29", "error", n, `square panel fill inside the padded card "${a.name}"; clear the inner frame's fill`, "L15");
+}
+const hasImage = (n) => Array.isArray(n.fills) && n.fills.some((f) => f.visible !== false && f.type === "IMAGE");
+for (const n of all) {
+  if (!["FRAME", "INSTANCE", "COMPONENT"].includes(n.type) || !visible(n) || n.id === root.id || !(num(n.cornerRadius) > 0) || !(solidOf(n) || hasStroke(n)) || (n.width || 0) < 160 || (n.height || 0) < 160 || !box(n) || hasImage(n)) continue;
+  const leaves = n.findAll((c) => visible(c) && box(c) && (c.type === "TEXT" || hasImage(c) || (!(c.children || []).length && (solidOf(c) || hasStroke(c) || gradientsOf(c).length))));
+  if (!leaves.length) continue;
+  const top = Math.min(...leaves.map((c) => box(c).y)) - box(n).y, gap = box(n).y + box(n).height - Math.max(...leaves.map((c) => box(c).y + box(c).height));
+  if (gap > 48 && gap > n.height * 0.15 && gap > top * 2) add("S30", "advisory", n, `${Math.round(gap)}px of empty space under the content; let the card hug, or give the space to real content`, "L16");
+}
+
+// S31 a bar must match the number beside it
+const tracks = all.filter((n) => visible(n) && box(n) && n.type !== "TEXT" && n.width >= 60 && n.height >= 2 && n.height <= 20 && solidOf(n));
+const isFill = (f, t) => f.id !== t.id && Math.abs(box(f).x - box(t).x) <= 2 && Math.abs(box(f).y - box(t).y) <= 2 && Math.abs(f.height - t.height) <= 4 && f.width <= t.width + 1 && ["r", "g", "b"].some((k) => Math.abs(solidOf(f).c[k] - solidOf(t).c[k]) > 0.02);
+const fillsAll = all.filter((n) => visible(n) && box(n) && n.type !== "TEXT" && n.height <= 20 && n.height >= 2 && solidOf(n));
+const bars = tracks.map((t) => ({ t, f: fillsAll.find((f) => (within(f, t) || f.parent?.id === t.parent?.id) && isFill(f, t) && all.indexOf(f) > all.indexOf(t)) })).filter((b) => b.f);
+const toNum = (x) => Number(x.replace(/,/g, ""));
+const share = (s) => {
+  let m = /(?:^|[^+\-−\d.,])(\d+(?:\.\d+)?)\s*%/.exec(s);
+  if (m) return Number(m[1]);
+  m = /(\d[\d,]*(?:\.\d+)?)\s*[A-Za-z]{0,4}\s*(?:of|\/)\s*(\d[\d,]*(?:\.\d+)?)/.exec(s);
+  return m && toNum(m[2]) > 0 ? (toNum(m[1]) / toNum(m[2])) * 100 : null;
+};
+for (const { t, f } of bars) {
+  let p = t.parent;
+  for (let up = 0; p && up < 4 && p.type !== "PAGE" && p.id !== root.id; up++, p = p.parent) {
+    if (bars.filter((b) => within(b.t, p)).length > 1) break;
+    const vals = [...new Set(texts.filter((x) => within(x, p)).map((x) => share(x.characters)).filter((v) => v !== null && v <= 100).map((v) => Math.round(v)))];
+    if (!vals.length) continue;
+    const drawn = (f.width / t.width) * 100;
+    if (vals.every((v) => Math.abs(v - drawn) > 3)) add("S31", "error", t, `bar shows ${Math.round(drawn)}% but the text says ${vals.join(" / ")}%; draw the real value (build a local bar if the component cannot)`, "C13");
+    break;
   }
 }
 

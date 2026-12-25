@@ -66,6 +66,12 @@
       "platform": "desktop",
       "width": 1440,
       "brief": "Design a marketing landing page for Tallyfox, a time-tracking tool for freelancers: hero, key benefits, how it works, pricing, and a final call to action."
+    },
+    {
+      "id": "b11",
+      "platform": "desktop",
+      "width": 1280,
+      "brief": "Design the main window of a macOS app for editing podcasts: the list of episodes, the open episode's transcript next to its audio timeline, and an inspector for the selected clip. Show one clip selected."
     }
   ],
   "pilot": [

@@ -2,7 +2,7 @@
 
 The project's design contract, in the open DESIGN.md format (Google Stitch spec: YAML tokens for the exact values, prose for the why) extended with figma-suite fields. It lives at the repo root so code agents and figma-suite read the same file; standalone projects keep it in the workspace.
 
-**Contents:** [Ownership](#ownership) · [Template](#template) · [Extensions](#figma-suite-extensions) · [Derive vs ask](#derive-vs-ask) · [Rules for editing](#rules-for-editing) · [Checks](#checks)
+**Contents:** [Ownership](#ownership) · [Template](#template) · [Extensions](#figma-suite-extensions) · [Several apps](#several-apps-in-one-repo) · [Derive vs ask](#derive-vs-ask) · [Rules for editing](#rules-for-editing) · [Checks](#checks)
 
 A complete working example: `evals/fixtures/acme/DESIGN.md`.
 
@@ -43,9 +43,9 @@ components:
 ## Layout            Base unit, grid, max widths, spacing rhythm, density.
 ## Elevation         Planes and shadows; "flat" is a valid answer.
 ## Shapes            Radius by component role.
+## Motion            Only if prototypes are in scope: what moves, what never does.
 ## Components        Usage rules beyond the front matter: button hierarchy, icon policy, badge policy, card policy.
 ## Icons             Library, stroke, sizes, where icons are and are not used.
-## Motion            Only if prototypes are in scope.
 ## Accessibility     Target level (WCAG 2.2 AA default), focus, touch targets.
 ## Voice and content Casing, vocabulary glossary, banned words, empty/error/confirm templates, number and date formats.
 ## Project decisions Each override of an anti-slop default, with who confirmed it. Mark `inferred` until confirmed.
@@ -55,11 +55,29 @@ components:
 ## Do's and Don'ts   ≤10 testable lines, specific to this product.
 ````
 
-Required sections (the contract check errors without them): Overview, Colors, Typography, Layout, Components, Voice and content, Project decisions, Do's and Don'ts. Keep that order for the first seven standard sections.
+Required sections (the contract check errors without them): Overview, Colors, Typography, Layout, Components, Voice and content, Project decisions, Do's and Don'ts. The names used by the DESIGN.md spec are accepted too ("Brand & Style", "Layout & Spacing", "Elevation & Depth", "Voice & Content Strategy", with Voice before Components), as are its `motion` tokens. A section the project really does not have goes in the front matter: `omitted: [layout]`.
+
+Aim for 700 to 2,500 words. Agents skim longer files.
 
 ## figma-suite extensions
 
-Google's spec has no equivalent for these, so they are extra front matter keys (the Google linter may warn `unknown-key`; ours accepts them): `mode`; per component `use`, `variants`, `icon`. Component keys are mapping ids (kebab-case), not display names. Never duplicate props, Figma keys or node ids in `components:`; those live in the mapping and the generated bindings block.
+Google's spec has no equivalent for these, so they are extra front matter keys (the Google linter warns about the component ones; ours accepts them): `mode`; `extends`; per component `use`, `variants`, `icon`. Component keys are mapping ids (kebab-case), not display names. Never duplicate props, Figma keys or node ids in `components:`; those live in the mapping and the generated bindings block.
+
+## Several apps in one repo
+
+One root DESIGN.md holds the brand, tokens, voice and shared components. An app that follows it needs no file: its platform and mode live in `config.apps[]`. Give an app its own short DESIGN.md only when it really differs:
+
+```markdown
+---
+name: Acme Mobile
+extends: ../../DESIGN.md
+---
+## Overview     Used one-handed in the field. Same brand and vocabulary as the web app.
+## Layout       One column, safe areas, primary action at the bottom.
+## Platform     System: navigation, sheets, pickers. Ours: cards, rows, badges.
+```
+
+A section in the app's file replaces the root section with the same name; everything else is inherited. An app may add tokens but not redefine shared ones. The required sections apply to the root file only.
 
 ## Derive vs ask
 

@@ -1,0 +1,94 @@
+{
+  "id": "2026-12-25-direction",
+  "title": "Direction, surfaces and proof: figma-suite 2.3.0 vs 2.4.0",
+  "date": "2026-12-25",
+  "question": "Does 2.4.0 (direction step, surface profiles, one 'prove it' step, itemised critic, new scan checks) make better screens than 2.3.0, and do agents now run the checks? One run per arm; not a statistical result.",
+  "setup": {
+    "Model": "sonnet for every run and the graders (the model that skipped the checks in the 2026-12-19 round)",
+    "Fixture": "v3.2: v3.1 plus Meter, a progress meter that can show any value. Same library for both arms. See skills/figma-suite/evals/baseline/fixture.md",
+    "Runner": "One fresh subagent per run, no user to ask. Each run builds on its own page r4-<brief>-<arm>-1. Both arms of a brief run at the same time.",
+    "Held out": "b6, b9 and b11: their earlier output was not looked at while making 2.4.0. b1 and b10 were.",
+    "Judged": "Main frame only",
+    "Slop": "scripts/slop-scan.js of 2.4.0, run by the eval runner on both arms. 2.4.0 runs can scan themselves with the same checks, so its numbers are not independent; 2.3.0 did not have S28 to S31.",
+    "Protocol": "skills/figma-suite/evals/baseline/README.md",
+    "AI graders": "Sonnet, blind. One grader per brief does the checklist and picks a winner; another sees the pair in swapped order.",
+    "AI credits": "r4-b6-P-1 generated four photos with Figma AI credits. From then on both arms were told not to; r4-b6-P-2 is the judged run.",
+    "Blind pairs": "Side-by-side images for the owner vote (left and right randomized): blind-pairs/<brief>.webp. The key is blind-pairs/key.json; open it only after voting."
+  },
+  "arms": [
+    {
+      "id": "P",
+      "label": "figma-suite 2.3.0",
+      "version": "2.3.0",
+      "commit": "e7c2502",
+      "prompt_file": "prompts/run.md",
+      "notes": "git archive snapshot, design workflow."
+    },
+    {
+      "id": "N",
+      "label": "figma-suite 2.4.0",
+      "version": "2.4.0",
+      "prompt_file": "prompts/run.md",
+      "notes": "Copy of the working tree before the release commit, design workflow."
+    }
+  ],
+  "briefs": [
+    {
+      "id": "b1",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a project overview dashboard for a project-management web app: project health, progress against milestones, open tasks by assignee, and recent activity."
+    },
+    {
+      "id": "b6",
+      "platform": "touch",
+      "width": 393,
+      "prompt": "Design a restaurant detail screen for a food-delivery mobile app: restaurant info, delivery time and fee, menu categories, dishes, and the cart with two items in it."
+    },
+    {
+      "id": "b9",
+      "platform": "touch",
+      "width": 820,
+      "prompt": "Design flight search results for a travel tablet app (820 wide): the search summary, filters and sort, and a list of flight options with price, times, stops and airline."
+    },
+    {
+      "id": "b10",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a marketing landing page for Tallyfox, a time-tracking tool for freelancers: hero, key benefits, how it works, pricing, and a final call to action."
+    },
+    {
+      "id": "b11",
+      "platform": "desktop",
+      "width": 1280,
+      "prompt": "Design the main window of a macOS app for editing podcasts: the list of episodes, the open episode's transcript next to its audio timeline, and an inspector for the selected clip. Show one clip selected."
+    }
+  ],
+  "metrics": {
+    "paints_bound": {
+      "label": "Paints bound",
+      "unit": "%",
+      "better": "higher"
+    },
+    "texts_styled": {
+      "label": "Texts styled",
+      "unit": "%",
+      "better": "higher"
+    },
+    "spacing_bound": {
+      "label": "Spacing bound",
+      "unit": "%",
+      "better": "higher"
+    },
+    "scan_run": {
+      "label": "Ran the scan",
+      "better": "higher"
+    },
+    "critic_run": {
+      "label": "Ran the critic",
+      "better": "higher"
+    }
+  },
+  "summary": "2.4.0 won 4 of 5 briefs with the owner (2.3.0 won b11) and 4 of 5 with the AI graders (2.3.0 won b6), at 0.92x the tokens. Three owner votes were close calls and three were not fully blind. Three of five 2.4.0 runs trimmed the longer scan; a shorter one shipped after the round.",
+  "writeup": "../../../skills/figma-suite/evals/results/2026-12-25-direction.md"
+}

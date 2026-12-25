@@ -1,0 +1,101 @@
+{
+  "id": "2026-12-25-no-library",
+  "title": "No library: figma-suite 2.3.0 vs 2.4.0 designing from nothing",
+  "date": "2026-12-25",
+  "question": "Without any existing components, tokens or styles, which version designs better screens on its own? One run per arm; not a statistical result.",
+  "setup": {
+    "Model": "sonnet for every run and the graders",
+    "Library": "None. Runs may not use or search for any existing component, variable or style, and may not create file-wide variables or styles. Local components on the run's own page are allowed. The scan rule for unbound values (S22) is waived for both arms.",
+    "Runner": "One fresh subagent per run, no user to ask. Each run builds on its own page r5-<brief>-<arm>-1.",
+    "Held out": "None. These are the five briefs of the 2026-12-25-direction round, kept so that the missing library is the main difference. 2.4.0 was adjusted after that round, partly because of b6.",
+    "Judged": "Main frame only",
+    "Slop": "Each run ran its own version's scan, S22 waived. The eval runner did not run the full scan; it measured contrast, text size, spacing scale and auto-layout with one read-only script.",
+    "AI graders": "Sonnet, blind. One grader per brief does the checklist and picks a winner; another sees the pair in swapped order.",
+    "Protocol": "skills/figma-suite/evals/baseline/README.md",
+    "Blind pairs": "Side-by-side images for the owner vote (left and right randomized): blind-pairs/<brief>.webp. The key is blind-pairs/key.json; open it only after voting.",
+    "Interruption": "The four b1 and b6 runs lost their connection mid-run and were resumed with the same message."
+  },
+  "arms": [
+    {
+      "id": "P",
+      "label": "figma-suite 2.3.0",
+      "version": "2.3.0",
+      "commit": "e7c2502",
+      "prompt_file": "prompts/run.md",
+      "notes": "git archive snapshot, design workflow."
+    },
+    {
+      "id": "N",
+      "label": "figma-suite 2.4.0",
+      "version": "2.4.0",
+      "prompt_file": "prompts/run.md",
+      "notes": "Copy of the working tree before the release commit, with the changes made after the 2026-12-25-direction round (short scan, finished-looking placeholders, macOS window buttons exempt)."
+    }
+  ],
+  "briefs": [
+    {
+      "id": "b1",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a project overview dashboard for a project-management web app: project health, progress against milestones, open tasks by assignee, and recent activity."
+    },
+    {
+      "id": "b6",
+      "platform": "touch",
+      "width": 393,
+      "prompt": "Design a restaurant detail screen for a food-delivery mobile app: restaurant info, delivery time and fee, menu categories, dishes, and the cart with two items in it."
+    },
+    {
+      "id": "b9",
+      "platform": "touch",
+      "width": 820,
+      "prompt": "Design flight search results for a travel tablet app (820 wide): the search summary, filters and sort, and a list of flight options with price, times, stops and airline."
+    },
+    {
+      "id": "b10",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a marketing landing page for Tallyfox, a time-tracking tool for freelancers: hero, key benefits, how it works, pricing, and a final call to action."
+    },
+    {
+      "id": "b11",
+      "platform": "desktop",
+      "width": 1280,
+      "prompt": "Design the main window of a macOS app for editing podcasts: the list of episodes, the open episode's transcript next to its audio timeline, and an inspector for the selected clip. Show one clip selected."
+    }
+  ],
+  "metrics": {
+    "auto_layout": {
+      "label": "Auto-layout frames",
+      "unit": "%",
+      "better": "higher"
+    },
+    "library_instances": {
+      "label": "Library instances used",
+      "better": "lower"
+    },
+    "scan_run": {
+      "label": "Ran the scan",
+      "better": "higher"
+    },
+    "critic_run": {
+      "label": "Ran the critic",
+      "better": "higher"
+    },
+    "low_contrast_texts": {
+      "label": "Low-contrast texts",
+      "better": "lower"
+    },
+    "texts_under_12px": {
+      "label": "Texts under 12px",
+      "better": "lower"
+    },
+    "spacing_on_scale": {
+      "label": "Spacing on the 4px scale",
+      "unit": "%",
+      "better": "higher"
+    }
+  },
+  "summary": "Even with the owner: 2 briefs each, b9 not voted. AI graders gave 2.4.0 3 of 5 (b1, b6, b10) with no flips. They agreed with the owner on 1 of 4. 2.4.0 used 0.91x the tokens.",
+  "writeup": "../../../skills/figma-suite/evals/results/2026-12-25-no-library.md"
+}

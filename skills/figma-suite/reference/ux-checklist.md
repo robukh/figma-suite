@@ -1,6 +1,6 @@
 # UX Checklist
 
-What a senior product designer settles before and while drawing, as questions an agent can answer from a brief, a screenshot and a node tree. Used by the `design` workflow (phases 1–4, 9), the critic, and `audit`.
+What a senior product designer settles before and while drawing, as questions an agent can answer from a brief, a screenshot and a node tree. Used by the `design` workflow and `audit`.
 
 **Contents:** [Needs first](#1-needs-first) · [Structure](#2-structure-and-hierarchy) · [States](#3-states-matrix) · [Data realism](#4-data-realism) · [Accessibility floor](#5-accessibility-floor-wcag-22-aa) · [Heuristics](#6-heuristics-per-screen) · [Subtract heuristics](#7-subtract-heuristics) · [Flows](#8-multi-screen-flows)
 
@@ -35,11 +35,11 @@ Text contrast ≥4.5:1 (large text and UI parts ≥3:1) · targets ≥24px (44px
 
 ## 6. Heuristics per screen
 
-Nielsen's ten as questions; the highest-yield ones first: Is system status visible? (Recognition over recall) Can the user see options instead of remembering them? Is it consistent with the rest of the product? Is error prevention built in, with undo preferred to a confirm dialog? Is anything irrelevant on screen (aesthetic and minimalist design)? Score each 0–4 only when asked ([critique-rubric.md](critique-rubric.md)).
+Nielsen's ten as questions; the highest-yield ones first: Is system status visible? (Recognition over recall) Can the user see options instead of remembering them? Is it consistent with the rest of the product? Is error prevention built in, with undo preferred to a confirm dialog? Is anything irrelevant on screen (aesthetic and minimalist design)? For a full review use [critique-rubric.md](critique-rubric.md).
 
 ## 7. Subtract heuristics
 
-For the subtract pass (phase 7). Ask of each element: *what is lost if this goes?*
+For the subtract pass. Ask of each element: *what is lost if this goes?*
 1. Delete borders, fills and icons that carry no information; replace separators with spacing.
 2. Merge a label into its value ("12 left in stock", not "In stock: 12"); labels are a last resort.
 3. Emphasize by de-emphasizing everything else, instead of making the target louder.

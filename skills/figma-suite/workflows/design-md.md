@@ -24,6 +24,7 @@ Structure, ownership and rules: [design-md-template.md](../reference/design-md-t
 - Rewrite only the generated blocks (tokens, bindings) from the current token source and mapping.
 - For authored sections, produce a **suggested diff**: new components missing under `components:`, removed components, new variants not yet covered by policy, golden screens that no longer resolve, `inferred` items that code now confirms. Apply only what the user approves.
 - Never delete a `Project decisions` line; mark it superseded and say by what.
+- A correction the user made during `design` becomes a line here once they agree: the rule with its value, the reason, the date. Write it for the whole class of element ("raised surfaces use a shadow, not a border"), not for one screen.
 
 ## Interview
 

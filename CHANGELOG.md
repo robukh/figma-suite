@@ -2,6 +2,33 @@
 
 All notable changes to `figma-suite`.
 
+## 2.4.0
+
+Screens that look chosen for the product, on every kind of surface.
+
+### Added
+
+- **Direction before drawing.** `design` names the default layout, compares it with two that differ in structure, picks one, and names the focal point and one idea that belongs to this product.
+- **Surface profiles.** `reference/surfaces.md` has a short section for marketing sites, web apps, iOS, Android, tablets and desktop apps, with sizes checked against platform sources in December 2026. Only the matching section is read.
+- **Images when they help.** `reference/images.md`: when a photo, illustration or background picture earns its place, where it comes from, how to prompt and place it, and what to do without background removal. `design` considers it for every marketing page and asks once, with the count, before spending Figma AI credits.
+- **Several apps in one repo.** `config.apps[]` gives each app its platform and mode. `discover.mjs` finds them (Next, Vite, Astro, Expo, React Native, Flutter, Capacitor, Xcode, Android, Tauri, Electron, Windows, browser extensions), works from inside an app's folder, and `setup` confirms them. An app may have a short DESIGN.md that `extends` the root one.
+- **Four scan checks**, each for a defect earlier rounds shipped: icon contrast on buttons (S28), a leftover panel fill inside a card (S29), dead space in a card (S30), and a bar that does not match its number (S31). S20 also catches default component text such as "Button".
+- **Optional companions.** Mobbin or Refero for references, a mobile or browser MCP to capture the existing app. Used only when already connected.
+- **Corrections become decisions.** A correction that applies beyond one screen is proposed as a DESIGN.md decision with its reason.
+
+### Changed
+
+- **The design workflow went from nine phases to five steps**, with a light path for small edits. The review, the look and the scan are one step at the end, and a report without their results is labelled an unverified draft. In the 2026-12-19 round no run finished them.
+- **The critic answers 13 yes/no checks** instead of scoring six dimensions, looks at full-size crops first, and returns `ship`, `fix` or `rethink`. One round by default.
+- **DESIGN.md spec 0.5.0.** The checker accepts its section names and order, `motion` tokens and `omitted`.
+
+### Fixed
+
+- The scan `design` pastes is a shorter build, `slop-gate.min.js` (16.8 KB), without the advisory-only checks. Agents trimmed the full one by hand. `audit` keeps `slop-scan.min.js`.
+- Marketing rules no longer push every page towards one pale background and a dense product panel. They ask for a dominant headline, a change of ground between sections and something to look at besides interface cards. In the 2026-12-25 no-library round the owner preferred the bolder 2.3.0 page.
+- S27 no longer counts tab bar labels as content, so an empty lower screen is reported.
+- `plugin-api-deltas.md` no longer says `upload_assets` is the only way to place an image.
+
 ## 2.3.0
 
 Support for Codex and other Agent Skills hosts, and fixes for the skills.sh security warnings.

@@ -1,6 +1,6 @@
 # Craft Floor
 
-Read before drawing, and again at the start of every major section (long sessions drift). Each line is a rule from [anti-slop.md](anti-slop.md); reasoning, exceptions and checks live there. **Bans** hold unless waived in writing; **defaults** are judgment calls that DESIGN.md `Project decisions` can change. Project taste always wins over this file.
+Read before drawing (and again in a long session, which drifts). Each line is a rule from [anti-slop.md](anti-slop.md); reasoning, exceptions and checks live there. **Bans** hold unless waived in writing; **defaults** are judgment calls that DESIGN.md `Project decisions` can change. Project taste always wins over this file.
 
 **Order of priority: complete, then clear, then restrained.** A screen that looks unfinished fails before a busy one does. Restraint means removing what is redundant, never removing what the product needs.
 
@@ -8,7 +8,8 @@ Read before drawing, and again at the start of every major section (long session
 - State the user, the job, the primary action and the platform in one sentence each. Pick the mode from DESIGN.md: `operate` (tools used daily), `consumer` (mobile and lifestyle apps), `persuade` (marketing and landing pages), `read` (content). (P01)
 - **Cover the brief.** List everything the brief asks for. The main frame must show every item, and the brief's central interaction in its populated state (rows selected, item in cart, menu open). Extra states go in extra frames, but the main frame is judged on its own. (P11)
 - **Add the platform's chrome.** Mobile: status bar, home indicator, tab bar when the app has two or more top-level destinations, nav bar with title or back on detail screens. Web app: its navigation shell (top bar or sidebar). Tablet: its nav pattern. Landing page: nav and footer. This is structure, not decoration. (L13)
-- List the content first; every element should trace to something the user needs to know or do. Ask "would I produce this for any similar screen?" and change what is generic. (P02, P03)
+- List the content first; every element should trace to something the user needs to know or do. (P02)
+- **Choose the layout for this product.** Name the default, compare it with two others that differ in structure, and pick. One thing wins attention; one element could only belong to this product. (P03, L03)
 
 ## Bans
 1. No eyebrow or kicker text above a heading. (C01)
@@ -20,6 +21,10 @@ Read before drawing, and again at the start of every major section (long session
 7. No numbering (01/02/03) unless the content is a sequence. (C10)
 
 ## Defaults
+- **The picture tells the truth.** Bars, rings, counts, totals, dates and statuses agree with the numbers beside them. (C13)
+- **Weight follows importance.** What needs attention is louder than what is fine; a grid of equal boxes needs a reason. (L03, L07)
+- Cards hug their content or are filled by it; layout frames inside a card have no fill of their own; an icon on a colored button takes the label's color. (L15, L16, K04)
+- A surface that barely differs from what is behind it needs a border, or no surface at all. Never put a bordered list inside a filled card. (K08, L06)
 - **Icons earn their place; they are not banned.** Use real icons where the platform or task expects them: tab bars, media controls, toolbars, list rows that scan faster with a leading icon, status. Do not repeat one decoratively in every button, heading or tile. If the library has no icon you need, make a minimal icon component (one stroke weight, 16/20/24) instead of substituting text. (K02, K04, K15)
 - **A description under a title must add something** (a reason, consequence, format, next step or per-row data); drop it only when it restates the title. (C02, C03)
 - One primary action per section. At most 4 visible options per decision point. (L01, L02)
@@ -33,5 +38,5 @@ Read before drawing, and again at the start of every major section (long session
 - Bind to variables and instance existing components where they exist. (T11, P04)
 
 ## Before you finish
-- Run the slop scan (bans must be zero), remove only what you can name as redundant (never brief content or platform chrome), then get an independent review. Scores are advice, not a gate. (P05, P08)
+- Look at it full size, get an independent review, remove only what you can name as redundant, then run the slop scan (zero errors). Without the review and the scan it is an unverified draft. (P05, P08)
 - Report what was not verified.

@@ -2,7 +2,8 @@
 // Prints a project/workspace snapshot for the router. Never throws.  node discover.mjs [--project DIR]
 
 import { existsSync, readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
+import { detectApps } from "./apps.mjs";
 import { findWorkspace, loadMappings, loadState, parseDesignMd, projectRootOf, readText, resolveDesignMd, setupChecklist, suiteVersion, tokenSourceFiles } from "./lib.mjs";
 
 const args = process.argv.slice(2);
@@ -10,6 +11,7 @@ const i = args.indexOf("--project");
 const cwd = resolve(i >= 0 ? args[i + 1] : process.cwd());
 const out = [];
 const line = (s = "") => out.push(s);
+const appList = (apps) => apps.map((a) => `${a.path} (${[a.platform, a.designMode].filter(Boolean).join(", ")})`).join("; ");
 
 try {
   const ws = findWorkspace(cwd);
@@ -21,11 +23,22 @@ try {
       if (existsSync(join(cwd, p))) hints.push(p);
     }
     line(`token/design hints in ${cwd}: ${hints.length ? hints.join(", ") : "none"}`);
+    const apps = detectApps(cwd);
+    if (apps.length) line(`apps detected (inferred): ${appList(apps)}`);
   } else {
     const c = ws.config ?? {};
     const projectRoot = projectRootOf(ws, cwd);
     line(`workspace: ${ws.workspace}${ws.configError ? `  (config.json unreadable: ${ws.configError})` : ""}`);
     line(`project: ${c.name ?? "?"} | mode: ${c.mode ?? "?"} | platform: ${c.platform ?? "?"} | naming: ${c.namingPreset ?? "?"}`);
+    if (c.apps?.length) {
+      line(`apps: ${appList(c.apps)}`);
+      const here = projectRoot ? relative(projectRoot, cwd).replace(/\\/g, "/") : "";
+      const current = c.apps.find((a) => here === a.path || here.startsWith(`${a.path}/`));
+      if (current) line(`current app: ${current.path}`);
+    } else if (projectRoot) {
+      const apps = detectApps(projectRoot);
+      if (apps.length > 1) line(`apps detected (inferred, not in config.apps): ${appList(apps)}`);
+    }
     line(`libraries: ${(c.libraries ?? []).map((l) => `${l.name || "?"} (${l.fileKey})`).join(", ") || "none"}`);
     line(`design files: ${(c.designFiles ?? []).map((l) => `${l.name || "?"} (${l.fileKey})`).join(", ") || "none"}`);
 

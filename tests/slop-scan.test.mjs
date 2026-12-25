@@ -1,4 +1,4 @@
-// slop-scan against a mock Figma node tree. Every check runs both builds, which must agree.
+// slop-scan against a mock Figma node tree. Every check runs all builds, which must agree.
 
 import { deepStrictEqual } from "node:assert";
 import { readFileSync } from "node:fs";
@@ -11,6 +11,8 @@ const scripts = join(here, "../skills/figma-suite/scripts");
 // Only these two files from this repo are ever compiled.
 const readable = readFileSync(join(scripts, "slop-scan.js"), "utf8");
 const minified = readFileSync(join(scripts, "slop-scan.min.js"), "utf8");
+const gate = readFileSync(join(scripts, "slop-gate.min.js"), "utf8");
+const ADVISORY_ONLY = new Set([...readable.matchAll(/\/\/ <advisory>\r?\n([\s\S]*?)\/\/ <\/advisory>/g)].flatMap((m) => [...m[1].matchAll(/add\("(S\d+)"/g)].map((x) => x[1])));
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
 let seq = 0;
@@ -46,6 +48,9 @@ const button = (label, primary, icons = 0) =>
 async function run(rootNode, opts = {}) {
   const result = await runBuild(readable, rootNode, opts);
   deepStrictEqual(await runBuild(minified, rootNode, opts), result, "slop-scan.min.js is stale: run scripts/build-slop-scan-min.mjs");
+  // the gate drops whole checks; what it keeps must be identical (S03 is in both, its repeat count is not)
+  const list = (r) => (r.results ?? [r]).flatMap((x) => x.findings.filter((f) => !ADVISORY_ONLY.has(f.id)));
+  deepStrictEqual(list(await runBuild(gate, rootNode, opts)), list(result), "slop-gate.min.js is stale: run scripts/build-slop-scan-min.mjs");
   return result;
 }
 
@@ -193,6 +198,46 @@ const expect = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${labe
   const kicker = stack([text("NEW FEATURE", 12, { textCase: "UPPER" }), text("Team members", 20)]);
   page([kicker]);
   expect("a real kicker is still caught (S10)", (await run(kicker)).findings.some((f) => f.id === "S10" && f.level === "error"));
+}
+
+// S28 to S31: defects that earlier eval rounds shipped
+{
+  const solid = (r, g, b) => [{ type: "SOLID", color: { r, g, b }, boundVariables: { color: { id: "v" } } }];
+  const blue = solid(0.1, 0.34, 0.86), pale = solid(0.97, 0.98, 0.98);
+  const at = (x, y, width, height) => ({ x, y, width, height, absoluteBoundingBox: { x, y, width, height } });
+  const has = (r, id, level) => r.findings.some((f) => f.id === id && (!level || f.level === level));
+  const one = async (child, opts) => { const root = stack([child], at(0, 0, 800, 600)); page([root]); return run(root, opts); };
+
+  const iconButton = (paint) => node("INSTANCE", { name: "Button", fills: blue, width: 120, height: 40 }, [node("INSTANCE", { name: "icon/plus", width: 16, height: 16 }, [node("VECTOR", { width: 12, height: 12, strokes: paint, strokeWeight: 1.5 })]), text("New task", 14, { fills: white })]);
+  expect("dark icon on a primary button is an error (S28)", has(await one(iconButton(ink)), "S28", "error"));
+  expect("icon in the label color passes (S28)", !has(await one(iconButton(white)), "S28"));
+
+  const card = (inner, height = 200) => node("FRAME", { name: "Card", fills: pale, cornerRadius: 8, ...at(100, 100, 400, height) }, [inner]);
+  const rows = () => [text("Health breakdown", 16, at(116, 116, 200, 24)), text("Schedule", 14, at(116, 150, 200, 20)), text("Budget", 14, at(116, 262, 200, 20))];
+  const inner = (extra = {}) => node("FRAME", { name: "Content", layoutMode: "VERTICAL", ...at(116, 116, 368, 168), ...extra }, rows());
+  expect("white panel left inside a grey card is an error (S29)", has(await one(card(inner({ fills: white }))), "S29", "error"));
+  expect("unfilled content frame passes (S29)", !has(await one(card(inner())), "S29"));
+  expect("rounded tile in a card is not a leftover panel (S29)", !has(await one(card(inner({ fills: white, cornerRadius: 8 }))), "S29"));
+  expect("content that fills its card passes (S30)", !has(await one(card(inner())), "S30"));
+  expect("stretched card with an empty bottom is reported (S30)", has(await one(card(inner(), 400)), "S30"));
+  const centered = node("FRAME", { name: "Empty", fills: pale, cornerRadius: 8, ...at(100, 100, 400, 400) }, [text("No projects yet", 16, at(200, 280, 200, 24)), text("Create one", 14, at(200, 310, 200, 20))]);
+  expect("centered content is not dead space (S30)", !has(await one(centered), "S30"));
+
+  const bar = (label, pct) => node("FRAME", { name: "Milestone", ...at(100, 100, 400, 40) }, [text(label, 14, at(100, 100, 200, 20)), node("FRAME", { name: "Progress bar", fills: pale, ...at(100, 130, 400, 8) }, [node("RECTANGLE", { name: "Fill", fills: blue, ...at(100, 130, 4 * pct, 8) })])]);
+  expect("72% drawn as 75% is close enough (S31)", !has(await one(bar("Beta 72%", 75)), "S31"));
+  expect("38% drawn as 50% is an error (S31)", has(await one(bar("Launch 38%", 50)), "S31", "error"));
+  expect("9 of 24 drawn as 50% is an error (S31)", has(await one(bar("9 of 24 tasks", 50)), "S31", "error"));
+  expect("a delta is not the bar's value (S31)", !has(await one(bar("Up +12% this week", 50)), "S31"));
+  const two = node("FRAME", { name: "Rows", ...at(100, 100, 400, 100) }, [bar("Beta 72%", 72), bar("Launch 38%", 38)]);
+  expect("each bar is read against its own row (S31)", !has(await one(two), "S31"));
+
+  const lights = (name) => node("FRAME", { name }, [node("ELLIPSE", { name: "Close", width: 12, height: 12, fills: [{ type: "SOLID", color: { r: 1, g: 0.37, b: 0.34 } }] })]);
+  expect("macOS window buttons may use system colors (S22)", !has(await one(lights("Traffic lights")), "S22", "error"));
+  expect("a raw color elsewhere is still an error (S22)", has(await one(lights("Dots")), "S22", "error"));
+
+  expect("default component text is an error (S20)", has(await one(button("Button", true)), "S20", "error"));
+  const phone = (label) => { const root = stack([text("Balance", 20, at(16, 100, 200, 24)), node("FRAME", { name: "Navigation bar", ...at(0, 770, 393, 80) }, [text(label, 12, at(20, 800, 60, 16))])], { name: "Home", ...at(0, 0, 393, 852) }); page([root]); return run(root, { platform: "touch" }); };
+  expect("tab bar labels do not hide an empty lower screen (S27)", (await phone("Home")).findings.some((f) => f.rule === "L14"));
 }
 
 console.log(failed ? `\n${failed} check(s) failed` : "\nAll slop-scan checks passed");

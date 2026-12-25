@@ -11,7 +11,8 @@ Load [official-skills.md](../reference/official-skills.md) only for step 4. Sche
 ## Steps
 
 1. **Detect.** Read the `NEXT:` line of the snapshot (`discover.mjs`). `setup (upgrade; incomplete: ...)` means a workspace exists but items are missing: continue with the steps below on top of it. Mode is `codebase` when the directory has `package.json`, `pyproject.toml`, `Cargo.toml`, `.git` or sources (workspace `{project}/.figma-suite/`), else `standalone` (workspace `~/.figma-suite/{project}/`, no `--to-code`).
-   *Verify:* you can name the mode and the workspace path.
+   When the snapshot lists more than one app, write them to `config.apps[]` ([config-schema.md](../reference/config-schema.md#field-notes)). A web framework alone does not say whether a folder is a site or an app, so keep these `inferred` until step 8.
+   *Verify:* you can name the mode, the workspace path and the apps.
 2. **Read what exists.** Load `config.json` and use its `libraries` and `designFiles`. Ask for Figma URLs only when both arrays are empty; then extract `fileKey` from each URL and call `get_metadata` for the name.
    *Verify:* at least one library or design file is known.
 3. **Scan the code** (codebase mode). Tokens in the discovery order of [SKILL.md](../SKILL.md#workspace-and-discovery) (name, type, value, category, mode); record the token files in `tokenPaths` / `cssVarsPath` / `tailwindConfigPath`. Components in `componentPaths` (or `src/components/ui`, `src/components`, `components/`): name, props (variant unions, booleans, strings, ReactNode slots), tokens used, imports; assign build tiers. Conventions for `code-rules.md`: styling system, token reference style, file naming and exports.
@@ -21,17 +22,17 @@ Load [official-skills.md](../reference/official-skills.md) only for step 4. Sche
 6. **Create `DESIGN.md`** at `designMdPath` (default: project root) by following [design-md.md](design-md.md), Create. Fold in `design-rules.md` if it exists (layout, typography, iconography, "do not"), then rename it to `design-rules.md.bak`. If `DESIGN.md` already exists, refresh only the generated blocks and list proposed edits to authored sections in the summary.
    *Verify:* the file exists and parses.
 7. **Check and record state.** Run the "Done when" command. Fix every error it prints and run it again.
-8. **Summarize and ask once.** About ten lines: mode, workspace path, libraries and design files, token and component counts, mapping status counts, files written, items marked `inferred`, anything skipped and why, and what changed from 1.x. Then ask one batched question with the host's question UI when available (recommended option first): confirm the `mode`, the voice (casing, banned words) and the icon policy, or give corrections. Write the answers into `DESIGN.md` Project decisions as *confirmed*. Next steps to offer: `sync`, `build-library`, `design`.
+8. **Summarize and ask once.** About ten lines: mode, workspace path, libraries and design files, token and component counts, mapping status counts, files written, items marked `inferred`, anything skipped and why, and what changed from 1.x. Then ask one batched question with the host's question UI when available (recommended option first): confirm the `mode` (with several apps: the list of apps with platform and mode), the voice (casing, banned words) and the icon policy, or give corrections. Write the answers into `DESIGN.md` Project decisions as *confirmed*. Next steps to offer: `sync`, `build-library`, `design`.
 
 ## Inferred defaults
 
 | Setting | How it is inferred |
 |---|---|
-| `platform` | `react-native` / `expo` → `mobile-cross`; `next`, `nuxt`, `svelte`, `vite` → `web-desktop`; Swift / Kotlin → `mobile-ios` / `mobile-android`; else ask in step 8 |
+| `platform` | the snapshot's `apps detected` line; else ask in step 8 |
 | `namingPreset` | match existing Figma components or code props; default `figma-standard` |
 | `tokenSource` | first hit in the discovery order |
 | `fileLayout`, `componentLayout`, `darkModeStrategy` | existing Figma pages and `.dark` selectors; else `page-per-component`, `full`, `variable-modes` |
-| `DESIGN.md` `mode` | `consumer` for mobile and lifestyle apps, `operate` for tools, `persuade` for marketing sites |
+| `DESIGN.md` `mode` | the main app's `designMode`; `consumer` for mobile and lifestyle apps, `operate` for tools, `persuade` for marketing sites |
 
 ## Rules
 

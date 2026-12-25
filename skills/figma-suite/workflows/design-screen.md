@@ -1,78 +1,81 @@
 # Workflow: Design Screen
 
-Design a screen or flow the way a senior product designer would: from the user's job and a content inventory, using the project's own components and tokens, subtracting before decorating, and reviewed by someone who did not build it. Figma's official skills own the mechanics; this workflow owns the judgment.
+Design a screen or flow the way a senior product designer would: decide what this product needs, choose a layout for it, build it from the project's own components, then prove it works. Figma's official skills own the mechanics; this workflow owns the judgment.
 
-**Contents:** [Load first](#load-first) · [Phases](#phases) · [Running the slop scan](#running-the-slop-scan) · [The critique loop](#the-critique-loop) · [Report](#report) · [Flows](#multi-screen-flows) · [Updating a screen](#updating-an-existing-screen) · [Prototyping](#prototyping-only-if-asked)
+**Contents:** [Load first](#load-first) · [1 Brief](#1-brief) · [2 Direction](#2-direction) · [3 Build](#3-build) · [4 Prove it](#4-prove-it) · [5 Report](#5-report) · [Flows](#multi-screen-flows) · [Existing screens](#changing-an-existing-screen) · [Prototyping](#prototyping-only-if-asked)
 
 ## Load first
 
-1. `figma-use` and `figma-generate-design` ([official-skills.md](../reference/official-skills.md)); `create_session` for the target design file.
-2. [craft-floor.md](../reference/craft-floor.md). Re-read it at the start of each major section, because long sessions drift back toward defaults.
-3. On demand: [anti-slop.md](../reference/anti-slop.md), [ux-checklist.md](../reference/ux-checklist.md), [critique-rubric.md](../reference/critique-rubric.md).
+1. `figma-use` and `figma-generate-design` ([official-skills.md](../reference/official-skills.md)); `create_session` for the target file.
+2. [craft-floor.md](../reference/craft-floor.md), and the **one** section of [surfaces.md](../reference/surfaces.md) that matches the surface.
+3. On demand: [anti-slop.md](../reference/anti-slop.md) for a rule's reasoning, [ux-checklist.md](../reference/ux-checklist.md) for states and data.
 
-## Phases
+**Light path.** A small change to an existing screen (a section, a state, a copy or spacing fix) keeps the screen's direction: skip step 2, build it, then do step 4 on what changed.
 
-**0. Load context.** Read the project snapshot: DESIGN.md, mapping files, config. If the contract is **STALE**, offer `sync` first. If DESIGN.md is missing, derive a flagged draft ([design-md.md](design-md.md)) and continue; do not block. Pick the mode from DESIGN.md, or by the brief: `operate` for work tools, `consumer` for mobile and lifestyle apps, `persuade` for marketing and landing pages, `read` for content. Pick the target design file (ask only if there are several).
+## 1. Brief
 
-**1. Brief.** One sentence each: user, job ("when ___ the user wants ___ so they can ___"), primary action, platform, success. Look for existing specs (`docs/specs/`, `docs/wireframes/`), code for the same screen, and an existing Figma screen (`get_metadata`). List the screen's states. **Write the brief-coverage list:** every item the brief asks for, plus the platform's chrome (mobile: status bar, home indicator, tab bar when the app has several top-level destinations, nav bar; web app: navigation shell; landing page: nav and footer). The main frame must show all of it, and the brief's central interaction in its populated state.
+- **Context.** DESIGN.md, mappings and config from the project snapshot. **STALE** contract: offer `sync` first. No DESIGN.md: write a flagged draft ([design-md.md](design-md.md)) and continue.
+- **Surface.** Which app is this for? With `config.apps[]`, take the one the request names or whose folder you are in, and use its platform, mode and DESIGN.md. Ask only when two fit equally. Modes: `operate` for tools, `consumer` for mobile and lifestyle apps, `persuade` for marketing, `read` for content.
+- **One sentence each:** user, job ("when ___ they want ___ so they can ___"), primary action. Look for specs, code and an existing Figma version of the screen.
+- **Coverage list:** everything the brief asks for plus the platform's shell. The main frame shows all of it, with the central interaction in its populated state (rows selected, item in cart).
+- **Content.** Real copy from specs, otherwise realistic data that adds up: totals match rows, percentages match counts, dates match the story. Include one long and one awkward value. Give every image area a source: a project asset, an image already in the file, a generated image, or a placeholder that looks finished (a tinted tile with a fitting icon or simple shape, never the word "Photo" or an empty box).
 
-**2. Content inventory.** List every piece of content with its user need and a verdict: *must-say*, *can-defer*, *cut*. Pull real copy from specs; invent realistic data (short, typical, very long). Plan the state frames. **Checkpoint:** show the user the brief, the inventory and the structure from phase 3 in one compact message and get one go-ahead. After that, build without further questions unless something blocks. If no user can answer (an autonomous or delegated run), state your assumptions at the top of the report and continue; do not stall.
+## 2. Direction
 
-**3. Structure plan.** Describe the layout in text: platform chrome, regions, order by priority, the one focal point, the one primary action, at most five content groups and four options per decision point, and how the screen fills its viewport with the content the product would really show. Then run the defaults review: "would I produce this for any similar screen?" Change what is generic. Check the plan against the ux-checklist (needs, states, flows).
+Decide on paper. This is the step that keeps the screen from looking like everyone else's.
 
-**4. Hierarchy.** Choose the text styles per level (≤4 sizes on product screens; consumer and marketing screens may add one display size), spacing by role, and the alignment axis. Squint test the plan.
+1. **References**, when available: the project's own best screens first (DESIGN.md → Reference screens), then a connected reference tool ([companions](../reference/official-skills.md#optional-companions)). For each, write what to take and why it works there. Take the reason, not the look. Never describe a product from memory as if you had seen it.
+2. **Name the default:** the layout any tool would produce for this brief.
+3. **Two alternatives** that differ from it in structure: what leads, how content is grouped (by time, person, object, urgency), the navigation model, or the density. A different color or copy is not a different layout.
+4. **Pick one** and say why in a sentence. Keep the default only if you can say why it serves this user better.
+5. **Focal point:** the one thing the user must notice first, and how it wins (size, position or color).
+6. **One idea of its own:** an element that shows this product's subject in the form that suits it (a route as a line, a week as a rhythm, a balance against its limit). It must carry real information, not look like something else (a grey bar reads as a loading skeleton), use the project's tokens and standard controls, and fail this test: could it move to an unrelated product unchanged? On `operate` screens it is a better way to see the data, never a costume.
+7. **Images:** would a photo, illustration or background picture do a real job here? Always ask this for marketing pages and visual consumer screens. If yes, follow [images.md](../reference/images.md): you can generate them, with the user's go-ahead.
 
-**5. Build.** Follow `figma-generate-design` for discovery (Code Connect → libraries → whole-frame inventory → gap search), for the wrapper frame, for componentizing repeats, and for the build in retry-safe phases. figma-suite specifics:
-- Resolve each code component to its Figma component through `component-mappings/{id}.json`; set variants and text through `propertyMap.values` (the code value `"primary"` becomes Figma `Type=Primary`). `figma-only` components are used as-is; `code-only` ones have no Figma node.
-- Respect DESIGN.md `components:` policy (allowed variants, icon policy) and `Project decisions`.
-- Bind every fill, stroke, radius, padding side and gap to the role-correct semantic variable; apply Text Styles; every container of related children is auto-layout ([component-craft.md](../reference/component-craft.md)).
-- Icons come from the design system's icon component or the codebase SVG. Use them where the platform or task expects them (tab bar, media controls, toolbars, scannable list rows). If the library lacks an icon you need, create a minimal icon component on your page (one stroke weight, 16/20/24 grid, `createNodeFromSvg`) rather than substituting text. Do not put one in every button.
-- Assert the product font family after building (the official skill's read-back).
-- Build the state frames from phase 2 next to the main screen, named `<Screen> / <state>` (for example `Team settings / Invite open`).
-- **When the system lacks something you need, do not flatten the design to fit.** A missing spacing tier or display type size: use an on-scale raw value (multiples of 4 or 8; landing pages need 64 to 120px section spacing and a display size), record it as an exception and report the library gap (offer `sync` or `build-library` afterwards). A missing component variant (for example a destructive Button): use the nearest variant, override only the minimum (a bound semantic color), record it, and propose the variant. Local helper components for repeated rows and missing icons are allowed on your own page (componentize repeats, per `figma-generate-design`); do not edit the library's components or variables during `design` unless asked.
-- **Platform chrome and density:** build the chrome from phase 1 (status bar, tab bar, nav) so the screen reads as a real app screen, and fill the viewport with realistic content; if the bottom third of a mobile screen is empty, something the product would show is missing.
-- A change to a main component may not reach instances that already carry overrides; re-check placed instances after editing a component.
+**Checkpoint:** show the brief, the content, the direction and any images to generate (how many, what for, that they use Figma AI credits) in one short message and get one go-ahead. If no user can answer, state the assumptions in the report and continue. When the user wants to choose visually, build two directions as frames, not more than three.
 
-**6. Mechanical gate.** Run the slop scan ([below](#running-the-slop-scan)). Fix every `error`; list `advisory` findings. A waiver needs a written reason and goes in the report (and in DESIGN.md `Project decisions` if it is a standing decision).
+## 3. Build
 
-**7. Subtract pass.** For each badge, border, subtitle, card, metric and repeated label ask "what is lost if this goes?" and remove what you can name as redundant or decorative, using the redundancy test in [anti-slop.md](../reference/anti-slop.md#icon-and-description-decision-tables). Never remove brief content, platform chrome or icons the platform expects. Finding nothing to remove is a valid result; log what you removed.
+Follow `figma-generate-design` for discovery, the wrapper frame, componentizing repeats and retry-safe batches. On top of it:
 
-**8. Critique.** The [critique loop](#the-critique-loop) in a fresh context.
+- Resolve code components through `component-mappings/{id}.json` and respect DESIGN.md's `components:` policy and decisions.
+- Check that the product font is available before drawing; name the substitute if it is not.
+- Bind every fill, stroke, radius, padding and gap to the role-correct semantic variable and apply Text Styles. Layout frames inside a card have no fill of their own.
+- Replace every default a component arrives with: labels, tab and nav items, icons, sample text.
+- **Icons:** library first, then the codebase's SVG, then a minimal icon component on your page. An icon on a colored button takes the label's color.
+- **When the system lacks something, do not flatten the design to fit.** Use an on-scale raw value (multiples of 4) or the nearest variant with a minimal override, record it, and report the gap. If a component cannot show a value (a meter with fixed steps), build a local one that can. Do not edit the library during `design`.
+- Build state frames beside the main screen, named `<Screen> / <state>`, for the states the brief implies.
 
-**9. States and handoff.** Confirm the state frames exist (or are marked "n/a — reason"), add annotations only where behavior is not visible (interactions, open decisions), and write the report. One composition screenshot and one after a visual fix; the latest passing screenshot is final.
+## 4. Prove it
 
-## Definition of done
+A screen is a draft until this step has run. Its outputs go into the report.
 
-Before reporting, confirm each (a skipped item goes in "not verified"):
-- [ ] The brief-coverage list is fully visible in the main frame, including the platform chrome and the central interaction in its populated state.
-- [ ] The slop scan ran **after the last edit** with 0 errors (bans). Advisories are read, not all fixed.
-- [ ] The subtract pass ran and its removals (if any) are logged.
-- [ ] The critic reviewed in a fresh context; scores are reported as they are (advisory, not a gate) with the open findings.
-- [ ] The product font was asserted, and state frames exist or are marked n/a with a reason.
-- [ ] Project facts in DESIGN.md are validated (`check-contract.mjs --design-md <file>` when there is no workspace).
+1. **Look.** Screenshot the main frame, then crops of its sections at readable size: `await section.screenshot({ scale: 1 })` in one `use_figma` call. A tall page in one image hides defects. Check the coverage list, the focal point (does it win in a thumbnail?), and the **truth pass:** every bar, ring, count, date and status agrees with the number beside it.
+2. **Critic.** Run [critique-rubric.md](../reference/critique-rubric.md) in a fresh context. It returns `ship`, `fix` or `rethink`.
+   - `fix`: make the listed changes. `rethink`: go back to step 2 with the reason and take another alternative.
+   - One round. A second only if a P0 or P1 is still open. Duplicate the frame before a rethink and keep the better version, not the later one.
+3. **Subtract.** Remove what you can name as redundant. Never remove brief content, platform shell or icons the platform expects. Removing nothing is a valid result.
+4. **Scan, last.** Paste `scripts/slop-gate.min.js` whole into `use_figma`, editing only its constants (a trimmed copy does not count as a scan): `ROOT_IDS` (screen and state frames on the same page), `PLATFORM` (`"desktop"` or `"touch"`), `CASING`. It is read-only. Fix every `error`; read the advisories. Run it again only if you fixed errors. A finding that is wrong for this screen goes in `ALLOW` with a written reason.
 
-## Running the slop scan
+## 5. Report
 
-1. Open `scripts/slop-scan.min.js` (same checks as the readable `slop-scan.js`, about a third smaller; the readable file is the source and what you read when a finding looks wrong). Set `ROOT_IDS` (the screen frame and its state frames; they must be on the same page), `PLATFORM` (`"desktop"` or `"touch"`), `CASING`, and optionally `ALLOW` (rule IDs waived with a reason). Edit only those constants.
-2. Run it through `use_figma` as the **whole** script (read-only; it returns `{ findings, counts, truncated }` and mutates nothing). Put every frame (screen and state frames) in `ROOT_IDS` so the scan runs once, then once more after the last edit. Do not paste a trimmed copy to save tokens: a partial scan is not a scan, and the checks you drop are the ones you will miss. It switches to the frame's page itself; check that `scanned` roughly matches the node count you expect.
-3. Fix `error` findings by editing the design, re-run. The scan is mechanical: it cannot judge taste, which is what phase 8 is for. Findings that look wrong are reported as such (a false positive tuned out via `ALLOW` with a reason), not silently ignored.
+Compact, in this order:
 
-## The critique loop
+- **Result:** frame links or ids, and the direction in one sentence with the alternatives you rejected.
+- **Proof:** critic verdict and open findings; scan errors and advisories after the last edit; waivers with reasons. If either did not run, start the report with **"Unverified draft"** and say why.
+- **System:** what was reused, exceptions and library gaps.
+- **Not verified:** dark mode, other widths, real data, prototype.
 
-Follow [critique-rubric.md](../reference/critique-rubric.md): spawn the critic in a fresh context with the brief, DESIGN.md and the frame's `fileKey`/`nodeId`; it reviews before seeing scan output, scores six dimensions 0–4 and returns P0–P3 findings with rule IDs. Fix the highest-severity findings (related ones can go in the same round), at most two rounds, and ask the critic whether the new version is better than the previous one. Keep the better version.
-
-## Report
-
-Return a compact report: brief; what was reused (components, variables, styles); scan result (errors fixed, advisories, waivers); removals from the subtract pass; critic scores and open findings; **not verified** (dark mode, real data, prototype, other platforms). No lengthy narration.
+**Learn from corrections.** When the user changes or rejects something that would apply to other screens too, propose one `Project decisions` line: the rule with its value, their reason, the date. If they gave no reason, suggest one marked `inferred`. Write it only after they agree.
 
 ## Multi-screen flows
 
-Build each screen through phases 3–9, then check the flow: shortest path to the goal, entry/next/recovery on every screen, the same component behaving the same everywhere, consistent vocabulary, destructive steps confirmed once. Arrange left to right with a consistent gap, label transitions ("Tap Continue"), and group the screens in a named section. In FigJam use connectors; in Design files use arrows.
+Decide the direction once for the flow. Build each screen, then check the flow: shortest path to the goal; entry, next step and way back on every screen; the same component and words for the same thing; destructive steps confirmed once. Arrange left to right in a named section with labelled transitions. Step 4 runs over all screens together.
 
-## Updating an existing screen
+## Changing an existing screen
 
-Read it first (`get_design_context`/`get_metadata`) and screenshot it. Identify sections to add, change or remove; confirm before deleting anything. Prefer `swapComponent()` for compatible swaps, keep x/y/size of children in non-auto-layout parents, then run phases 6–8 on the result.
+Screenshot it and read it first (`get_design_context`, `get_metadata`). List what stays, changes and goes; confirm before deleting. Prefer `swapComponent()`. For a redesign, include the current screen as one of the options in step 2, and capture the running app when a device or browser tool is connected.
 
 ## Prototyping (only if asked)
 
-Add connections with `use_figma` (tap triggers, Navigate To / Back / Open Overlay, Smart Animate preferred), set the starting frame, and describe the interaction sequence. Motion states what changed; at most one authored moment; 150–250 ms for product UI.
+Load `figma-add-prototyping` and wire the flow with it. Motion shows what changed. Actions repeated many times a day get none; menus 150 to 250 ms, sheets and dialogs 200 to 500 ms, ease-out, leaving the way they came.

@@ -214,6 +214,16 @@ export const normHeading = (s) =>
     .replace(/\s+/g, " ")
     .trim();
 
+// DESIGN.md spec section names (and older ones) -> the key our checks use
+const SECTION_ALIASES = {
+  "brand and style": "overview",
+  "layout and spacing": "layout",
+  "elevation and depth": "elevation",
+  "motion and microinteraction": "motion",
+  "motion and microinteractions": "motion",
+  "voice and content strategy": "voice and content",
+};
+
 export function parseDesignMd(md) {
   const { front, body } = splitFrontMatter(md);
   let data = {};
@@ -227,7 +237,8 @@ export function parseDesignMd(md) {
   }
   const sections = [];
   for (const m of body.matchAll(/^##\s+(.+?)\s*$/gm)) {
-    sections.push({ title: m[1], key: normHeading(m[1]), index: m.index });
+    const key = normHeading(m[1]);
+    sections.push({ title: m[1], key: SECTION_ALIASES[key] ?? key, index: m.index });
   }
   const blocks = {};
   const fm = front ?? "";
@@ -240,8 +251,8 @@ export function parseDesignMd(md) {
   return { hasFront: front !== null, data, parseError, sections, blocks, body };
 }
 
-// token paths: colors.x, typography.x, rounded.x, spacing.x (and deeper)
-export const TOKEN_ROOTS = ["colors", "typography", "rounded", "spacing"];
+// token paths: colors.x, typography.x, rounded.x, spacing.x, motion.x (and deeper)
+export const TOKEN_ROOTS = ["colors", "typography", "rounded", "spacing", "motion"];
 
 export function resolveRef(data, path) {
   let cur = data;
@@ -379,8 +390,12 @@ export function findWorkspace(cwd, explicit) {
     }
   };
   if (explicit) return tryDir(resolve(explicit));
-  const proj = tryDir(join(cwd, ".figma-suite"));
-  if (proj) return proj;
+  // walk up, so running inside apps/web finds the repo's workspace; stop at the repo root
+  for (let d = resolve(cwd); ; d = dirname(d)) {
+    const proj = tryDir(join(d, ".figma-suite"));
+    if (proj) return proj;
+    if (existsSync(join(d, ".git")) || d === dirname(d) || (home() && d === resolve(home()))) break;
+  }
   // Host-neutral location first; keep the old Claude-specific location as a fallback for existing workspaces.
   for (const base of [join(home(), ".figma-suite"), join(home(), ".claude", "figma-suite")]) {
     if (!existsSync(base)) continue;
@@ -398,7 +413,7 @@ export function findWorkspace(cwd, explicit) {
 export function projectRootOf(ws, cwd) {
   const c = ws.config ?? {};
   if (c.mode === "standalone" && !c.projectPath) return null;
-  if (!c.projectPath) return cwd;
+  if (!c.projectPath) return basename(ws.workspace) === ".figma-suite" ? resolve(ws.workspace, "..") : cwd;
   if (isAbsolute(c.projectPath)) return c.projectPath;
   const base = basename(ws.workspace) === ".figma-suite" ? resolve(ws.workspace, "..") : ws.workspace;
   return resolve(base, c.projectPath);

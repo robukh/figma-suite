@@ -28,6 +28,7 @@ Rules that keep generated UI from looking like generated UI. Each rule has a sta
 | C09 | ban | No fabricated proof (round stats, invented testimonials, fake urgency) or placeholder names (Lorem, Acme, John Doe). Data is realistic at short, average and very long lengths | Take copy from specs; label synthetic data as synthetic | S20 |
 | C10 | ban | No 01/02/03 numbering unless the content is a real sequence | A numbered list or steps component for sequences | S10 |
 | C11 | default | Casing is a project decision; default sentence case. ALL-CAPS only for short glanceable labels the project allows | Title Case is the most common LLM drift | S11 |
+| C13 | default | Charts, bars, rings, counts, totals, dates and statuses agree with the numbers and text beside them | If a component cannot show the value, build a local one that can and record it | S31 |
 | C12 | default | Copy speaks to the user's task, not the system's internals | "Manage notifications", not "Configure webhook" | — |
 
 ## Hierarchy and layout
@@ -48,6 +49,8 @@ Rules that keep generated UI from looking like generated UI. Each rule has a sta
 | L12 | default | Do not alternate image sides in a strict zig-zag | Landing pages only; vary the rhythm | — |
 | L13 | default | Include the platform's chrome: mobile status bar, home indicator, tab bar (when the app has two or more top-level destinations), nav bar with title or back on detail screens; web app navigation shell; landing page nav and footer | Chrome is structure, not decoration; cutting it makes a screen read as a fragment. Skip only for modals and overlays | S27 |
 | L14 | default | Fill the screen with the content the product would really show; no empty bottom third on mobile, no sparse sketch | Add the secondary list, summary or navigation a real screen has, not filler | S27 |
+| L15 | default | A layout frame inside a card has no fill of its own | Clear the default white fill; use a radius and padding if it is meant as a tile | S29 |
+| L16 | default | A card hugs its content or is filled by it; no stretched card with an empty lower part | Align the row to the top, or give the space to something real | S30 |
 
 ## Components
 
@@ -56,7 +59,7 @@ Rules that keep generated UI from looking like generated UI. Each rule has a sta
 | K01 | default | At most one primary button per section | | S25 |
 | K02 | default | Do not put an icon in every button; an icon inside a button must add meaning the label lacks (table below) | One meaningful icon, or none. Icons elsewhere (K15) are fine | S01 |
 | K03 | default | Icon-only controls have an accessible name and a tooltip; never icon-only for destructive actions | Toolbars and row actions only | S01 |
-| K04 | default | One icon family, one stroke weight, one size set, from a real library; never drawn by the model; icon color equals label color | Instance the icon component or import the codebase SVG | S02 |
+| K04 | default | One icon family, one stroke weight, one size set, from a real library; never drawn by the model; icon color equals label color | Instance the icon component or import the codebase SVG | S02, S28 |
 | K05 | default | Navigation and tab bars show icon plus visible label; ≤5 top-level items; current location marked | | — |
 | K06 | default | A badge or pill is for a defined status or count; at most one per row; status is never color-only | Plain text for everything else | S12 |
 | K07 | ban | No colored side-stripe border (>1px) on cards, callouts or list items | Semantic surface plus icon plus neutral body text | S06 |
@@ -92,13 +95,13 @@ Rules that keep generated UI from looking like generated UI. Each rule has a sta
 |---|---|
 | P01 | Write the brief before frames: user, job, primary action, platform, success |
 | P02 | Content inventory first: every element traces to a user need, or it is cut |
-| P03 | Defaults review of the structure plan: "would I produce this for any similar screen?" |
+| P03 | Direction before drawing: name the default layout, compare two that differ in structure, pick one with a reason |
 | P04 | Reuse existing components, variables and styles before creating; componentize repeats |
 | P05 | Subtract pass: for each element ask what is lost if it goes; remove only what you can name as redundant or decorative (never brief content or platform chrome); log removals. Nothing found is a valid result |
 | P11 | Cover the brief: list everything it asks for; the main frame shows each item and the central interaction in its populated state (selection, cart, open menu). Other states go in extra frames, but the main frame is judged alone |
 | P06 | State matrix per screen (empty, loading, error, partial, success, permission, offline where relevant) and edge content |
 | P07 | Consistency across screens: the same component is used the same way |
-| P08 | Review in a fresh context; fix the highest-severity findings (related ones together), at most 2 rounds, ask whether the new version is better, keep the better one. Scores are advice, not a gate |
+| P08 | Review in a fresh context; one round, a second only for an open P0 or P1; keep the better version, not the later one |
 | P09 | Findings carry severity P0–P3 and cite rule IDs; list what was not verified |
 | P10 | Waivers and overrides are written with a reason in DESIGN.md `Project decisions` |
 

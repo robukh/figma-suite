@@ -13,7 +13,7 @@ when_to_use: >
   design taste. For raw Plugin API questions or Code Connect syntax alone, the
   official figma-use / figma-code-connect skills are enough.
 argument-hint: "[setup|sync|build-library|design|design-md|audit|update-guide] [options]"
-allowed-tools: Read, Write, Edit, Glob, Grep, Agent, Bash(node *), mcp__figma__create_session, mcp__figma__get_libraries, mcp__figma__get_design_context, mcp__figma__get_screenshot, mcp__figma__get_metadata, mcp__figma__search_design_system, mcp__figma__use_figma, mcp__figma__get_variable_defs, mcp__figma__get_code_connect_map, mcp__figma__get_code_connect_suggestions, mcp__figma__get_context_for_code_connect
+allowed-tools: Read, Write, Edit, Glob, Grep, Agent, Bash(node *), mcp__figma__create_session, mcp__figma__get_libraries, mcp__figma__get_design_context, mcp__figma__get_screenshot, mcp__figma__get_metadata, mcp__figma__search_design_system, mcp__figma__use_figma, mcp__figma__save_file_version, mcp__figma__get_variable_defs, mcp__figma__get_code_connect_map, mcp__figma__get_code_connect_suggestions, mcp__figma__get_context_for_code_connect
 compatibility: >
   Requires the official Figma MCP server (https://mcp.figma.com/mcp), a first-party
   remote endpoint operated by Figma, Inc. use_figma sends Figma Plugin API code to that
@@ -57,7 +57,7 @@ The arguments are whatever follows the skill's name in the user's message (`/fig
 | `setup` (also the upgrade from 1.x) | [setup.md](workflows/setup.md) | config-schema, mapping-schema, design-md-template |
 | `sync` (`--tokens`, `--components`, `--to-figma`, `--to-code`) | [sync.md](workflows/sync.md) | mapping-schema, token-map |
 | `build-library` | [build-library.md](workflows/build-library.md) | component-contracts, component-craft, plugin-api-deltas |
-| `design <description>` | [design-screen.md](workflows/design-screen.md) | craft-floor first; anti-slop, ux-checklist, critique-rubric on demand |
+| `design <description>` | [design-screen.md](workflows/design-screen.md) | craft-floor, one section of surfaces; critique-rubric at the review step; the rest on demand |
 | `design-md` | [design-md.md](workflows/design-md.md) | design-md-template, craft-floor |
 | `audit` | [audit.md](workflows/audit.md) | component-craft §6, anti-slop, critique-rubric |
 | `update-guide` | [update-guidelines.md](workflows/update-guidelines.md) | design-md-template |
@@ -79,12 +79,12 @@ The arguments are whatever follows the skill's name in the user's message (`/fig
 - Record sync state (only after a clean sync): add `--write-state`.
 - Setup is done only when `check-contract.mjs --setup --write-state` exits 0: it also requires the workspace files, `DESIGN.md` and `state.json`, and no leftover `design-rules.md`.
 - Verify a component: paste `scripts/verify-component.js` into `use_figma` ([component-contracts.md](reference/component-contracts.md#verification)).
-- Scan a screen for slop: paste `scripts/slop-scan.min.js` into `use_figma` ([design-screen.md](workflows/design-screen.md)).
+- Scan a screen: paste `scripts/slop-gate.min.js` into `use_figma` ([design-screen.md](workflows/design-screen.md)). `slop-scan.min.js` adds the advisory-only checks, for `audit`.
 - Compare a build to its frame: `node "<skill-dir>/scripts/compare.mjs" <figma.png> <app.png> --width <frame pt width> [--mask-top N] [--mask-bottom N] [--out DIR] [--json]` — per band: how far it moved (`shift`) and what still differs (`mismatch`). Exit 1 = over a bar, or a gap that grew. Trust it over eyeballing a screenshot.
 
 ## Workspace and discovery
 
-Workspace = `{project-root}/.figma-suite/` (default, shareable) or `<HOME>/.figma-suite/{project-name}/` (personal; always for standalone). Existing workspaces under `<HOME>/.claude/figma-suite/` remain discoverable as a legacy fallback. `discover.mjs` finds it, `config.json` describes it. Token sources are auto-discovered in this order: `design-tokens/*.tokens.json` (W3C DTCG) → `tokens/**/*.json` (Style Dictionary) → `tailwind.config.*` → CSS custom properties (`src/global.css`, `src/styles/globals.css`) → `theme.ts|js`. A project may reference several libraries and design files.
+Workspace = `{project-root}/.figma-suite/` (default, shareable) or `<HOME>/.figma-suite/{project-name}/` (personal; always for standalone). Existing workspaces under `<HOME>/.claude/figma-suite/` remain discoverable as a legacy fallback. `discover.mjs` finds it, `config.json` describes it. Token sources are auto-discovered in this order: `design-tokens/*.tokens.json` (W3C DTCG) → `tokens/**/*.json` (Style Dictionary) → `tailwind.config.*` → CSS custom properties (`src/global.css`, `src/styles/globals.css`) → `theme.ts|js`. A project may reference several libraries and design files. A repo with several products lists them in `config.apps[]`, each with its own platform and mode; the snapshot names them.
 
 ## Safety rules (apply to every workflow)
 
@@ -105,7 +105,7 @@ The reasoning and the reject list live in [component-craft.md](reference/compone
 
 ## Design quality
 
-Screens are designed from a brief and a content inventory, checked by `slop-scan.js`, subtracted, and reviewed by a fresh-context critic. Read [craft-floor.md](reference/craft-floor.md) before drawing and again at the start of each major section. Project taste overrides generic defaults, in this order: `DESIGN.md` project decisions → [anti-slop.md](reference/anti-slop.md) defaults → general judgment. Bans can be waived only with a written reason.
+Screens start from a brief and a chosen direction, follow the conventions of their surface ([surfaces.md](reference/surfaces.md): site, web app, iOS, Android, tablet, desktop app), and end with proof: a look at full size, a fresh-context critic, and the scan. **A screen without the critic verdict and the scan counts in its report is an unverified draft; say so.** Read [craft-floor.md](reference/craft-floor.md) before drawing. Project taste overrides generic defaults, in this order: `DESIGN.md` project decisions → [anti-slop.md](reference/anti-slop.md) defaults → general judgment. Bans can be waived only with a written reason.
 
 ## Naming
 

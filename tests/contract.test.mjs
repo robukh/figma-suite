@@ -125,6 +125,47 @@ const dirs = [];
   expect("--design-md lints a lone file (exit 0, mappings only warn)", r.status === 0 && out.errors === 0 && out.findings.some((f) => f.id === "component-no-mapping" && f.level === "warn"));
 }
 
+// several apps in one repo
+{
+  const d = fresh(); dirs.push(d);
+  const put = (p, body) => { mkdirSync(join(d, p, ".."), { recursive: true }); writeFileSync(join(d, p), typeof body === "string" ? body : JSON.stringify(body)); };
+  put("package.json", { workspaces: ["apps/*", "packages/*"] });
+  put("apps/web/package.json", { dependencies: { next: "16" } });
+  put("apps/landing/package.json", { dependencies: { next: "16" } });
+  put("apps/mobile/package.json", { dependencies: { expo: "54" } });
+  put("apps/mobile/ios/App.xcodeproj/project.pbxproj", "IPHONEOS_DEPLOYMENT_TARGET = 18.0");
+  put("apps/desktop/package.json", { devDependencies: { electron: "40" } });
+  put("packages/ui/package.json", { devDependencies: { vite: "8", react: "19" } });
+  put("apps/api/package.json", { dependencies: { fastify: "5" } });
+  const snapshot = (dir) => spawnSync(process.execPath, [discover, "--project", dir], { encoding: "utf8" }).stdout;
+  const line = snapshot(d).match(/^apps detected.*$/m)?.[0] ?? "";
+  expect("detects each app with its platform", ["apps/web (web-desktop, operate)", "apps/landing (landing, persuade)", "apps/mobile (mobile-cross, consumer)", "apps/desktop (desktop-cross, operate)"].every((s) => line.includes(s)));
+  expect("libraries and services are not apps", !/packages\/ui|apps\/api/.test(line));
+
+  const cfg = join(d, ".figma-suite/config.json");
+  const withApps = (apps) => edit(cfg, (s) => JSON.stringify({ ...JSON.parse(s), apps }));
+  withApps([{ path: "apps/web", platform: "web-desktop", designMode: "operate" }, { path: "apps/mobile", platform: "mobile-cross", designMode: "consumer", designMdPath: "apps/mobile/DESIGN.md" }]);
+  expect("a missing per-app DESIGN.md is an error", check(d).ids.has("app-design-missing"));
+  put("apps/mobile/DESIGN.md", "---\nname: Acme Mobile\nextends: ../../DESIGN.md\n---\n\n## Overview\n\nField use.\n");
+  expect("a short per-app DESIGN.md that extends the root passes", check(d).out.errors === 0);
+  put("apps/mobile/DESIGN.md", "---\nname: Acme Mobile\nextends: ../../DESIGN.md\ncolors:\n  surface: \"#000000\"\n---\n");
+  expect("redefining a shared token warns", check(d).ids.has("app-token-redefined"));
+  expect("running inside an app finds the repo workspace and the app", /^current app: apps\/web$/m.test(snapshot(join(d, "apps/web"))));
+  withApps([{ path: "apps/web", platform: "web", designMode: "tool" }]);
+  const bad = check(d);
+  expect("invalid platform and mode are errors", bad.ids.has("app-platform") && bad.ids.has("app-mode"));
+}
+
+// DESIGN.md spec 0.5 names
+{
+  const d = fresh(); dirs.push(d);
+  edit(join(d, "DESIGN.md"), (s) => s.replace("## Overview", "## Brand & Style").replace("## Layout", "## Layout & Spacing").replace("## Voice and content", "## Voice & Content Strategy").replace("spacing:\n", "motion:\n  quick: { duration: 150ms }\nspacing:\n"));
+  const r = check(d);
+  expect("spec section names and motion tokens are accepted", r.code === 0 && r.out.errors === 0);
+  edit(join(d, "DESIGN.md"), (s) => s.replace("## Layout & Spacing", "## Other").replace("mode: operate", "mode: operate\nomitted: [layout]"));
+  expect("an omitted section is not required", !check(d).ids.has("missing-section"));
+}
+
 // global workspace discovery: host-neutral, legacy fallback, and precedence
 {
   const neutral = globalWorkspace();

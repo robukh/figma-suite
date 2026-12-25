@@ -10,7 +10,8 @@
     "No eyebrow or kicker label above a heading.",
     "No card nested inside another card.",
     "Content is realistic and the viewport is filled (no large empty region).",
-    "Spacing and alignment look consistent (no obviously misaligned or cramped elements)."
+    "Spacing and alignment look consistent (no obviously misaligned or cramped elements).",
+    "Bars, charts, counts and totals agree with the numbers and text beside them."
   ],
   "b2": [
     "A list of tasks is visible with several rows.",
@@ -57,5 +58,28 @@
     "A how-it-works section is visible.",
     "A pricing section with plans and prices is visible.",
     "A final call to action near the end is visible."
+  ],
+  "b6": [
+    "The restaurant's name and basic info are visible.",
+    "Delivery time and delivery fee are visible.",
+    "Menu categories are visible.",
+    "Several dishes with prices are visible.",
+    "The cart with two items in it is visible, with a total."
+  ],
+  "b9": [
+    "The search summary (route, dates, travellers) is visible.",
+    "Filters are visible.",
+    "A sort control is visible.",
+    "Several flight options are visible.",
+    "Each option shows price, times, stops and airline.",
+    "The layout uses the tablet's width instead of stretching a phone layout."
+  ],
+  "b11": [
+    "It reads as a macOS window (window controls, toolbar or title bar), not a web page.",
+    "A list of episodes is visible with the open one marked.",
+    "A transcript is visible.",
+    "An audio timeline is visible.",
+    "One clip is shown as selected.",
+    "An inspector for the selected clip is visible."
   ]
 }

@@ -45,6 +45,12 @@ The project config and the workspace folder around it. Every workflow resolves t
   "darkModeStrategy": "variable-modes",// variable-modes | duplicate-frames
   "frameWidth": 1440, "frameHeight": 900,
 
+  "apps": [                            // only for a repo with several products; leave out otherwise
+    { "path": "apps/web", "platform": "web-desktop", "designMode": "operate" },
+    { "path": "apps/landing", "platform": "landing", "designMode": "persuade" },
+    { "path": "apps/mobile", "platform": "mobile-cross", "designMode": "consumer", "designMdPath": "apps/mobile/DESIGN.md" }
+  ],
+
   "tokenSource": "auto",               // auto | dtf | style-dictionary | css | tailwind | js
   "tokenPaths": { "colors": [], "typography": [], "spacing": [], "radii": [], "shadows": [] },
   "cssVarsPath": "", "tailwindConfigPath": "",
@@ -61,6 +67,7 @@ The project config and the workspace folder around it. Every workflow resolves t
 ## Field notes
 
 - **`libraries`** — published files that provide components and variables. Reads query them; `build-library` and `sync` write to the first one unless the user picks another. If library and screens live in one file, list it in both arrays.
+- **`apps`** — one entry per product in the repo: `path`, `platform` (see Presets), `designMode` (`operate`, `consumer`, `persuade`, `read`), and optionally `designMdPath` ([per-app DESIGN.md](design-md-template.md#several-apps-in-one-repo)) and `designFiles`. An app's values win over the top-level `platform` and DESIGN.md `mode`. `discover.mjs` suggests the list from the repo's files.
 - **`designFiles`** — where `design` and `audit` operate; ask which one when there are several.
 - **`tokenPaths`, `cssVarsPath`, `tailwindConfigPath`** — the files whose content hashes feed freshness detection, so keep them accurate. A token file missing from this list will not trigger a stale warning.
 - **`designMdPath`** — see [design-md-template.md](design-md-template.md). It replaces the old `designRulesPath`/`design-rules.md`; setup migrates an existing `design-rules.md` into DESIGN.md and then removes it.
@@ -70,13 +77,15 @@ The project config and the workspace folder around it. Every workflow resolves t
 
 | `platform` | Frame | Notes |
 |---|---|---|
-| `mobile-ios` | 393×852 | iOS status bar, tab bar |
-| `mobile-android` | 393×852 | Android status bar, bottom nav |
-| `mobile-cross` | 393×852 | generic nav; suggested for React Native / Expo |
-| `tablet` | 1024×1366 | side or top nav |
+| `mobile-ios` | 402×874 | [surfaces.md](surfaces.md#ios) |
+| `mobile-android` | 412×924 | [surfaces.md](surfaces.md#android) |
+| `mobile-cross` | 402×874 | React Native, Expo, Flutter; design iOS first, note what Android changes |
+| `tablet` | 834×1210 | [surfaces.md](surfaces.md#tablet) |
 | `web-desktop` | 1440×900 | top nav; suggested for Next / Nuxt / Svelte |
 | `web-responsive` | 375, 768, 1440 | one frame per breakpoint |
 | `landing` | 1440 wide, auto height | hug vertically |
+| `desktop-macos`, `desktop-windows`, `desktop-cross` | 1280×800 | [surfaces.md](surfaces.md#desktop-app); `cross` for Electron and Tauri |
+| `browser-extension` | 400×600 | popup or side panel; follow the web app section, no sidebar |
 | `custom` | user-defined | |
 
 `fileLayout` and `componentLayout` presets are described with the library layouts in [build-library.md](../workflows/build-library.md). `darkModeStrategy: variable-modes` (default) toggles one frame via variable modes; `duplicate-frames` places light and dark side by side. Naming presets: [naming-conventions.md](naming-conventions.md).

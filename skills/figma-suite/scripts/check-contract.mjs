@@ -7,6 +7,7 @@
 
 import { existsSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { MODES, PLATFORMS } from "./apps.mjs";
 import {
   TOKEN_ROOTS,
   collectRefs,
@@ -74,7 +75,8 @@ const byId = new Map(mapping.entries.filter((m) => m.entry && typeof m.entry.id 
 
 // DESIGN.md
 const REQUIRED = ["overview", "colors", "typography", "layout", "components", "voice and content", "project decisions", "dos and donts"];
-const ORDER = ["overview", "colors", "typography", "layout", "elevation", "shapes", "components"];
+// spec 0.5 order. Voice after Components is our older order and stays accepted.
+const ORDER = ["overview", "colors", "typography", "layout", "elevation", "shapes", "motion", "components"];
 const ICON_VALUES = ["none", "leading", "trailing", "icon-only"];
 
 const designPath = resolveDesignMd(ws, projectRoot);
@@ -88,13 +90,14 @@ if (!existsSync(designPath)) {
   if (design.parseError) add("error", "design-parse", where, `front matter: ${design.parseError}`);
 
   const have = new Set(design.sections.map((s) => s.key));
-  for (const r of REQUIRED) if (!have.has(r)) add("error", "missing-section", where, `required section "## ${r}" not found`);
+  const omitted = new Set([].concat(design.data.omitted ?? []).map((o) => String(o?.section ?? o).toLowerCase()));
+  for (const r of REQUIRED) if (!have.has(r) && !omitted.has(r)) add("error", "missing-section", where, `required section "## ${r}" not found`);
   const idx = ORDER.filter((k) => have.has(k)).map((k) => design.sections.findIndex((s) => s.key === k));
   if (idx.some((v, i) => i > 0 && v < idx[i - 1])) add("warn", "section-order", where, `sections should follow: ${ORDER.join(" > ")}`);
 
   const d = design.data;
   if (!d.name) add("warn", "missing-name", where, "front matter has no `name`");
-  if (d.mode && !["operate", "consumer", "persuade", "read"].includes(d.mode)) add("error", "invalid-mode", where, `mode must be operate | consumer | persuade | read (got "${d.mode}")`);
+  if (d.mode && !MODES.includes(d.mode)) add("error", "invalid-mode", where, `mode must be operate | consumer | persuade | read (got "${d.mode}")`);
   if (!d.mode) add("warn", "missing-mode", where, "front matter has no `mode` (operate | consumer | persuade | read)");
   if (!d.colors || !Object.keys(d.colors).length) add("warn", "missing-colors", where, "no `colors` tokens");
 
@@ -153,6 +156,29 @@ if (!existsSync(designPath)) {
   for (const key of ["project decisions", "voice and content"]) {
     const body = sectionBody(key);
     if (body !== null && body.length < 20) add("warn", "empty-section", where, `"## ${key}" is empty — record the decisions that override anti-slop defaults`);
+  }
+}
+
+// apps: several products in one repo, each with its own platform and mode
+const apps = config.apps ?? [];
+if (!Array.isArray(apps)) add("error", "apps-invalid", "config.json", "apps must be an array");
+else {
+  const seenPaths = new Set();
+  for (const [i, a] of apps.entries()) {
+    const at = `config.json apps[${i}]`;
+    if (typeof a?.path !== "string" || !a.path) { add("error", "apps-invalid", at, "path is required"); continue; }
+    if (seenPaths.has(a.path)) add("error", "apps-invalid", at, `duplicate path "${a.path}"`);
+    seenPaths.add(a.path);
+    if (!PLATFORMS.includes(a.platform)) add("error", "app-platform", at, `platform must be one of ${PLATFORMS.join(" | ")} (got "${a.platform}")`);
+    if (a.designMode && !MODES.includes(a.designMode)) add("error", "app-mode", at, `designMode must be ${MODES.join(" | ")} (got "${a.designMode}")`);
+    if (projectRoot && !existsSync(resolve(projectRoot, a.path))) add("warn", "app-path-missing", at, `folder "${a.path}" does not exist`);
+    if (!a.designMdPath) continue;
+    const file = resolve(projectRoot ?? ws.workspace, a.designMdPath);
+    if (!existsSync(file)) { add("error", "app-design-missing", at, `${a.designMdPath} not found`); continue; }
+    const own = parseDesignMd(readText(file));
+    if (own.parseError) add("error", "design-parse", a.designMdPath, `front matter: ${own.parseError}`);
+    if (own.data.extends && resolve(dirname(file), own.data.extends) !== resolve(designPath)) add("error", "app-extends", a.designMdPath, "extends must point at the project's DESIGN.md");
+    for (const root of TOKEN_ROOTS) for (const k of Object.keys(own.data[root] ?? {})) if (own.data.extends && design?.data?.[root]?.[k] !== undefined) add("warn", "app-token-redefined", a.designMdPath, `${root}.${k} is already defined in the root DESIGN.md; add a new token or change the shared one`);
   }
 }
 

@@ -35,4 +35,10 @@ Every run is a fresh subagent with no user to ask, the same brief and the same f
 
 The measurement scan is the working tree's `scripts/slop-scan.js`. Arm `S` runs its own v2.1 copy while designing. So when the scan changes, re-measure every frame with the same build.
 
+## Round 4 (2026-12-25): 2.3.0 vs 2.4.0
+
+Same protocol, briefs b1, b6, b9, b10 and b11 (new: a macOS app), one run per arm on Sonnet, library v3.2. The grader answers each pair twice with the screens in opposite order; a verdict that flips with the order counts as a tie.
+
 Briefs and arm definitions: [briefs.json](briefs.json).
+
+The same day the five briefs ran again without a library: no existing component, variable or style. Prompt: repo-root `evals/rounds/2026-12-25-no-library/prompts/run.md`. [Results](../results/2026-12-25-no-library.md).

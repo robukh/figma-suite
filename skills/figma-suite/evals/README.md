@@ -13,7 +13,7 @@ node tests/slop-scan.test.mjs   # slop-scan.js and its minified build against a 
 node skills/figma-suite/evals/check-links.mjs   # every relative markdown link and #anchor resolves
 ```
 
-After editing `slop-scan.js`, regenerate the minified build with `node skills/figma-suite/scripts/build-slop-scan-min.mjs` (needs bun).
+After editing `slop-scan.js`, regenerate both minified builds with `node skills/figma-suite/scripts/build-slop-scan-min.mjs` (needs bun).
 
 `evals/fixtures/acme/` is a complete sample workspace (config, three mapping files, token CSS, DESIGN.md) and doubles as the reference for the DESIGN.md format.
 

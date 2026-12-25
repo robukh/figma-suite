@@ -21,7 +21,7 @@ For large targets, delegate per-page reads to subagents in parallel and merge th
 
 ## Phase 1: Inspect
 
-Run `scripts/slop-scan.min.js` on the target frame(s) (read-only, via `use_figma`) and the checks below. Then, for screens, run the critic from [critique-rubric.md](../reference/critique-rubric.md) in a fresh context for the judgment-based dimensions (hierarchy, restraint, copy, states).
+Run `scripts/slop-scan.min.js` on the target frame(s) (read-only, via `use_figma`) and the checks below. Then, for screens, run the critic from [critique-rubric.md](../reference/critique-rubric.md) in a fresh context for what a script cannot judge (hierarchy, truth of the data, copy, point of view).
 
 **Token compliance** *(system rows #1–#3, #9)* — fills, strokes and text colors bound to variables, and to the **semantic** tier with the **role-correct** token (not a primitive, not just any pixel match); radii bound on all four corners; padding and gap bound and on the scale; font size from a Text Style, not ad hoc.
 
@@ -54,7 +54,7 @@ Every finding includes: **what** (element and property, with rule ID or red-flag
 ```markdown
 ## Audit — <target>   (contract: fresh | STALE: …)
 **Counts:** P0 1 · P1 4 · P2 6 · P3 2 — **In compliance:** 45 elements
-**Critic scores:** job 3 · hierarchy 2 · restraint 1 · fidelity 3 · craft 3
+**Critic:** fix — failed checks 3 (focal point), 6 (data contradicts itself), 11 (box in a box)
 
 ### P0 — Broken alias: `accent-soft`
 - Where: Button/Primary › fill · Rule: #2

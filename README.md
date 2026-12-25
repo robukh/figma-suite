@@ -7,7 +7,7 @@ A portable Agent Skill for Claude Code, OpenAI Codex, OpenCode, Cursor, GitHub C
 It builds on Figma's official skills instead of copying them, and adds:
 
 - **One contract, kept in sync.** Token values, validated component mappings (`component-mappings/`, code prop ↔ Figma property) and a project `DESIGN.md` each have one owner. `sync` covers all four lanes (tokens, components, mapping, DESIGN.md), shows the cascade of a change in one dry run, and records hashes so any workflow can tell if the contract is stale.
-- **A screen workflow with taste.** Brief → content inventory → structure → build from your own components → mechanical slop scan → subtract pass → review by a separate agent. It targets the generic-AI tells (an icon in every button, a description under every title, eyebrows, nested cards, badge spam, filler copy) without stripping platform chrome, icons the platform expects, or density.
+- **A screen workflow with taste.** Brief → a direction chosen from real alternatives → build from your own components → proof: a full-size look, a review by a separate agent and a mechanical slop scan. It follows the conventions of the surface you design for: marketing site, web app, iOS, Android, tablet or desktop app. It targets the generic-AI tells (an icon in every button, a description under every title, eyebrows, nested cards, badge spam, filler copy) without stripping platform chrome, icons the platform expects, or density.
 - **Audit** of a screen, page or component against the design system and the project's taste, with severity and rule IDs.
 
 ## Requirements
