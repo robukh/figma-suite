@@ -81,5 +81,44 @@
     "An audio timeline is visible.",
     "One clip is shown as selected.",
     "An inspector for the selected clip is visible."
+  ],
+  "b12": [
+    "A hero with a headline and a primary call to action is visible.",
+    "What is in this week's box is visible.",
+    "How delivery works is explained.",
+    "The boats and where they fish are shown.",
+    "Box sizes with prices are visible.",
+    "A final call to action near the end is visible."
+  ],
+  "b13": [
+    "It reads as an Android screen (system bars, Material-style navigation), not an iPhone screen.",
+    "The plants that need care today are visible.",
+    "What each of those plants needs is visible.",
+    "The state of the other plants is visible.",
+    "A way to add a plant is visible."
+  ],
+  "b14": [
+    "It reads as an iPhone screen (status bar, home indicator).",
+    "The route is shown on a map with the current position.",
+    "Distance and time so far are visible.",
+    "An elevation profile is visible.",
+    "What is left to the next waypoint is visible.",
+    "A way to pause is visible."
+  ],
+  "b15": [
+    "A queue of conversations is visible with the open one marked.",
+    "Waiting time is visible for conversations in the queue.",
+    "The open conversation with several messages is visible.",
+    "A reply being written is visible.",
+    "Details about the customer are visible.",
+    "Details about their order are visible."
+  ],
+  "b16": [
+    "It reads as a Windows app window (caption buttons on the right), not a web page or a Mac app.",
+    "Folders and albums are visible.",
+    "A grid of photos is visible.",
+    "Several photos are shown as selected.",
+    "A panel to tag the selection is visible.",
+    "A way to rate the selection is visible."
   ]
 }

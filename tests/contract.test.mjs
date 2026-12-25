@@ -5,6 +5,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, r
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { detectApps } from "../skills/figma-suite/scripts/apps.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const script = join(here, "../skills/figma-suite/scripts/check-contract.mjs");
@@ -200,6 +201,25 @@ const dirs = [];
   expect("installed copy finds its scripts and reports a manual copy", out.includes(`workspace: ${join(project, ".figma-suite")}`) && out.includes("figma-suite: manual copy"));
   const r = spawnSync(process.execPath, [join(installed, "scripts", "check-contract.mjs"), "--project", project, "--json"], { encoding: "utf8" });
   expect("installed copy's contract check passes", r.status === 0);
+}
+
+// app detection, on the shapes real repos have
+{
+  const repo = (packages) => {
+    const root = mkdtempSync(join(tmpdir(), "figma-suite-apps-"));
+    dirs.push(root);
+    for (const [path, pkg] of Object.entries(packages)) {
+      mkdirSync(join(root, path), { recursive: true });
+      writeFileSync(join(root, path, "package.json"), JSON.stringify(pkg));
+    }
+    return detectApps(root).map((a) => `${a.path}=${a.platform}`).join(" ");
+  };
+  const web = { dependencies: { next: "1" } }, expo = { dependencies: { expo: "1" } }, site = { dependencies: { vite: "1", react: "1" } };
+  expect("a single-app repo is one app", repo({ ".": expo }) === ".=mobile-cross");
+  expect("a monorepo lists its apps, not its UI package", repo({ ".": {}, "apps/web": web, "apps/mobile": expo, "packages/ui": web }) === "apps/mobile=mobile-cross apps/web=web-desktop");
+  expect("a package that only supports Expo is not an app", repo({ ".": {}, "apps/mobile": expo, "packages/sign-in": { peerDependencies: { expo: "*" }, devDependencies: { expo: "1" } } }) === "apps/mobile=mobile-cross");
+  expect("an app in a site/ folder is found", repo({ site }) === "site=landing");
+  expect("apps one level down are found", repo({ "app/apps/web": web, "app": {}, "expo/shop-expo": expo, website: site }) === "app/apps/web=web-desktop expo/shop-expo=mobile-cross website=landing");
 }
 
 for (const d of dirs) rmSync(d, { recursive: true, force: true });

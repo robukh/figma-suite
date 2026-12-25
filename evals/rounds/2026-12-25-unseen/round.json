@@ -1,0 +1,102 @@
+{
+  "id": "2026-12-25-unseen",
+  "title": "Five unseen briefs, no library: figma-suite 2.3.0 vs 2.4.0",
+  "date": "2026-12-25",
+  "question": "On briefs nobody has used before, for five kinds of product, which version designs better screens on its own? One run per arm; not a statistical result.",
+  "setup": {
+    "Model": "sonnet for every run and the graders",
+    "Library": "None. Runs may not use or search for any existing component, variable or style, and may not create file-wide variables or styles. Local components on the run's own page are allowed. The scan rule for unbound values (S22) is waived for both arms.",
+    "Runner": "One fresh subagent per run, no user to ask. Each run builds on its own page r7-<brief>-<arm>-1.",
+    "Held out": "All five. b12 to b16 were written for this round, after 2.4.0 was committed.",
+    "Judged": "Main frame only",
+    "Slop": "Each run ran its own version's scan, S22 waived. The eval runner did not run the full scan; it measured contrast, text size, spacing scale and auto-layout with one read-only script.",
+    "AI graders": "Sonnet, blind. One grader per brief does the checklist and picks a winner; another sees the pair in swapped order.",
+    "Protocol": "skills/figma-suite/evals/baseline/README.md",
+    "Blind pairs": "Side-by-side images for the owner vote (left and right randomized): blind-pairs/<brief>.webp. The key is blind-pairs/key.json; open it only after voting.",
+    "Generated images": "Not allowed for either arm, so the part of 2.4.0 that uses them is not tested here."
+  },
+  "arms": [
+    {
+      "id": "P",
+      "label": "figma-suite 2.3.0",
+      "version": "2.3.0",
+      "commit": "e7c2502",
+      "prompt_file": "prompts/run.md",
+      "notes": "git archive snapshot, design workflow."
+    },
+    {
+      "id": "N",
+      "label": "figma-suite 2.4.0",
+      "version": "2.4.0",
+      "prompt_file": "prompts/run.md",
+      "notes": "git archive snapshot of the 2.4.0 commit, design workflow.",
+      "commit": "bd46b40"
+    }
+  ],
+  "briefs": [
+    {
+      "id": "b12",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a marketing landing page for Saltmarsh, a company that delivers a weekly box of fish from small coastal boats: hero, what is in this week's box, how delivery works, the boats and where they fish, box sizes with prices, and a final call to action."
+    },
+    {
+      "id": "b13",
+      "platform": "touch",
+      "width": 412,
+      "prompt": "Design the home screen of an Android app for looking after houseplants: which plants need care today, what each one needs, the state of the other plants, and a way to add a plant."
+    },
+    {
+      "id": "b14",
+      "platform": "touch",
+      "width": 402,
+      "prompt": "Design the active hike screen of an iPhone app for hikers: the route on a map with the current position, distance and time so far, the elevation profile, what is left to the next waypoint, and a way to pause."
+    },
+    {
+      "id": "b15",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design the shared inbox of a customer-support web app: the queue of conversations with their waiting time, the open conversation with a reply being written, and details about the customer and their order."
+    },
+    {
+      "id": "b16",
+      "platform": "desktop",
+      "width": 1280,
+      "prompt": "Design the main window of a Windows app for sorting and tagging a large photo library: folders and albums, the photo grid with several photos selected, and a panel to tag and rate the selection."
+    }
+  ],
+  "metrics": {
+    "auto_layout": {
+      "label": "Auto-layout frames",
+      "unit": "%",
+      "better": "higher"
+    },
+    "library_instances": {
+      "label": "Library instances used",
+      "better": "lower"
+    },
+    "scan_run": {
+      "label": "Ran the scan",
+      "better": "higher"
+    },
+    "critic_run": {
+      "label": "Ran the critic",
+      "better": "higher"
+    },
+    "low_contrast_texts": {
+      "label": "Low-contrast texts",
+      "better": "lower"
+    },
+    "texts_under_12px": {
+      "label": "Texts under 12px",
+      "better": "lower"
+    },
+    "spacing_on_scale": {
+      "label": "Spacing on the 4px scale",
+      "unit": "%",
+      "better": "higher"
+    }
+  },
+  "summary": "The owner picked 2.3.0 on 3 of 5 briefs, every one a close call. AI graders picked 2.4.0 on 4 and flipped on b16. 2.4.0 used 0.86x the tokens. The owner found the colors of both versions AI-looking.",
+  "writeup": "../../../skills/figma-suite/evals/results/2026-12-25-unseen.md"
+}

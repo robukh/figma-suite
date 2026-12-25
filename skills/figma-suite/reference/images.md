@@ -7,7 +7,7 @@ Read this when a screen would be better with a photo, an illustration or a backg
 Name its job in the direction step: show the product or its result, show who it is for, set the mood of one section, or stand for real content (a dish, a place, a cover). No job, no image.
 
 - **Marketing site:** consider it every time. One strong image, or a small set in one style, is usually worth more than another card. Good places: the hero, one full-width section, the closing call to action.
-- **Consumer app:** where the content itself is visual: food, travel, music, shops.
+- **Consumer app:** where people recognise things by how they look: dishes, plants, places, clothes, covers, rooms. If the real app would show the user's own photo, show a photo, not a drawn symbol. Make the set in one style, and count each image in the checkpoint; when that is too many, do the few that lead the screen and use finished placeholders for the rest.
 - **Tools and settings:** only empty states and onboarding.
 - **Never:** an image behind small text, a picture for each feature "for balance", abstract blobs and glowing shapes, a generated screenshot of the product, generated logos, or invented people shown as real customers or staff.
 
@@ -25,6 +25,7 @@ Name its job in the direction step: show the product or its result, show who it 
 - Decide the crop first: which side stays calm for text, and the shape of the frame. Pass `width` and `height` in that proportion (each at most 2048).
 - Write the prompt from the direction: subject, setting, light, camera or medium, the palette in words, where the empty space is, and "no text, no logos, no interface". Repeat the same style sentence for every image of a set.
 - Create the frame first and pass its `nodeId`, so the image fills it. `nodeId` replaces an **existing image fill**; otherwise leave it out, then move the new frame into place. It lands on the file's first page, not yours.
+- **Several small images from one call:** ask for a 2x2 grid of separate subjects with the same light and background, then use that image's `imageHash` in each frame with `scaleMode: "CROP"` and an `imageTransform` that shows one cell, a little inside its edges. Good for thumbnails; a large image deserves its own call.
 - Text over an image needs a calm area or a scrim, and must be checked by eye: the scan cannot measure contrast on a picture.
 - Look at every image at full size: hands, faces, letters, repeated objects. Try again once at most, then choose another source.
 

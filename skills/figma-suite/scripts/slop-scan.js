@@ -79,10 +79,12 @@ const isIconLike = (n) => {
 };
 const hasStroke = (n) => Array.isArray(n.strokes) && n.strokes.some((s) => s.visible !== false) && (num(n.strokeWeight) ?? 1) > 0;
 const hasShadow = (n) => Array.isArray(n.effects) && n.effects.some((e) => e.visible !== false && e.type === "DROP_SHADOW");
+// a square row or pane with lines on one or two sides is divided, not a card
+const isDivided = (n) => !hasShadow(n) && !(num(n.cornerRadius) > 0) && [n.strokeTopWeight, n.strokeRightWeight, n.strokeBottomWeight, n.strokeLeftWeight].filter((w) => w === 0).length >= 2;
 const isCardLike = (n) =>
   ["FRAME", "INSTANCE", "COMPONENT"].includes(n.type) && visible(n) && n.id !== root.id &&
   (n.width || 0) >= 80 && (n.height || 0) >= 48 && !isButton(n) && !/input|field|select|avatar|image|media|chip|badge|tag|tab|toggle|switch|slider|dialog|modal|menu|popover/i.test(n.name) &&
-  (hasStroke(n) || hasShadow(n)) && ((num(n.cornerRadius) ?? 0) > 0 || !!solidOf(n)) && (n.children?.length ?? 0) >= 2;
+  (hasStroke(n) || hasShadow(n)) && !isDivided(n) && ((num(n.cornerRadius) ?? 0) > 0 || !!solidOf(n)) && (n.children?.length ?? 0) >= 2;
 
 // S01 icons in buttons
 const buttons = all.filter(isButton);

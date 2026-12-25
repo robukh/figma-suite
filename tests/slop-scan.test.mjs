@@ -212,6 +212,13 @@ const expect = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${labe
   expect("dark icon on a primary button is an error (S28)", has(await one(iconButton(ink)), "S28", "error"));
   expect("icon in the label color passes (S28)", !has(await one(iconButton(white)), "S28"));
 
+  const line = { strokes: gray, fills: white, strokeWeight: Symbol("mixed") };
+  const row = (extra = {}) => node("FRAME", { name: "Queue row", ...at(0, 0, 340, 90), ...line, strokeTopWeight: 0, strokeRightWeight: 0, strokeBottomWeight: 1, strokeLeftWeight: 0, ...extra }, [text("Marta", 14), text("Charged twice", 14)]);
+  const pane = (child) => node("FRAME", { name: "Queue", ...at(0, 0, 360, 600), ...line, strokeTopWeight: 0, strokeRightWeight: 1, strokeBottomWeight: 0, strokeLeftWeight: 0 }, [child, text("Waiting", 14)]);
+  expect("divided rows in a divided pane are not nested cards (S05)", !has(await one(pane(row())), "S05"));
+  const boxed = { strokeTopWeight: 1, strokeRightWeight: 1, strokeBottomWeight: 1, strokeLeftWeight: 1, strokeWeight: 1, cornerRadius: 8 };
+  expect("a boxed card in a boxed card is still an error (S05)", has(await one(node("FRAME", { name: "Outer", ...at(0, 0, 400, 300), ...line, ...boxed }, [row(boxed), text("Waiting", 14)])), "S05", "error"));
+
   const card = (inner, height = 200) => node("FRAME", { name: "Card", fills: pale, cornerRadius: 8, ...at(100, 100, 400, height) }, [inner]);
   const rows = () => [text("Health breakdown", 16, at(116, 116, 200, 24)), text("Schedule", 14, at(116, 150, 200, 20)), text("Budget", 14, at(116, 262, 200, 20))];
   const inner = (extra = {}) => node("FRAME", { name: "Content", layoutMode: "VERTICAL", ...at(116, 116, 368, 168), ...extra }, rows());

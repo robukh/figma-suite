@@ -77,8 +77,8 @@ Rules that keep generated UI from looking like generated UI. Each rule has a sta
 | ID | Type | Rule | Instead / exception | Check |
 |---|---|---|---|---|
 | T01 | default | One accent plus neutrals; the accent marks the primary action, selection and links; status never relies on color alone | | — |
-| T02 | default | Avoid the default AI palettes (purple or indigo gradients, cyan on near-black, neon glow) and reflex "safe" ones (cream plus terracotta) | Use the palette named in DESIGN.md | S21 |
-| T03 | default | Contrast ≥4.5:1 for body text, ≥3:1 for large text and UI; never gray text on a colored surface — tint from the surface hue | | S16 |
+| T02 | default | Avoid the default AI palettes (purple or indigo gradients, cyan on near-black, neon glow) and reflex "safe" ones (cream plus terracotta, deep green or teal with a rust second color) | Use the palette named in DESIGN.md. Without one, take color from the brand, the subject or the photos, and say which. Any of these is fine when the product gives a reason | S21 |
+| T03 | default | Contrast ≥4.5:1 for body text, ≥3:1 for large text and UI; no plain gray text on a strongly colored surface; on white and near-white, text stays neutral | | S16 |
 | T04 | default | ≤4 text sizes per product screen from the type scale, ≤2 families, real steps between levels (product UI ≥1.125, marketing ≥1.25). Consumer and marketing screens may add one display size (and a large numeral where the content is a number) | | S13 |
 | T05 | default | Body line length about 45–75 characters, leading ≥1.4 for body, no justified text | | S18 |
 | T06 | default | No accent on a single heading word; no tracked ALL-CAPS micro-labels unless the project allows | | S11 |
@@ -88,6 +88,7 @@ Rules that keep generated UI from looking like generated UI. Each rule has a sta
 | T10 | default | Targets ≥24px on desktop and ≥44px on touch | | S23 |
 | T11 | default | Bind to semantic tokens where a token exists; no off-token hex, no off-scale spacing or radius | | S14, S22 |
 | T12 | default | When the system has no token for what the screen needs (larger spacing steps, display type, extra radii), use an on-scale raw value (multiples of 4 or 8), record it as an exception and report the library gap. Never flatten the layout to fit the tokens available | Landing and consumer screens need display type and 64 to 120px section spacing; the fix for the library is `sync` or `build-library`, not a worse screen | S22 |
+| T13 | default | Do not pour the accent hue over everything. Background, cards, text and borders are not all tinted with it | Neutrals that look neutral, the accent in a few places. A tinted background is fine as a decision: tint one layer, not every layer. In the 2026-12-25 rounds 15 of 18 light screens had tinted "black" text, and 14 used green, teal or rust | critic |
 
 ## Process
 

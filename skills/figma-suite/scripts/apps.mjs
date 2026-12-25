@@ -21,7 +21,8 @@ export function classify(dir) {
   if (LIBRARY_NAME.test(name)) return null;
   const pkg = json(join(dir, "package.json"));
   const deps = { ...pkg?.dependencies, ...pkg?.devDependencies };
-  const has = (...names) => names.some((n) => n in deps);
+  // a peer dependency means the package plugs into someone else's app
+  const has = (...names) => names.some((n) => n in deps && !(n in (pkg?.peerDependencies ?? {})));
   const list = files(dir);
   const hit = (platform, mode, why) => ({ platform, designMode: mode, why });
 
@@ -47,7 +48,7 @@ export function classify(dir) {
 }
 
 /** Every app under root as { path, platform, designMode, why }. A single-app repo gives one entry with path ".". */
-export function detectApps(root) {
+export function detectApps(root, nested = false) {
   const globs = [];
   const ws = json(join(root, "package.json"))?.workspaces;
   globs.push(...(Array.isArray(ws) ? ws : ws?.packages ?? []));
@@ -62,8 +63,17 @@ export function detectApps(root) {
   }
   const self = classify(root);
   // ios/ and android/ inside a cross-platform app are its build output, not apps
-  if (self?.platform !== "mobile-cross") for (const d of ["ios", "android", "mobile", "desktop", "web", "website", "www", "landing", "marketing", "docs", "extension"]) if (existsSync(join(root, d))) found.add(join(root, d));
-  const apps = [...found].map((d) => ({ path: relative(root, d).replace(/\\/g, "/"), ...classify(d) })).filter((a) => a.platform);
+  if (self?.platform !== "mobile-cross") for (const d of ["ios", "android", "mobile", "desktop", "web", "website", "www", "site", "landing", "marketing", "docs", "extension", "app", "frontend", "client", "expo"]) if (existsSync(join(root, d))) found.add(join(root, d));
+  const at = (d, app) => ({ ...app, path: relative(root, d).replace(/\\/g, "/") });
+  const apps = [...found].flatMap((d) => {
+    const app = classify(d);
+    if (app) return [at(d, app)];
+    if (nested || LIBRARY_NAME.test(basename(d))) return [];
+    // a folder that only groups apps, or holds its own monorepo: look one level down
+    const inner = detectApps(d, true).map((a) => at(join(d, a.path), a));
+    if (inner.length || existsSync(join(d, "package.json"))) return inner;
+    return dirs(d).map((c) => join(d, c)).flatMap((c) => { const a = classify(c); return a ? [at(c, a)] : []; });
+  });
   if (self && !apps.length) return [{ path: ".", ...self }];
   if (self && self.platform !== "web-desktop") apps.unshift({ path: ".", ...self });
   return apps.sort((a, b) => a.path.localeCompare(b.path));
