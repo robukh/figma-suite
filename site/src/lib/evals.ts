@@ -17,6 +17,8 @@ export interface Screen {
   width: number;
   height: number;
   ratio: number;
+  /** Image pixels per design pixel. Home page exports are 2x, so they stay sharp. */
+  density: number;
 }
 
 type Wording = { title?: string; lead?: string; result?: string };
@@ -48,7 +50,7 @@ async function toScreen(round: Round, run: Run): Promise<Screen> {
   const file = join(round.dir, run.image!);
   const { width = 0, height = 0 } = await sharp(file).metadata();
   const version = round.arms.find((a) => a.id === run.arm)!.version;
-  return { id: run.id, round: round.id, brief: run.brief, title: briefName(run.brief), version: versionLabel(version), file, width, height, ratio: width / height };
+  return { id: run.id, round: round.id, brief: run.brief, title: briefName(run.brief), version: versionLabel(version), file, width, height, ratio: width / height, density: 1 };
 }
 
 /** The arm one kind of judge preferred on a brief, "tie", or undefined when nobody of that kind voted. */
@@ -157,16 +159,27 @@ export const roundPages: RoundPage[] = await Promise.all(
   }),
 );
 
-/** Every screen the site shows, for the image files. */
-export const allScreens = roundPages.flatMap((r) => r.briefs.flatMap((b) => b.screens));
+/** Every screen on the Evals pages. */
+const allScreens = roundPages.flatMap((r) => r.briefs.flatMap((b) => b.screens));
 
 /** The home page grid, picked by hand in data/featured.json. */
-const picked = featured.screens.map(({ round, run }) => {
-  const screen = allScreens.find((s) => s.round === round && s.id === run);
-  if (!screen) throw new Error(`data/featured.json: no visible screen "${run}" in round "${round}"`);
-  return screen;
-});
+type Pick = { image: string; title: string; version: string } | { round: string; run: string };
+const picked = await Promise.all(
+  (featured.screens as Pick[]).map(async (pick): Promise<Screen> => {
+    if ("image" in pick) {
+      const file = resolve("src/assets/home", pick.image);
+      const { width = 0, height = 0 } = await sharp(file).metadata();
+      return { id: pick.image.replace(/\.\w+$/, ""), round: "home", brief: "", title: pick.title, version: pick.version, file, width, height, ratio: width / height, density: 2 };
+    }
+    const screen = allScreens.find((s) => s.round === pick.round && s.id === pick.run);
+    if (!screen) throw new Error(`data/featured.json: no visible screen "${pick.run}" in round "${pick.round}"`);
+    return screen;
+  }),
+);
 export const homeGrid = grid(picked);
+
+/** Every image file to write. */
+export const imageScreens = [...new Set([...allScreens, ...picked])];
 
 export const WIDTHS = [640, 1280];
 export const imageUrl = (s: Screen, size: number | "full") => `/img/${s.round}/${s.id}-${size}.webp`;

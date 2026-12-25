@@ -134,7 +134,7 @@
     }
   }
   .eval-grid-fade {
-    @apply pointer-events-none absolute inset-x-0 bottom-0 flex h-80 items-end justify-center pb-4 sm:h-130 sm:pb-8;
+    @apply pointer-events-none absolute inset-x-0 bottom-0 flex h-[24%] items-end justify-center pb-4 sm:pb-8;
     background: linear-gradient(to bottom, transparent, var(--canvas) 78%);
   }
 
@@ -183,7 +183,7 @@
     @apply mx-auto block w-fit cursor-zoom-in px-4 pb-6;
   }
   .viewer-image img {
-    @apply h-auto max-h-[calc(100dvh-5.5rem)] w-auto max-w-[calc(100dvw-2rem)] rounded-md;
+    @apply h-auto max-h-[calc(100dvh-5.5rem)] w-auto max-w-[min(100dvw-2rem,var(--natural))] rounded-md;
   }
   .viewer-image:focus-visible {
     outline: none;
@@ -196,6 +196,6 @@
     @apply cursor-zoom-out px-0;
   }
   .viewer-image[data-full] img {
-    @apply max-h-none max-w-none rounded-none;
+    @apply max-h-none w-(--natural) max-w-none rounded-none;
   }
 }

@@ -20,6 +20,7 @@ function show(i: number) {
   image.alt = title.textContent = link.dataset.name!;
   image.width = Number(link.dataset.width);
   image.height = Number(link.dataset.height);
+  image.style.setProperty("--natural", `${link.dataset.width}px`);
   setFull(false);
   stage.scrollTo(0, 0);
 }

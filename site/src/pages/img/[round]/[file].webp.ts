@@ -2,10 +2,10 @@
 import { readFile } from "node:fs/promises";
 import type { APIRoute, GetStaticPaths } from "astro";
 import sharp from "sharp";
-import { allScreens, WIDTHS, type Screen } from "../../../lib/evals";
+import { imageScreens, WIDTHS, type Screen } from "../../../lib/evals";
 
 export const getStaticPaths: GetStaticPaths = () =>
-  allScreens.flatMap((screen) =>
+  imageScreens.flatMap((screen) =>
     [...WIDTHS.filter((w) => w < screen.width), "full" as const].map((size) => ({
       params: { round: screen.round, file: `${screen.id}-${size}` },
       props: { screen, size },

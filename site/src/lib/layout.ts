@@ -10,7 +10,7 @@ export interface Grid<T> { placed: Placed<T>[]; ratio: number }
  * Columns of equal width. A screen that is wider than tall takes two. Each goes where it sits highest.
  * The given order is kept, except that a screen may let one of the next few go first when it would leave a hole.
  */
-function pack<T extends Sized>(items: T[], columns: number, width: number, tallest: number): Grid<T> {
+function pack<T extends Sized>(items: T[], columns: number, width: number): Grid<T> {
   const gap = 16;
   const column = (width - gap * (columns - 1)) / columns;
   const bottom = Array<number>(columns).fill(0);
@@ -35,15 +35,15 @@ function pack<T extends Sized>(items: T[], columns: number, width: number, talle
     bottom.fill(top + w / item.ratio + gap, at, at + span);
     placed.push({ item, left: at * (column + gap), top, width: w });
   }
-  // Stop before the shortest column ends, so the fade always covers screens and never a hole.
-  const height = Math.min(Math.min(...bottom) * 0.9, width * tallest);
+  // The fade covers the last 24% (global.css). Every column reaches into it, so the uneven ends never show.
+  const height = Math.min(Math.max(...bottom), Math.min(...bottom) / 0.8) - gap;
   return {
     placed: placed.filter((p) => p.top < height).map((p) => ({ ...p, left: (p.left / width) * 100, top: (p.top / height) * 100, width: (p.width / width) * 100 })),
     ratio: width / height,
   };
 }
 
-export const grid = <T extends Sized>(items: T[]) => ({ wide: pack(items, 4, 1200, 1.85), narrow: pack(items, 2, 342, 5.3) });
+export const grid = <T extends Sized>(items: T[]) => ({ wide: pack(items, 4, 1200), narrow: pack(items, 2, 342) });
 
 export interface Rows<T> { lines: { items: T[]; tile?: number }[]; more: number }
 

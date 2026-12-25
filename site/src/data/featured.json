@@ -1,18 +1,13 @@
 {
-  "about": "The screens on the home page, in order. Change this list in a pull request. Each entry is a round folder in evals/rounds and a run id from its runs.jsonl. The grid arranges itself.",
+  "about": "The screens on the home page, in order. Change this list in a pull request. An entry is either an image in src/assets/home with a title and a version, or a round folder in evals/rounds with a run id from its runs.jsonl. Export images at 2x. The grid arranges itself.",
   "screens": [
-    { "round": "2026-12-25-color", "run": "r9-b6-Q-1" },
-    { "round": "2026-12-25-color", "run": "r9-b14-Q-1" },
-    { "round": "2026-12-25-color", "run": "r9-b1-Q-1" },
-    { "round": "2026-12-25-unseen", "run": "r7-b16-P-1" },
-    { "round": "2026-12-25-unseen", "run": "r7-b15-P-1" },
-    { "round": "2026-12-25-unseen", "run": "r7-b13-N-1" },
-    { "round": "2026-12-25-no-library", "run": "r5-b9-N-1" },
-    { "round": "2026-12-25-no-library", "run": "r5-b11-N-1" },
-    { "round": "2026-12-25-no-library", "run": "r5-b10-P-1" },
-    { "round": "2026-12-19-baseline-sonnet", "run": "r3-b5-S-1" },
-    { "round": "2026-12-19-baseline-sonnet", "run": "r3-b8-S-1" },
-    { "round": "2026-12-18-baseline-pilot", "run": "r3-b7-S-1" },
-    { "round": "2026-12-19-baseline-sonnet", "run": "r3-b3-S-1" }
+    { "image": "keepframe.webp", "title": "Photo library", "version": "Version 2.3" },
+    { "image": "r10-b1-P-1.webp", "title": "Project dashboard", "version": "Version 2.3" },
+    { "image": "r5-b11-P-1.webp", "title": "Podcast editor", "version": "Version 2.3" },
+    { "image": "r8-b15-M-1.webp", "title": "Support inbox", "version": "Version 2.4" },
+    { "image": "r9-b14-Q-1.webp", "title": "Hike", "version": "Version 2.4 with new colors" },
+    { "image": "r8-b13-M-1.webp", "title": "Plant care", "version": "Version 2.4" },
+    { "image": "r10-b12-R-1.webp", "title": "Fish box landing page", "version": "Version 2.4 with marketing rules" },
+    { "image": "r9-b6-Q-1.webp", "title": "Restaurant menu", "version": "Version 2.4 with new colors" }
   ]
 }

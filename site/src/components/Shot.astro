@@ -11,8 +11,8 @@ const name = `${screen.title}, ${screen.version}`;
   href={href ?? imageUrl(screen, "full")}
   data-shot={href ? undefined : group}
   data-name={name}
-  data-width={screen.width}
-  data-height={screen.height}
+  data-width={screen.width / screen.density}
+  data-height={screen.height / screen.density}
   class:list={["shot", extra]}
   style={style}
 >
