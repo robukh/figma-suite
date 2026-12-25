@@ -2,6 +2,35 @@
   "about": "Short release notes for the website, newest first. The full notes are in CHANGELOG.md.",
   "releases": [
     {
+      "version": "3.0",
+      "date": "December 2026",
+      "summary": "figma-suite is now called Hobbin.",
+      "groups": [
+        {
+          "name": "Changed",
+          "items": [
+            {
+              "title": "New name and commands",
+              "text": "Install Hobbin again under its new name, and type /hobbin instead of /figma-suite."
+            }
+          ]
+        },
+        {
+          "name": "Added",
+          "items": [
+            {
+              "title": "Old projects keep working",
+              "text": "Hobbin finds the old project folder and uses it where it is. Nothing is moved."
+            },
+            {
+              "title": "This website",
+              "text": "Every eval round is here, with its screens and results."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "2.4",
       "date": "December 2026",
       "summary": "Screens that look chosen for the product, on every kind of surface.",
