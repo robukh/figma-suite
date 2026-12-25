@@ -19,7 +19,7 @@ import {
   parseHex,
   projectRootOf,
   readText,
-  resolveDesignMd,
+  resolveDesignMd, sameHash,
   resolveRef,
   setupChecklist,
   suiteVersion,
@@ -197,15 +197,15 @@ if (!flag("--no-freshness")) {
   if (!prev) add("info", "no-state", "state.json", "no sync state recorded yet (written after the first successful sync)");
   else if (prev.corrupt) add("warn", "state-corrupt", "state.json", "could not parse — re-run sync to rewrite it");
   else {
-    const changedTokens = Object.entries(tokenFiles).filter(([f, h]) => prev.tokens?.files?.[f] !== h).map(([f]) => f);
+    const changedTokens = Object.entries(tokenFiles).filter(([f, h]) => !sameHash(prev.tokens?.files?.[f], h)).map(([f]) => f);
     const removed = Object.keys(prev.tokens?.files ?? {}).filter((f) => !(f in tokenFiles));
     if (changedTokens.length || removed.length) add("warn", "stale-tokens", "token sources", `changed since last sync: ${[...changedTokens, ...removed.map((f) => `${f} (removed)`)].join(", ")} — run sync`);
     for (const [name, h] of Object.entries(design?.blocks ?? {})) {
       const was = prev.designMd?.blocks?.[name];
-      if (was && was !== h) add("warn", "generated-block-edited", "DESIGN.md", `generated block "${name}" was edited since last sync; sync will overwrite it — move hand edits to an authored section`);
+      if (was && !sameHash(was, h)) add("warn", "generated-block-edited", "DESIGN.md", `generated block "${name}" was edited since last sync; sync will overwrite it — move hand edits to an authored section`);
     }
     const ids = new Set([...Object.keys(prev.mappings ?? {}), ...Object.keys(currentState.mappings)]);
-    const changed = [...ids].filter((id) => prev.mappings?.[id] !== currentState.mappings[id]);
+    const changed = [...ids].filter((id) => !sameHash(prev.mappings?.[id], currentState.mappings[id]));
     if (changed.length) add("warn", "stale-mapping", "component-mappings/", `changed since last sync: ${changed.join(", ")} — DESIGN.md components may need review`);
   }
 }

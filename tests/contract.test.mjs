@@ -1,7 +1,8 @@
 // check-contract.mjs against the Acme fixture: clean passes, seeded breaks are reported, freshness detects changes.
 
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -196,9 +197,7 @@ const dirs = [];
   const oldMarkers = (d) => edit(join(d, "DESIGN.md"), (t) => t.replaceAll("hobbin:generated", "figma-suite:generated"));
   const blocks = (d) => JSON.stringify(parseDesignMd(readFileSync(join(d, "DESIGN.md"), "utf8")).blocks);
 
-  const unix = (d) => edit(join(d, "DESIGN.md"), (t) => t); // same line endings before and after, so only the markers differ
   const old = fresh(); dirs.push(old);
-  unix(old);
   renameSync(join(old, ".hobbin"), join(old, ".figma-suite"));
   const before = blocks(old);
   oldMarkers(old);
@@ -210,7 +209,6 @@ const dirs = [];
 
   // Freshness recorded with the new markers stays fresh when only the markers differ.
   const kept = fresh(); dirs.push(kept);
-  unix(kept);
   check(kept, "--write-state");
   oldMarkers(kept);
   const k = check(kept);
@@ -223,6 +221,35 @@ const dirs = [];
   const personal = globalWorkspace();
   renameSync(join(personal.homeDir, ".hobbin"), join(personal.homeDir, ".figma-suite"));
   expect("old ~/.figma-suite/ workspace is found", discoverAt(personal.project, personal.homeDir).includes(`workspace: ${join(personal.homeDir, ".figma-suite", "acme")}`));
+}
+
+// The same files with Windows or Unix line endings count as the same content.
+{
+  const files = (d) => [join(d, "DESIGN.md"), ...Object.keys(JSON.parse(readFileSync(join(d, ".hobbin", "state.json"), "utf8")).tokens.files).map((f) => join(d, f)), ...readdirSync(join(d, ".hobbin", "component-mappings")).map((f) => join(d, ".hobbin", "component-mappings", f))];
+  const endings = (d, nl) => files(d).filter(existsSync).forEach((f) => edit(f, (t) => t.replaceAll("\n", nl)));
+  const stale = (d) => [...check(d).ids].filter((id) => /^stale-|generated-block-edited/.test(id));
+  for (const [from, to, label] of [["\n", "\r\n", "Unix to Windows"], ["\r\n", "\n", "Windows to Unix"]]) {
+    const d = fresh(); dirs.push(d);
+    check(d, "--write-state");
+    endings(d, from);
+    check(d, "--write-state");
+    endings(d, to);
+    expect(`line endings, ${label}: nothing looks changed`, stale(d).length === 0 && !/STALE/.test(discoverAt(d, d)));
+  }
+
+  // Before 3.0.0 the recorded hash included the line endings.
+  const d = fresh(); dirs.push(d);
+  check(d, "--write-state");
+  endings(d, "\r\n");
+  const raw = (text) => "sha256:" + createHash("sha256").update(text).digest("hex").slice(0, 16);
+  const statePath = join(d, ".hobbin", "state.json");
+  const state = JSON.parse(readFileSync(statePath, "utf8"));
+  for (const f of Object.keys(state.tokens.files)) if (existsSync(join(d, f))) state.tokens.files[f] = raw(readFileSync(join(d, f), "utf8"));
+  writeFileSync(statePath, JSON.stringify(state));
+  expect("a hash recorded before 3.0.0 on Windows is still accepted", stale(d).length === 0);
+  const token = Object.keys(state.tokens.files).find((f) => existsSync(join(d, f)));
+  writeFileSync(join(d, token), readFileSync(join(d, token), "utf8") + "\r\n/* edited */\r\n");
+  expect("a real edit is still reported", stale(d).includes("stale-tokens"));
 }
 
 // Installed layout: the skill works when copied to .agents/skills/ without .claude-plugin/.

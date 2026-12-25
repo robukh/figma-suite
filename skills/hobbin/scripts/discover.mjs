@@ -4,7 +4,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { detectApps } from "./apps.mjs";
-import { findWorkspace, loadMappings, loadState, parseDesignMd, projectRootOf, readText, resolveDesignMd, setupChecklist, suiteVersion, tokenSourceFiles } from "./lib.mjs";
+import { findWorkspace, loadMappings, loadState, parseDesignMd, projectRootOf, readText, resolveDesignMd, sameHash, setupChecklist, suiteVersion, tokenSourceFiles } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const i = args.indexOf("--project");
@@ -59,14 +59,14 @@ try {
     else if (state.corrupt) stale.push("state.json corrupt");
     else {
       const tf = tokenSourceFiles(c, projectRoot);
-      const ch = Object.entries(tf).filter(([f, h]) => state.tokens?.files?.[f] !== h).map(([f]) => f);
+      const ch = Object.entries(tf).filter(([f, h]) => !sameHash(state.tokens?.files?.[f], h)).map(([f]) => f);
       if (ch.length) stale.push(`token sources changed: ${ch.join(", ")}`);
       const ids = new Set([...Object.keys(state.mappings ?? {}), ...m.entries.map((e) => e.id)]);
-      const mc = [...ids].filter((id) => state.mappings?.[id] !== m.entries.find((e) => e.id === id)?.hash);
+      const mc = [...ids].filter((id) => !sameHash(state.mappings?.[id], m.entries.find((e) => e.id === id)?.hash));
       if (mc.length) stale.push(`mapping changed: ${mc.join(", ")}`);
       if (existsSync(dp)) {
         const d = parseDesignMd(readText(dp));
-        for (const [n, h] of Object.entries(d.blocks)) if (state.designMd?.blocks?.[n] && state.designMd.blocks[n] !== h) stale.push(`DESIGN.md generated block "${n}" hand-edited`);
+        for (const [n, h] of Object.entries(d.blocks)) if (state.designMd?.blocks?.[n] && !sameHash(state.designMd.blocks[n], h)) stale.push(`DESIGN.md generated block "${n}" hand-edited`);
       }
     }
     line(`contract: ${stale.length ? `STALE -> ${stale.join("; ")}` : "fresh"}`);

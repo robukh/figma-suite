@@ -6,8 +6,20 @@ import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateSync, inflateSync } from "node:zlib";
 
-export const sha = (text) =>
+const digest = (text) =>
   "sha256:" + createHash("sha256").update(text).digest("hex").slice(0, 16);
+
+// Git may check out the same file with Windows or Unix line endings, so the hash ignores the difference.
+// Before 3.0.0 it did not. The Windows variant is kept to recognise hashes recorded back then.
+const windowsVariant = new Map();
+export const sha = (text) => {
+  const unix = text.replace(/\r\n/g, "\n");
+  const hash = digest(unix);
+  windowsVariant.set(hash, digest(unix.replace(/\n/g, "\r\n")));
+  return hash;
+};
+/** True when a hash from state.json stands for the same content as a hash made now. */
+export const sameHash = (recorded, now) => recorded === now || (recorded !== undefined && recorded === windowsVariant.get(now));
 
 export const readText = (p) => readFileSync(p, "utf8").replace(/^\uFEFF/, "");
 

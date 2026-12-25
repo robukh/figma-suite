@@ -17,6 +17,10 @@ figma-suite is now called Hobbin.
 - **A website**, [hobbin.design](https://hobbin.design), in `site/`. The Evals pages are built from `evals/rounds/`.
 - A GitHub check on every pull request: eval rounds, tests, and the website build.
 
+### Fixed
+
+- **Line endings no longer look like edits.** When git switched a file between Windows and Unix line endings, Hobbin reported it as changed since the last sync. Now it compares the content only, and still accepts what older versions recorded.
+
 ## 2.4.0
 
 Screens that look chosen for the product, on every kind of surface.
