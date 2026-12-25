@@ -1,12 +1,12 @@
 {
-  "name": "figma-suite",
-  "version": "2.4.0",
-  "description": "Keeps code and Figma in sync (tokens, components, a validated component mapping, DESIGN.md) and designs screens like a senior product designer, with an anti-slop gate. Builds on Figma's official skills via the Figma MCP server.",
+  "name": "hobbin",
+  "version": "3.0.0",
+  "description": "Hobbin is a design skill for AI agents. It keeps code and Figma in sync (tokens, components, a validated component mapping, DESIGN.md) and designs screens like a senior product designer, with an anti-slop gate. Builds on Figma's official skills via the Figma MCP server.",
   "author": {
     "name": "robukh"
   },
-  "homepage": "https://github.com/robukh/figma-suite",
-  "repository": "https://github.com/robukh/figma-suite",
+  "homepage": "https://hobbin.design",
+  "repository": "https://github.com/robukh/hobbin",
   "license": "MPL-2.0",
   "keywords": ["figma", "design-system", "components", "tokens", "design", "mcp", "design-md"]
 }

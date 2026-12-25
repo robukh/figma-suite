@@ -6,11 +6,11 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
-import { decodePng, encodePng } from "../skills/figma-suite/scripts/lib.mjs";
+import { decodePng, encodePng } from "../skills/hobbin/scripts/lib.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const script = join(here, "../skills/figma-suite/scripts/compare.mjs");
-const dir = mkdtempSync(join(tmpdir(), "figma-suite-compare-"));
+const script = join(here, "../skills/hobbin/scripts/compare.mjs");
+const dir = mkdtempSync(join(tmpdir(), "hobbin-compare-"));
 
 let failed = 0;
 const expect = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failed++; };

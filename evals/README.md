@@ -1,12 +1,12 @@
 # Eval log
 
-Every eval round of figma-suite is stored here, in one plain-file format. `report.mjs` turns it into a static HTML report you open in a browser. The report shows:
+Every eval round of Hobbin is stored here, in one plain-file format. `report.mjs` turns it into a static HTML report you open in a browser. The report shows:
 
 - the side-by-side screenshots for every brief, with its prompt;
 - the round's configuration;
 - the votes;
 - the cost and quality metrics;
-- a head-to-head table by figma-suite version.
+- a head-to-head table by Hobbin version.
 
 ```bash
 node evals/report.mjs --serve --open   # build, serve on http://127.0.0.1:4173 and open it (Ctrl+C stops)
@@ -50,15 +50,15 @@ When the file is present, the report adds "Open in Figma" under each screenshot 
 ```json
 {
   "id": "2026-12-18-baseline-pilot",
-  "title": "Baseline pilot: official Figma skills vs figma-suite 2.1.0",
+  "title": "Baseline pilot: official Figma skills vs Hobbin 2.1.0",
   "date": "2026-12-18",
-  "question": "Does figma-suite beat Figma's official skills on their own?",
-  "summary": "figma-suite won both briefs (human and AI) at 1.66x the tokens.",
-  "writeup": "../../../skills/figma-suite/evals/results/2026-12-18-baseline-pilot.md",
+  "question": "Does Hobbin beat Figma's official skills on their own?",
+  "summary": "Hobbin won both briefs (human and AI) at 1.66x the tokens.",
+  "writeup": "../../../skills/hobbin/evals/results/2026-12-18-baseline-pilot.md",
   "setup": { "Figma pages": "one page per run, r3-<brief>-<arm>-<run>", "Runner": "fresh subagent per run, no user" },
   "arms": [
     { "id": "O", "label": "Official Figma skills only", "version": "official", "prompt": "Load figma-use ..." },
-    { "id": "S", "label": "figma-suite 2.1.0", "version": "2.1.0", "commit": "d1a7744", "prompt_file": "prompts/S.md" }
+    { "id": "S", "label": "Hobbin 2.1.0", "version": "2.1.0", "commit": "d1a7744", "prompt_file": "prompts/S.md" }
   ],
   "briefs": [
     { "id": "b2", "prompt": "Design the tasks list ...", "platform": "desktop", "width": 1440 }
@@ -74,7 +74,7 @@ When the file is present, the report adds "Open in Figma" under each screenshot 
 | `summary` | no | The one-line result. |
 | `writeup` | no | A URL, or a path relative to the round folder, to the full write-up. |
 | `setup` | no | Free key/value pairs shown as the configuration table: fixture, model, runner, caveats. |
-| `arms[]` | yes | `id` (letters, digits, `-`, `_`), `label`, and `version`: the figma-suite version, or `official` when figma-suite was not loaded. The version table groups by `version`. Optional: `commit`, `prompt` (inline text) or `prompt_file` (path relative to the round folder), `notes`. List the baseline arm first; it is shown on the left. |
+| `arms[]` | yes | `id` (letters, digits, `-`, `_`), `label`, and `version`: the Hobbin version, or `official` when Hobbin was not loaded. The version table groups by `version`. Optional: `commit`, `prompt` (inline text) or `prompt_file` (path relative to the round folder), `notes`. List the baseline arm first; it is shown on the left. |
 | `briefs[]` | yes | `id` and `prompt` (the exact text the runs got). Optional: `platform`, `width`, `notes`. |
 | `metrics` | no | Labels and direction for metric names used in `runs.jsonl`: `{ "label": "...", "better": "lower" \| "higher", "unit": "%" }`. Common names (`tokens`, `tool_calls`, `minutes`, `scan_errors`, `scan_advisories`) have built-in labels. |
 

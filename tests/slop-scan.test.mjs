@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const scripts = join(here, "../skills/figma-suite/scripts");
+const scripts = join(here, "../skills/hobbin/scripts");
 // The scan is a script body (top-level return), not a module, so it has to be compiled here.
 // Only these two files from this repo are ever compiled.
 const readable = readFileSync(join(scripts, "slop-scan.js"), "utf8");

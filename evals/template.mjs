@@ -1,7 +1,7 @@
 // HTML for the eval report. A tiny template engine: `html` is a tagged template that escapes every
 // interpolated value, except values that are themselves `html` results. Styling: Tailwind via its CDN.
 //
-// Visual rules (figma-suite's own craft floor, applied to this page): one accent (sky) for links and
+// Visual rules (Hobbin's own craft floor, applied to this page): one accent (sky) for links and
 // toggles; green and red only for win/loss and best value, always with the number or a word beside them;
 // four text sizes (2xl, base, sm, xs); no cards inside cards, no pills for metadata, no glyph arrows,
 // no middle-dot strings, no ALL-CAPS labels; monospace only for ids.
@@ -117,9 +117,9 @@ ${r.summary ? html`<p class="mt-3 text-stone-900">${r.summary}</p>` : ""}
   const filters = order.length > 1 ? html`<fieldset class="flex flex-wrap items-center gap-2"><legend class="sr-only">Filter rounds by version</legend><span class="mr-1 text-stone-500">Show rounds that include</span>${
     order.map((v) => html`<button type="button" data-version="${v}" aria-pressed="false" class="version-filter rounded-md border border-stone-300 px-2.5 py-1 hover:border-stone-500 aria-pressed:border-sky-700 aria-pressed:bg-sky-700 aria-pressed:text-white">${version(v)}</button>`)}</fieldset>` : "";
 
-  return page("figma-suite evals", html`
+  return page("Hobbin evals", html`
 <header>
-<h1 class="text-2xl font-semibold tracking-tight text-stone-900">figma-suite evals</h1>
+<h1 class="text-2xl font-semibold tracking-tight text-stone-900">Hobbin evals</h1>
 <p class="mt-1 text-stone-500">${plural(rounds.length, "round")} and ${plural(runCount, "run")}, newest first.</p>
 </header>
 ${pairs.length ? section("Versions head to head", matchups,
@@ -322,7 +322,7 @@ ${voteDetails}
 
   const toc = round.briefs.length > 1 ? html`<nav class="mb-8 flex flex-wrap gap-x-4 gap-y-1" aria-label="Briefs">${round.briefs.map((b) => html`<a href="#${b.id}" class="${LINK}">Brief ${b.id}</a>`)}</nav>` : "";
 
-  return page(`${round.title}, figma-suite evals`, html`
+  return page(`${round.title}, Hobbin evals`, html`
 <nav><a href="index.html" class="${LINK}">All rounds</a></nav>
 <header class="mt-6 max-w-4xl">
 <h1 class="text-2xl font-semibold tracking-tight text-stone-900">${round.title}</h1>

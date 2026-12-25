@@ -4,7 +4,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const skill = join(root, "skills/figma-suite");
+const skill = join(root, "skills/hobbin");
 const read = (p) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const files = walk(skill);
@@ -20,7 +20,7 @@ const expect = (label, bad) => {
 // Agent Skills spec limits (agentskills.io/specification)
 const front = /^---\n([\s\S]*?)\n---\n/.exec(read(join(skill, "SKILL.md")))[1];
 const field = (k) => (new RegExp(`^${k}:(?: >)?((?:\\n  .*)+| .*)`, "m").exec(front)?.[1] ?? "").replace(/\s+/g, " ").trim();
-expect("name matches the folder", field("name") === "figma-suite");
+expect("name matches the folder", field("name") === "hobbin");
 expect("description is 1-1024 characters", field("description").length > 0 && field("description").length <= 1024);
 expect("compatibility is 1-500 characters", field("compatibility").length > 0 && field("compatibility").length <= 500);
 
@@ -36,7 +36,7 @@ expect("no install or MCP setup commands in the instructions", instructions.filt
 // Codex metadata
 const yaml = read(join(skill, "agents/openai.yaml"));
 expect("openai.yaml points at Figma's MCP server", yaml.includes('url: "https://mcp.figma.com/mcp"'));
-expect("openai.yaml default prompt names the skill", /default_prompt: ".*\$figma-suite/.test(yaml));
+expect("openai.yaml default prompt names the skill", /default_prompt: ".*\$hobbin/.test(yaml));
 
 console.log(failed ? `\n${failed} check(s) failed` : "\nAll package checks passed");
 process.exit(failed ? 1 : 0);

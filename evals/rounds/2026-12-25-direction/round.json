@@ -90,5 +90,5 @@
     }
   },
   "summary": "2.4.0 won 4 of 5 briefs with the owner (2.3.0 won b11) and 4 of 5 with the AI graders (2.3.0 won b6), at 0.92x the tokens. Three owner votes were close calls and three were not fully blind. Three of five 2.4.0 runs trimmed the longer scan; a shorter one shipped after the round.",
-  "writeup": "../../../skills/figma-suite/evals/results/2026-12-25-direction.md"
+  "writeup": "../../../skills/hobbin/evals/results/2026-12-25-direction.md"
 }

@@ -5,16 +5,17 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, r
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { detectApps } from "../skills/figma-suite/scripts/apps.mjs";
+import { detectApps } from "../skills/hobbin/scripts/apps.mjs";
+import { parseDesignMd } from "../skills/hobbin/scripts/lib.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const script = join(here, "../skills/figma-suite/scripts/check-contract.mjs");
-const fixture = join(here, "../skills/figma-suite/evals/fixtures/acme");
-const discover = join(here, "../skills/figma-suite/scripts/discover.mjs");
+const script = join(here, "../skills/hobbin/scripts/check-contract.mjs");
+const fixture = join(here, "../skills/hobbin/evals/fixtures/acme");
+const discover = join(here, "../skills/hobbin/scripts/discover.mjs");
 const next = (dir) => (spawnSync(process.execPath, [discover, "--project", dir], { encoding: "utf8" }).stdout.match(/^NEXT: (.*)$/m) ?? [])[1];
 
 function fresh() {
-  const dir = mkdtempSync(join(tmpdir(), "figma-suite-contract-"));
+  const dir = mkdtempSync(join(tmpdir(), "hobbin-contract-"));
   cpSync(fixture, dir, { recursive: true });
   return dir;
 }
@@ -25,19 +26,19 @@ function discoverAt(dir, homeDir) {
   }).stdout;
 }
 function globalWorkspace(kind = "neutral") {
-  const root = mkdtempSync(join(tmpdir(), "figma-suite-global-"));
+  const root = mkdtempSync(join(tmpdir(), "hobbin-global-"));
   dirs.push(root);
   const project = join(root, "project");
   const homeDir = join(root, "home");
   cpSync(fixture, project, { recursive: true });
-  const target = join(homeDir, ...(kind === "legacy" ? [".claude", "figma-suite"] : [".figma-suite"]), kind === "legacy" ? "acme-legacy" : "acme");
+  const target = join(homeDir, ...(kind === "legacy" ? [".claude", "figma-suite"] : [".hobbin"]), kind === "legacy" ? "acme-legacy" : "acme");
   mkdirSync(join(target, ".."), { recursive: true });
-  cpSync(join(project, ".figma-suite"), target, { recursive: true });
+  cpSync(join(project, ".hobbin"), target, { recursive: true });
   const cfgPath = join(target, "config.json");
   const cfg = JSON.parse(readFileSync(cfgPath, "utf8"));
   cfg.projectPath = project;
   writeFileSync(cfgPath, JSON.stringify(cfg, null, 2));
-  rmSync(join(project, ".figma-suite"), { recursive: true, force: true });
+  rmSync(join(project, ".hobbin"), { recursive: true, force: true });
   return { root, project, homeDir, target };
 }
 function check(dir, ...extra) {
@@ -67,8 +68,8 @@ const dirs = [];
     .replace('textColor: "{colors.on-action}"', 'textColor: "{colors.nope}"')
     .replace("components:\n", 'components:\n  ghost-thing:\n    use: x\n    backgroundColor: "{colors.surface}"\n    textColor: "#cccccc"\n')
     .replace("## Voice and content", "## Tone"));
-  writeFileSync(join(d, ".figma-suite/component-mappings/bad.json"), JSON.stringify({ id: "other", status: "matched", code: { path: "src/x.tsx", exportName: "X" } }));
-  writeFileSync(join(d, ".figma-suite/component-mappings/uid.json"), JSON.stringify({ id: "uid", status: "figma-only", figma: { fileKey: "a", nodeId: "1:2", componentName: "U", properties: ["Label#4:0"] } }));
+  writeFileSync(join(d, ".hobbin/component-mappings/bad.json"), JSON.stringify({ id: "other", status: "matched", code: { path: "src/x.tsx", exportName: "X" } }));
+  writeFileSync(join(d, ".hobbin/component-mappings/uid.json"), JSON.stringify({ id: "uid", status: "figma-only", figma: { fileKey: "a", nodeId: "1:2", componentName: "U", properties: ["Label#4:0"] } }));
   const r = check(d);
   expect("seeded breaks exit 1", r.code === 1);
   for (const id of ["mapping-invalid", "missing-section", "broken-ref", "component-no-mapping", "icon-policy-invalid", "variant-not-in-mapping"]) expect(`reports ${id}`, r.ids.has(id));
@@ -82,7 +83,7 @@ const dirs = [];
   expect("fresh right after sync", !check(d).out.findings.some((f) => f.id.startsWith("stale") || f.id === "generated-block-edited"));
   edit(join(d, "src/tokens.css"), (t) => t.replace("#1a56db", "#1d4ed8"));
   edit(join(d, "DESIGN.md"), (t) => t.replace('action-primary: "#1a56db"', 'action-primary: "#000000"'));
-  edit(join(d, ".figma-suite/component-mappings/button.json"), (t) => t.replace('"Sm": "sm"', '"Sm": "sm", "Lg": "lg"'));
+  edit(join(d, ".hobbin/component-mappings/button.json"), (t) => t.replace('"Sm": "sm"', '"Sm": "sm", "Lg": "lg"'));
   const r = check(d);
   for (const id of ["stale-tokens", "generated-block-edited", "stale-mapping"]) expect(`detects ${id}`, r.ids.has(id));
   expect("--strict turns warnings into failure", check(d, "--strict").code === 1);
@@ -93,7 +94,7 @@ const dirs = [];
 // setup: the done-test and the NEXT line
 {
   const d = fresh(); dirs.push(d);
-  const ws = join(d, ".figma-suite");
+  const ws = join(d, ".hobbin");
   expect("complete workspace without state.json fails only on state", (() => { const r = check(d, "--setup"); const bad = (r.out?.findings ?? []).filter((f) => f.id.startsWith("setup-")).map((f) => f.id); return r.code === 1 && bad.join() === "setup-state"; })());
   const done = check(d, "--setup", "--write-state");
   expect("--setup --write-state passes on a complete workspace", done.code === 0 && done.ids.has("state-written"));
@@ -101,7 +102,7 @@ const dirs = [];
 
   // a 1.x workspace: no DESIGN.md, legacy design-rules.md, no state.json
   const v1 = fresh(); dirs.push(v1);
-  const v1ws = join(v1, ".figma-suite");
+  const v1ws = join(v1, ".hobbin");
   rmSync(join(v1, "DESIGN.md"));
   writeFileSync(join(v1ws, "design-rules.md"), "# Design rules\n\nSpacing 8px. No shadows.\n");
   edit(join(v1ws, "config.json"), (t) => t.replace(/ *"designMdPath": "DESIGN.md",\n/, "").replace('"generatedAt"', '"skill": { "version": "1.4.0" },\n  "generatedAt"'));
@@ -114,12 +115,12 @@ const dirs = [];
   const ok = check(v1, "--setup", "--write-state");
   expect("upgraded v1 workspace passes --setup", ok.code === 0 && existsSync(join(v1ws, "state.json")));
   expect("upgraded v1 workspace: NEXT is none", next(v1) === "none (fresh)");
-  expect("no workspace: NEXT is setup", next(mkdtempSync(join(tmpdir(), "figma-suite-empty-"))) === "setup");
+  expect("no workspace: NEXT is setup", next(mkdtempSync(join(tmpdir(), "hobbin-empty-"))) === "setup");
 }
 
 // standalone lint of a lone DESIGN.md (no workspace)
 {
-  const d = mkdtempSync(join(tmpdir(), "figma-suite-lone-")); dirs.push(d);
+  const d = mkdtempSync(join(tmpdir(), "hobbin-lone-")); dirs.push(d);
   cpSync(join(fixture, "DESIGN.md"), join(d, "DESIGN.md"));
   const r = spawnSync(process.execPath, [script, "--design-md", join(d, "DESIGN.md"), "--project", d, "--json"], { encoding: "utf8" });
   const out = JSON.parse(r.stdout);
@@ -143,7 +144,7 @@ const dirs = [];
   expect("detects each app with its platform", ["apps/web (web-desktop, operate)", "apps/landing (landing, persuade)", "apps/mobile (mobile-cross, consumer)", "apps/desktop (desktop-cross, operate)"].every((s) => line.includes(s)));
   expect("libraries and services are not apps", !/packages\/ui|apps\/api/.test(line));
 
-  const cfg = join(d, ".figma-suite/config.json");
+  const cfg = join(d, ".hobbin/config.json");
   const withApps = (apps) => edit(cfg, (s) => JSON.stringify({ ...JSON.parse(s), apps }));
   withApps([{ path: "apps/web", platform: "web-desktop", designMode: "operate" }, { path: "apps/mobile", platform: "mobile-cross", designMode: "consumer", designMdPath: "apps/mobile/DESIGN.md" }]);
   expect("a missing per-app DESIGN.md is an error", check(d).ids.has("app-design-missing"));
@@ -184,21 +185,56 @@ const dirs = [];
   expect("host-neutral global workspace wins over legacy", precedenceOut.includes(`workspace: ${neutral.target}`));
 
   // Project-level workspaces still take precedence over either global location.
-  cpSync(neutral.target, join(neutral.project, ".figma-suite"), { recursive: true });
+  cpSync(neutral.target, join(neutral.project, ".hobbin"), { recursive: true });
   const projectOut = discoverAt(neutral.project, neutral.homeDir);
-  expect("project-level workspace wins over global", projectOut.includes(`workspace: ${join(neutral.project, ".figma-suite")}`));
+  expect("project-level workspace wins over global", projectOut.includes(`workspace: ${join(neutral.project, ".hobbin")}`));
+}
+
+// Projects set up as figma-suite, before the rename, keep working where they are.
+{
+  const noHome = mkdtempSync(join(tmpdir(), "hobbin-nohome-")); dirs.push(noHome);
+  const oldMarkers = (d) => edit(join(d, "DESIGN.md"), (t) => t.replaceAll("hobbin:generated", "figma-suite:generated"));
+  const blocks = (d) => JSON.stringify(parseDesignMd(readFileSync(join(d, "DESIGN.md"), "utf8")).blocks);
+
+  const unix = (d) => edit(join(d, "DESIGN.md"), (t) => t); // same line endings before and after, so only the markers differ
+  const old = fresh(); dirs.push(old);
+  unix(old);
+  renameSync(join(old, ".hobbin"), join(old, ".figma-suite"));
+  const before = blocks(old);
+  oldMarkers(old);
+  expect("old .figma-suite/ project is found", discoverAt(old, noHome).includes(`workspace: ${join(old, ".figma-suite")}`));
+  const r = check(old);
+  expect("old project with old markers passes", r.code === 0 && r.out.errors === 0);
+  expect("old project is not moved or copied", existsSync(join(old, ".figma-suite")) && !existsSync(join(old, ".hobbin")));
+  expect("a renamed marker does not look like a change", before !== "{}" && blocks(old) === before);
+
+  // Freshness recorded with the new markers stays fresh when only the markers differ.
+  const kept = fresh(); dirs.push(kept);
+  unix(kept);
+  check(kept, "--write-state");
+  oldMarkers(kept);
+  const k = check(kept);
+  expect("switching markers does not make a project stale", k.code === 0 && ![...k.ids].some((id) => /stale|drift|edited|changed/.test(id)));
+
+  const both = fresh(); dirs.push(both);
+  cpSync(join(both, ".hobbin"), join(both, ".figma-suite"), { recursive: true });
+  expect(".hobbin/ wins when both exist", discoverAt(both, noHome).includes(`workspace: ${join(both, ".hobbin")}`));
+
+  const personal = globalWorkspace();
+  renameSync(join(personal.homeDir, ".hobbin"), join(personal.homeDir, ".figma-suite"));
+  expect("old ~/.figma-suite/ workspace is found", discoverAt(personal.project, personal.homeDir).includes(`workspace: ${join(personal.homeDir, ".figma-suite", "acme")}`));
 }
 
 // Installed layout: the skill works when copied to .agents/skills/ without .claude-plugin/.
 {
-  const root = mkdtempSync(join(tmpdir(), "figma-suite-installed-"));
+  const root = mkdtempSync(join(tmpdir(), "hobbin-installed-"));
   dirs.push(root);
-  const installed = join(root, ".agents", "skills", "figma-suite");
-  cpSync(join(here, "../skills/figma-suite"), installed, { recursive: true });
+  const installed = join(root, ".agents", "skills", "hobbin");
+  cpSync(join(here, "../skills/hobbin"), installed, { recursive: true });
   const project = join(root, "project");
   cpSync(fixture, project, { recursive: true });
   const out = spawnSync(process.execPath, [join(installed, "scripts", "discover.mjs"), "--project", project], { encoding: "utf8" }).stdout;
-  expect("installed copy finds its scripts and reports a manual copy", out.includes(`workspace: ${join(project, ".figma-suite")}`) && out.includes("figma-suite: manual copy"));
+  expect("installed copy finds its scripts and reports a manual copy", out.includes(`workspace: ${join(project, ".hobbin")}`) && out.includes("hobbin: manual copy"));
   const r = spawnSync(process.execPath, [join(installed, "scripts", "check-contract.mjs"), "--project", project, "--json"], { encoding: "utf8" });
   expect("installed copy's contract check passes", r.status === 0);
 }
@@ -206,7 +242,7 @@ const dirs = [];
 // app detection, on the shapes real repos have
 {
   const repo = (packages) => {
-    const root = mkdtempSync(join(tmpdir(), "figma-suite-apps-"));
+    const root = mkdtempSync(join(tmpdir(), "hobbin-apps-"));
     dirs.push(root);
     for (const [path, pkg] of Object.entries(packages)) {
       mkdirSync(join(root, path), { recursive: true });

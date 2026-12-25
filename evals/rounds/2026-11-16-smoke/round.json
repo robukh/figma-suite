@@ -4,7 +4,7 @@
   "date": "2026-11-16",
   "question": "Do the v2 scripts work on real Figma data, and how does one v2 screen compare with v1.4.0? One brief, one run per arm; not a statistical result.",
   "summary": "v2 gave a more restrained screen with state frames and edge content, at about 1.5x the tokens and 3x the time. The scan barely separated the arms.",
-  "writeup": "../../../skills/figma-suite/evals/results/2026-11-16-smoke.md",
+  "writeup": "../../../skills/hobbin/evals/results/2026-11-16-smoke.md",
   "setup": {
     "Figma pages": "Pages \"Eval A (v1.4.0)\" and \"Eval B (v2)\"",
     "Fixture": "Primitives / Semantic (Light, Dark) / Spacing variables, four text styles, a Button set, a Card with a Content slot, an icon component",

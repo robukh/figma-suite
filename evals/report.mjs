@@ -81,7 +81,7 @@ export function loadRound(dir, { includePrivate = true } = {}) {
     else armIds.add(a.id);
     if (a.id === "tie") e(`"tie" is reserved`);
     if (!isStr(a.label)) e("label is required");
-    if (!isStr(a.version)) e(`version is required (a figma-suite version, or "official")`);
+    if (!isStr(a.version)) e(`version is required (a Hobbin version, or "official")`);
     if (a.prompt !== undefined && typeof a.prompt !== "string") e("prompt must be a string");
     if (a.prompt_file !== undefined) {
       if (typeof a.prompt_file !== "string" || !fileIn(dir, a.prompt_file)) e(`prompt_file "${a.prompt_file}" not found in the round folder`);

@@ -4,7 +4,7 @@
   "date": "2026-12-18",
   "question": "Does figma-suite beat Figma's official skills on their own? A pilot to test the harness and measure cost; not a statistical result.",
   "summary": "figma-suite won both briefs in the owner's blind vote and with the AI grader, at 1.66x the tokens and 3x the wall time.",
-  "writeup": "../../../skills/figma-suite/evals/results/2026-12-18-baseline-pilot.md",
+  "writeup": "../../../skills/hobbin/evals/results/2026-12-18-baseline-pilot.md",
   "setup": {
     "Figma pages": "Page \"Components\" = the design system (fixture v1: two components, an icon, three variable collections, four text styles)",
     "Runner": "One fresh subagent per run, no user to ask. Each run builds on its own page r3-<brief>-<arm>-<run>.",

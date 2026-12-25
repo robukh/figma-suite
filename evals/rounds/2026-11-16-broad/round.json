@@ -4,7 +4,7 @@
   "date": "2026-11-16",
   "question": "Is the v2 design workflow better than v1.4.0 across ten varied briefs? Round 1 compared v2.0.0-rc1 with v1.4.0. Round 2 compared the relaxed v2 (rewritten after round 1) with v1.4.0 on the same briefs.",
   "summary": "v2.0.0-rc1 lost: human 2-7, individual AI judge votes 3-16. It cut platform chrome and icons and left screens sparse. Relaxed v2 won: human 9-1, individual AI judge votes 14-6. It became 2.0.0.",
-  "writeup": "../../../skills/figma-suite/evals/results/2026-11-16-broad.md",
+  "writeup": "../../../skills/hobbin/evals/results/2026-11-16-broad.md",
   "setup": {
     "Figma pages": "One page per run named bN-<arm>",
     "Runner": "One fresh subagent per run with the arm's skill files and no user to answer questions",

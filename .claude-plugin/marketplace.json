@@ -1,14 +1,17 @@
 {
-  "name": "figma-suite",
+  "name": "hobbin",
   "owner": {
     "name": "robukh"
   },
   "metadata": {
-    "description": "Claude Code skill for Figma: code-to-Figma sync, DESIGN.md, and anti-slop screen design."
+    "description": "Hobbin, a design skill for AI agents: code-to-Figma sync, DESIGN.md, and anti-slop screen design."
+  },
+  "renames": {
+    "figma-suite": "hobbin"
   },
   "plugins": [
     {
-      "name": "figma-suite",
+      "name": "hobbin",
       "source": "./",
       "description": "Keeps code and Figma in sync (tokens, components, mapping, DESIGN.md) and designs screens like a senior product designer, with an anti-slop gate.",
       "keywords": ["figma", "design-system", "components", "tokens", "design"],

@@ -1,6 +1,21 @@
 # Changelog
 
-All notable changes to `figma-suite`.
+All notable changes to Hobbin, called `figma-suite` before 3.0.0.
+
+## 3.0.0
+
+figma-suite is now called Hobbin.
+
+### Changed
+
+- **New name everywhere.** The plugin, marketplace and skill are `hobbin`, and the commands are `/hobbin`, `$hobbin` and `@hobbin`. The repository is `robukh/hobbin`. This is a breaking change for installs: see "Moving from figma-suite" in the README.
+- **New projects use `.hobbin/`** in the project, or `~/.hobbin/{project}/`, and `hobbin:generated` markers in DESIGN.md.
+
+### Added
+
+- **Old projects keep working.** `.figma-suite/`, `~/.figma-suite/` and `~/.claude/figma-suite/` are still found and used where they are. Nothing is moved. `figma-suite:generated` markers are still read, and a changed marker does not make a project look stale. When both names exist, `.hobbin/` wins.
+- **A website**, [hobbin.design](https://hobbin.design), in `site/`. The Evals pages are built from `evals/rounds/`.
+- A GitHub check on every pull request: eval rounds, tests, and the website build.
 
 ## 2.4.0
 

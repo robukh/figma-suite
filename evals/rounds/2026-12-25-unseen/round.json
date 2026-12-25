@@ -98,5 +98,5 @@
     }
   },
   "summary": "The owner picked 2.3.0 on 3 of 5 briefs, every one a close call. AI graders picked 2.4.0 on 4 and flipped on b16. 2.4.0 used 0.86x the tokens. The owner found the colors of both versions AI-looking.",
-  "writeup": "../../../skills/figma-suite/evals/results/2026-12-25-unseen.md"
+  "writeup": "../../../skills/hobbin/evals/results/2026-12-25-unseen.md"
 }
