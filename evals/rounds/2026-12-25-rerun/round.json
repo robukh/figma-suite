@@ -1,0 +1,63 @@
+{
+  "id": "2026-12-25-rerun",
+  "title": "Dashboard and landing page again",
+  "date": "2026-12-25",
+  "question": "Does the newest 2.4.0 beat 2.3.0 on a fresh dashboard, and do the new marketing rules plus photos make a good landing page?",
+  "summary": "The owner narrowly picked 2.3.0 on the dashboard and found the new landing page much better than the one before. The landing page changed two things at once: the rules and the photos.",
+  "setup": {
+    "Model": "sonnet",
+    "Library": "None, as in the no-library round.",
+    "Generated images": "b12 R only: up to five calls, approved by the owner. The prompt was otherwise prompts/run.md.",
+    "Runner": "b1: both arms fresh. b12: R is fresh, Q is reused from the color round.",
+    "Judged": "Main frame only. No AI graders.",
+    "Blind": "b1 yes. b12 no: the owner had seen Q, and the photos give R away.",
+    "Blind pairs": "blind-pairs/<brief>.webp; key in blind-pairs/key.json"
+  },
+  "arms": [
+    {
+      "id": "P",
+      "label": "figma-suite 2.3.0",
+      "version": "2.3.0",
+      "commit": "e7c2502",
+      "prompt_file": "prompts/run.md"
+    },
+    {
+      "id": "Q",
+      "label": "2.4.0 with the color rules",
+      "version": "2.4.0-color",
+      "commit": "ced726a",
+      "prompt_file": "prompts/run.md"
+    },
+    {
+      "id": "R",
+      "label": "2.4.0 with the new marketing rules",
+      "version": "2.4.0-marketing",
+      "prompt_file": "prompts/run.md",
+      "notes": "Working tree before the commit that adds this round."
+    }
+  ],
+  "briefs": [
+    {
+      "id": "b1",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a project overview dashboard for a project-management web app: project health, progress against milestones, open tasks by assignee, and recent activity."
+    },
+    {
+      "id": "b12",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a marketing landing page for Saltmarsh, a company that delivers a weekly box of fish from small coastal boats: hero, what is in this week's box, how delivery works, the boats and where they fish, box sizes with prices, and a final call to action."
+    }
+  ],
+  "metrics": {
+    "scan_run": {
+      "label": "Ran the scan",
+      "better": "higher"
+    },
+    "critic_run": {
+      "label": "Ran the critic",
+      "better": "higher"
+    }
+  }
+}

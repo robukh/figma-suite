@@ -61,7 +61,7 @@ Rules that keep generated UI from looking like generated UI. Each rule has a sta
 | K03 | default | Icon-only controls have an accessible name and a tooltip; never icon-only for destructive actions | Toolbars and row actions only | S01 |
 | K04 | default | One icon family, one stroke weight, one size set, from a real library; never drawn by the model; icon color equals label color | Instance the icon component or import the codebase SVG | S02, S28 |
 | K05 | default | Navigation and tab bars show icon plus visible label; ≤5 top-level items; current location marked | | — |
-| K06 | default | A badge or pill is for a defined status or count; at most one per row; status is never color-only | Plain text for everything else | S12 |
+| K06 | default | A badge or pill is for a defined status or count; at most one per row; status is never color-only; it sits after the name of the thing it describes, never in front of a heading or above it | Plain text for everything else. If the heading already says it ("Launch is 10 days late"), drop the badge | S12 |
 | K07 | ban | No colored side-stripe border (>1px) on cards, callouts or list items | Semantic surface plus icon plus neutral body text | S06 |
 | K08 | default | Declare elevation once: border or shadow, not a hairline plus a wide shadow. One shadow level, for floating layers only | | S15 |
 | K09 | default | Tables: only the columns the task needs, muted headers, right-aligned tabular numerals, one row-action pattern | | — |

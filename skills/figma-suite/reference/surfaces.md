@@ -9,10 +9,13 @@ Sizes are in px, pt or dp for that platform, checked in December 2026. Where a b
 ## Marketing site
 
 - **Shell:** nav with one call to action, footer. Mode `persuade`. Frame 1440.
-- **Sizes:** nav 64 to 76. Headline 44 to 72 with line height 1 to 1.15, eight words or so. Sections 96 to 120 apart. Headline, one paragraph and the action fit in the first 900.
+- **Sizes:** nav 64 to 76. Headline 44 to 72 with line height 1 to 1.15, eight words or so. Sections 96 to 120 apart. Headline, one paragraph and the action fit in the first 900. Section headings 40 to 56, body 18 to 20, nothing under 14.
 - **Do:** show the product doing its job, large enough to read, with believable data. Align left unless there is a reason not to. Give each section the form its content asks for: a worked example, a comparison, a sequence, a price table. One strong visual idea for the page, repeated with intent.
 - **Make it a page, not a document.** The headline is the loudest thing in the first screen; the product view supports it and stays simple enough to read at a glance. Change the ground between sections: at least one full-width section in a strong or dark brand color, so the page still has rhythm as a thumbnail. Give it something to look at besides interface cards: a photo, an illustration or large type ([images.md](images.md)).
-- **Default to avoid:** centered headline and subtitle on every section, a row of equal icon cards, one pale background from top to bottom, a dense dashboard as the hero, every section built from white bordered cards. Familiar patterns such as three prices or a colored closing banner are fine when they fit the content.
+- **Sell, do not document.** Give each section one thing to make the visitor feel or believe, said in a heading and about 40 words, with one large visual that carries it. Weights, specs, schedules and policies go to a detail page. One table on the page, usually the prices.
+- **Vary the scale.** Besides the hero, at least one section is mostly picture or very large type, edge to edge, with only a line or two of text. Change the composition from section to section: not a left heading over rows each time.
+- **Things people buy with their eyes** (food, places, clothes, interiors) need photos. Drawn food looks like a children's book. Put the photos in the checkpoint; without them, leave finished photo placeholders and give the prompts in the report.
+- **Default to avoid:** heading plus table, list or timeline in every section, centered headline and subtitle on every section, a row of equal icon cards, one pale background from top to bottom, a dense dashboard as the hero, every section built from white bordered cards. Familiar patterns such as three prices or a colored closing banner are fine when they fit the content.
 
 ## Web app
 

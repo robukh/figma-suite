@@ -27,6 +27,7 @@ Name its job in the direction step: show the product or its result, show who it 
 - Create the frame first and pass its `nodeId`, so the image fills it. `nodeId` replaces an **existing image fill**; otherwise leave it out, then move the new frame into place. It lands on the file's first page, not yours.
 - **Several small images from one call:** ask for a 2x2 grid of separate subjects with the same light and background, then use that image's `imageHash` in each frame with `scaleMode: "CROP"` and an `imageTransform` that shows one cell, a little inside its edges. Good for thumbnails; a large image deserves its own call.
 - Text over an image needs a calm area or a scrim, and must be checked by eye: the scan cannot measure contrast on a picture.
+- Photos can come back looking painted. Say "real photograph" in the prompt, and avoid hands and people unless the image needs them.
 - Look at every image at full size: hands, faces, letters, repeated objects. Try again once at most, then choose another source.
 
 ## Without a background

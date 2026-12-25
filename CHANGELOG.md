@@ -27,6 +27,8 @@ Screens that look chosen for the product, on every kind of surface.
 
 - The scan `design` pastes is a shorter build, `slop-gate.min.js` (17 KB), without the advisory-only checks. Agents trimmed the full one by hand. `audit` keeps `slop-scan.min.js`.
 - Marketing rules no longer push every page towards one pale background and a dense product panel. They ask for a dominant headline, a change of ground between sections and something to look at besides interface cards. In the 2026-12-25 no-library round the owner preferred the bolder 2.3.0 page.
+- Marketing pages sell instead of documenting: one idea and one large visual per section, larger text, one table at most, and photos for things people buy with their eyes.
+- A status badge goes after the name it describes, never in front of a heading (K06).
 - S05 no longer reads list rows and panes with a dividing line as nested cards.
 - S27 no longer counts tab bar labels as content, so an empty lower screen is reported.
 - `plugin-api-deltas.md` no longer says `upload_assets` is the only way to place an image.

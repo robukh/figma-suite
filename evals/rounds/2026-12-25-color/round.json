@@ -1,0 +1,68 @@
+{
+  "id": "2026-12-25-color",
+  "title": "Color rules: 2.4.0 before and after",
+  "date": "2026-12-25",
+  "question": "Do the new color rules fix the AI look the owner saw, without one new default color?",
+  "summary": "The owner picked the new color rules on 4 of 4. No screen turned blue; three of four are near black and white with status colors. Both landing pages were called bad.",
+  "setup": {
+    "Model": "sonnet",
+    "Library": "None, as in the no-library round. No generated images.",
+    "Runner": "Q runs are new. N runs are reused from the no-library and unseen rounds.",
+    "Judged": "Main frame only. No AI graders.",
+    "Not blind": "Order was random and unlabeled, but the owner had seen the N screens before and knew the topic was color.",
+    "Blind pairs": "blind-pairs/<brief>.webp; key in blind-pairs/key.json"
+  },
+  "arms": [
+    {
+      "id": "N",
+      "label": "2.4.0 before the color rules",
+      "version": "2.4.0",
+      "commit": "bd46b40",
+      "prompt_file": "prompts/run.md",
+      "notes": "b1 and b6 ran on the working tree just before that commit."
+    },
+    {
+      "id": "Q",
+      "label": "2.4.0 with the color rules",
+      "version": "2.4.0-color",
+      "commit": "ced726a",
+      "prompt_file": "prompts/run.md"
+    }
+  ],
+  "briefs": [
+    {
+      "id": "b1",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a project overview dashboard for a project-management web app: project health, progress against milestones, open tasks by assignee, and recent activity."
+    },
+    {
+      "id": "b6",
+      "platform": "touch",
+      "width": 393,
+      "prompt": "Design a restaurant detail screen for a food-delivery mobile app: restaurant info, delivery time and fee, menu categories, dishes, and the cart with two items in it."
+    },
+    {
+      "id": "b12",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design a marketing landing page for Saltmarsh, a company that delivers a weekly box of fish from small coastal boats: hero, what is in this week's box, how delivery works, the boats and where they fish, box sizes with prices, and a final call to action."
+    },
+    {
+      "id": "b14",
+      "platform": "touch",
+      "width": 402,
+      "prompt": "Design the active hike screen of an iPhone app for hikers: the route on a map with the current position, distance and time so far, the elevation profile, what is left to the next waypoint, and a way to pause."
+    }
+  ],
+  "metrics": {
+    "scan_run": {
+      "label": "Ran the scan",
+      "better": "higher"
+    },
+    "critic_run": {
+      "label": "Ran the critic",
+      "better": "higher"
+    }
+  }
+}
