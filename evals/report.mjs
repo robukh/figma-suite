@@ -8,8 +8,8 @@
 
 import { spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { renderIndex, renderRound } from "./template.mjs";
 
@@ -44,10 +44,12 @@ function readJsonl(path, err) {
   return out;
 }
 
-/** True when `rel` stays inside `dir` and names an existing file. */
+/** True when `rel` names an existing file inside `dir`, also after following symlinks. */
 function fileIn(dir, rel) {
   const p = resolve(dir, rel);
-  return !relative(dir, p).startsWith("..") && existsSync(p) && statSync(p).isFile();
+  if (!existsSync(p) || !statSync(p).isFile()) return false;
+  const inside = relative(realpathSync(dir), realpathSync(p));
+  return !inside.startsWith("..") && !isAbsolute(inside);
 }
 
 /** Load and validate one round folder. Returns { round, errors }. */
@@ -110,6 +112,7 @@ export function loadRound(dir, { includePrivate = true } = {}) {
     const e = (m) => errRuns(`line ${line}: ${m}`);
     if (!isObj(r)) { e("must be a JSON object"); continue; }
     if (!isStr(r.id)) e("id is required");
+    else if (!ID.test(r.id)) e("id must use letters, digits, - or _"); // it becomes a file name on the website
     else if (runIds.has(r.id)) e(`duplicate id "${r.id}"`);
     else runIds.add(r.id);
     if (!briefIds.has(r.brief)) e(`brief "${r.brief}" is not in round.json`);
@@ -169,7 +172,7 @@ export function loadRound(dir, { includePrivate = true } = {}) {
 }
 
 /** Any link to a Figma file: figma.com/<kind>/<key>. */
-const FIGMA_URL = /figma\.com\/(?:design|file|board|proto|make|slides|deck)\/[A-Za-z0-9]{15,}/;
+const FIGMA_URL = /figma\.com(?:\/|%2f)(?:design|file|board|proto|make|slides|deck|site|buzz|spec)(?:\/|%2f)[a-z0-9]{15,}/i;
 const BINARY = /\.(png|jpe?g|webp|gif|ico|pdf|zip)$/i;
 
 /**
@@ -316,13 +319,16 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".png": "image/png", ".jpg"
 export function serve(root, port, home = "/") {
   return new Promise((resolveP, reject) => {
     const server = createServer((req, res) => {
-      const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+      const refuse = (status, text) => { res.writeHead(status, { "content-type": "text/plain" }).end(text); };
+      // Another website could point its own name at 127.0.0.1 and read these files through the visitor's browser.
+      if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host ?? "")) return refuse(403, "forbidden");
+      let path;
+      try { path = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch { return refuse(400, "bad request"); }
       if (path === "/" && home !== "/") { res.writeHead(302, { location: home }).end(); return; }
       const file = resolve(root, "." + path);
       const ext = (file.match(/\.[^./\\]+$/) ?? [""])[0].toLowerCase();
-      if (req.method !== "GET" || relative(root, file).startsWith("..") || !TYPES[ext] || !existsSync(file) || !statSync(file).isFile()) {
-        res.writeHead(404, { "content-type": "text/plain" }).end("not found");
-        return;
+      if (req.method !== "GET" || relative(root, file).startsWith("..") || basename(file).toLowerCase() === LOCAL_FIGMA || !TYPES[ext] || !existsSync(file) || !statSync(file).isFile()) {
+        return refuse(404, "not found");
       }
       res.writeHead(200, { "content-type": TYPES[ext], "cache-control": "no-store" }).end(readFileSync(file));
     });

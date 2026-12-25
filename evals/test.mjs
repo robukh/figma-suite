@@ -1,11 +1,12 @@
 // Tests for report.mjs and template.mjs: validation, determinism, escaping, aggregation. Run: node evals/test.mjs
 
 import { spawnSync } from "node:child_process";
+import { get } from "node:http";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { armStats, build, findFigmaLeaks, headToHead, loadLog, metricNames, versionOrder } from "./report.mjs";
+import { armStats, build, findFigmaLeaks, headToHead, loadLog, metricNames, serve, versionOrder } from "./report.mjs";
 import { html, num } from "./template.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -124,7 +125,9 @@ if (g("init", "-q").status === 0) {
   writeFileSync(join(repo, "notes.md"), `fixture ${KEY}`);
   writeFileSync(join(repo, "link.md"), "https://www.figma.com/" + "design/" + "AbCdEfGhIjKlMnOpQrSt/x"); // built at run time so this file holds no link
   writeFileSync(join(repo, "shot.webp"), KEY); // binary files are skipped
+  writeFileSync(join(repo, "encoded.md"), "https://WWW.FIGMA.COM" + "%2Fdesign%2F" + "AbCdEfGhIjKlMnOpQrSt");
   const leaks = findFigmaLeaks(repo).join("\n");
+  expect("an encoded or uppercase Figma URL is a leak", leaks.includes("encoded.md: contains a Figma file link"));
   expect("a file key from figma.local.json is a leak", leaks.includes("notes.md: contains a Figma file key"));
   expect("any Figma file URL is a leak", leaks.includes("link.md: contains a Figma file link"));
   expect("figma.local.json itself and images are not scanned", !leaks.includes("r1/figma.local.json:") && !leaks.includes("shot.webp:"));
@@ -162,6 +165,26 @@ expect("errors name the round folder and file", errs.split("\n").every((l) => l.
 const escape = join(tmp, "escape");
 makeRound(escape, "2026-04-01-esc", { runs: [{ id: "r1", brief: "b1", arm: "O", image: "../../good/2026-01-01-alpha/shots/a.png" }] });
 expect("images outside the round folder are rejected", loadLog(escape).errors.some((e) => e.includes("not found in the round folder")));
+
+const oddId = join(tmp, "odd-id");
+makeRound(oddId, "2026-04-02-odd", { runs: [{ id: "../r1", brief: "b1", arm: "O" }] });
+expect("run ids that are not plain names are rejected", loadLog(oddId).errors.some((e) => e.includes("id must use letters")));
+
+// --- local server ---
+{
+  const root = join(tmp, "served");
+  mkdirSync(root, { recursive: true });
+  writeFileSync(join(root, "page.html"), "hello");
+  writeFileSync(join(root, "figma.local.json"), "{}");
+  const server = await serve(root, 0);
+  const { port } = server.address();
+  const ask = (path, host = `127.0.0.1:${port}`) => new Promise((done, fail) => get({ host: "127.0.0.1", port, path, headers: { host } }, (r) => { r.resume(); done(r.statusCode); }).on("error", fail));
+  expect("the server serves a page", (await ask("/page.html")) === 200);
+  expect("the server refuses other host names", (await ask("/page.html", "evil.example")) === 403);
+  expect("the server never serves figma.local.json", (await ask("/figma.local.json")) === 404);
+  expect("the server survives a malformed address", (await ask("/%")) === 400 && (await ask("/page.html")) === 200);
+  server.close();
+}
 
 // --- CLI ---
 const cli = (...args) => spawnSync(process.execPath, [join(here, "report.mjs"), ...args], { encoding: "utf8" });
