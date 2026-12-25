@@ -175,6 +175,7 @@ skills/hobbin/
 └── evals/             behavior evals, fixtures, recorded results
 tests/                 deterministic tests for the bundled scripts (not installed with the skill)
 evals/                 every eval round as plain files; report.mjs builds the HTML report
+site/                  the website, hobbin.design (Astro); see site/README.md
 ```
 
 `setup` writes a workspace to `{project}/.hobbin/` (or `~/.hobbin/{project}/`): `config.json`, `component-mappings/`, generated notes and `state.json`. Workspaces from before the rename still work where they are: `.figma-suite/` (in the project or the home folder) and `~/.claude/figma-suite/`. `DESIGN.md` lives at the project root.
@@ -187,7 +188,7 @@ The only external runtime dependency is the [official Figma MCP server](https://
 
 ## Contributing
 
-Run `node tests/package.test.mjs` (what ships to each host), `node tests/contract.test.mjs` (it covers project, host-neutral global and legacy global workspace discovery), `node tests/compare.test.mjs`, `node tests/slop-scan.test.mjs` (it checks the readable and the minified build), `node skills/hobbin/evals/check-links.mjs` and `node evals/test.mjs`. Eval rounds are recorded in [evals/](evals/README.md): `node evals/report.mjs --open` shows every round in the browser, with side-by-side screenshots, prompts, configuration and votes. Maintainers: `plugin.json` sets an explicit `version`, so users only receive a change when that string is bumped (and the release is tagged); a push without a bump changes nothing for them. After editing `slop-scan.js`, rebuild the minified file with `node skills/hobbin/scripts/build-slop-scan-min.mjs` (needs `bun`).
+Run `node tests/package.test.mjs` (what ships to each host), `node tests/contract.test.mjs` (it covers project, host-neutral global and legacy global workspace discovery), `node tests/compare.test.mjs`, `node tests/slop-scan.test.mjs` (it checks the readable and the minified build), `node skills/hobbin/evals/check-links.mjs` and `node evals/test.mjs`. To change the screens on the website's home page, edit `site/src/data/featured.json` ([site/README.md](site/README.md)). Eval rounds are recorded in [evals/](evals/README.md): `node evals/report.mjs --open` shows every round in the browser, with side-by-side screenshots, prompts, configuration and votes. Maintainers: `plugin.json` sets an explicit `version`, so users only receive a change when that string is bumped (and the release is tagged); a push without a bump changes nothing for them. After editing `slop-scan.js`, rebuild the minified file with `node skills/hobbin/scripts/build-slop-scan-min.mjs` (needs `bun`).
 
 ## License
 
