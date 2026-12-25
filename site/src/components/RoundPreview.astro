@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+import Shot from "./Shot.astro";
+import type { RoundPage, Screen } from "../lib/evals";
+import type { Rows } from "../lib/layout";
+
+interface Props { round: RoundPage }
+const { round } = Astro.props;
+const href = `/evals/${round.id}/`;
+const views: [Rows<Screen>, string, (s: Screen) => string][] = [
+  [round.wide, "max-sm:hidden", (s) => `(min-width: 1248px) ${Math.round(390 * s.ratio)}px, ${Math.round(32 * s.ratio)}vw`],
+  [round.narrow, "sm:hidden", (s) => (s.ratio > 1 ? "92vw" : `${Math.round(55 * s.ratio)}vw`)],
+];
+---
+
+{
+  views.map(([view, show, sizes]) => (
+    <div class:list={["flex flex-col gap-3", show]}>
+      {view.lines.map((line) => (
+        <div class="flex gap-3">
+          {line.items.map((s) => <Shot screen={s} href={`${href}#${s.brief}`} sizes={sizes(s)} style={`flex:${s.ratio.toFixed(4)} 1 0`} class="min-w-0" />)}
+          {line.tile && view.more > 0 && (
+            <a href={href} style={`flex:${line.tile.toFixed(4)} 1 0`} class="bg-quiet hover:bg-line flex min-w-0 items-center justify-center gap-2 rounded-md whitespace-nowrap">
+              {view.more} more <Icon name="right" />
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  ))
+}

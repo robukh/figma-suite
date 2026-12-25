@@ -1,0 +1,46 @@
+---
+import Icon from "../../components/Icon.astro";
+import Shot from "../../components/Shot.astro";
+import Viewer from "../../components/Viewer.astro";
+import Base from "../../layouts/Base.astro";
+import { roundPages, type RoundPage, type Screen } from "../../lib/evals";
+
+export const getStaticPaths = () => roundPages.map((round) => ({ params: { round: round.id }, props: { round } }));
+const { round } = Astro.props as { round: RoundPage };
+// Phones and tablets keep a natural size; everything else shares the width.
+const widest = (s: Screen) => (s.width < 600 ? 288 : s.width < 1000 ? 440 : 592);
+---
+
+<Base title={`${round.title}, Hobbin evals`} description={round.result} image="evals">
+  <div class="flex flex-col gap-5">
+    <a href="/evals/" aria-label="Back to all evals" class="icon-button bg-quiet hover:bg-line rounded-full"><Icon name="left" /></a>
+    <h1 class="text-display-sm sm:text-display max-w-190 font-semibold">{round.title}</h1>
+    <p class="text-lead text-muted max-w-160">{round.lead}</p>
+  </div>
+  <dl class="mt-10 sm:mt-20">
+    {round.facts.map(([name, value]) => (
+      <div class="border-line grid gap-2 border-t py-5 sm:grid-cols-[376px_1fr] sm:gap-6 sm:py-4">
+        <dt>{name}</dt>
+        <dd class="text-muted">{value}</dd>
+      </div>
+    ))}
+  </dl>
+  {round.briefs.map((b) => (
+    <section id={b.id} class="mt-16 flex scroll-mt-6 flex-col gap-6 sm:mt-20 sm:gap-8">
+      <div class="flex flex-col gap-3">
+        <h2 class="text-heading font-semibold">{b.title}</h2>
+        <p class="text-muted max-w-180">{b.prompt}</p>
+      </div>
+      <div class="flex items-start gap-4">
+        {b.screens.map((s) => (
+          <figure class="flex min-w-0 flex-1 flex-col gap-3" style={`max-width:${widest(s)}px`}>
+            <Shot screen={s} group="round" sizes={`(min-width: 1248px) ${widest(s)}px, ${Math.round(92 / b.screens.length)}vw`} />
+            <figcaption>{s.version}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="text-muted">{b.verdict}</p>
+    </section>
+  ))}
+  <Viewer />
+</Base>

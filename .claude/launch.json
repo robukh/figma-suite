@@ -4,9 +4,26 @@
     {
       "name": "eval-report",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["evals/report.mjs", "--serve"],
+      "runtimeArgs": [
+        "evals/report.mjs",
+        "--serve"
+      ],
       "port": 4173,
       "url": "http://127.0.0.1:4173"
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "site",
+        "run",
+        "preview",
+        "--",
+        "--port",
+        "4321"
+      ],
+      "port": 4321
     }
   ]
 }

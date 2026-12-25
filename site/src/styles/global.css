@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* The theme is an attribute on <html>, set before first paint by /theme.js. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  /* Only the project's own colors exist, so a stray `bg-blue-500` does nothing. */
+  --color-*: initial;
+
+  /* 16px for almost everything, 14px for side notes. 12px only as a rare exception. */
+  --text-display: 3rem;
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.015em;
+  --text-display-sm: 2.125rem;
+  --text-display-sm--line-height: 1.15;
+  --text-display-sm--letter-spacing: -0.01em;
+  --text-heading: 2rem;
+  --text-heading--line-height: 1.25;
+  --text-heading--letter-spacing: -0.01em;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.4;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-code: 1rem;
+  --text-code--line-height: 1.6;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-quiet: var(--quiet);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-stitch: var(--stitch);
+  --color-focus: var(--focus);
+
+  --font-sans: "Familjen Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono Variable", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+  /* The page stays where it is while the image viewer is open. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: auto;
+  }
+  html:has(dialog[open]) body {
+    padding-right: var(--scrollbar, 0px);
+  }
+  body {
+    @apply bg-canvas text-ink font-sans text-body;
+  }
+  [data-theme] {
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Controls are filled, never outlined. */
+  .button {
+    @apply inline-flex min-h-11 w-fit items-center justify-center rounded-md px-4 font-semibold sm:min-h-10;
+  }
+  .button-primary {
+    @apply bg-accent text-on-accent hover:bg-accent-hover;
+  }
+  .button-secondary {
+    @apply bg-quiet text-ink hover:bg-line;
+  }
+  .icon-button {
+    @apply flex size-11 shrink-0 items-center justify-center rounded-md;
+  }
+  .tab {
+    @apply text-muted hover:text-ink aria-selected:border-ink aria-selected:text-ink min-h-11 border-b border-transparent px-3 aria-selected:font-semibold sm:px-4;
+  }
+
+  /* Screens keep their own proportions. Nothing here may crop one. */
+  .shot {
+    @apply block;
+  }
+  .shot img {
+    @apply outline-line block h-auto w-full rounded-md outline-1 -outline-offset-1;
+  }
+  .shot:hover img {
+    @apply outline-line-strong;
+  }
+  .shot:focus-visible {
+    @apply rounded-md;
+  }
+
+  .eval-grid {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--narrow);
+  }
+  .eval-grid .shot {
+    position: absolute;
+    left: var(--ml);
+    top: var(--mt);
+    width: var(--mw);
+    outline-offset: -2px;
+  }
+  @media (width >= 40rem) {
+    .eval-grid {
+      aspect-ratio: var(--wide);
+    }
+    .eval-grid .shot {
+      left: var(--l);
+      top: var(--t);
+      width: var(--w);
+    }
+  }
+  .eval-grid-fade {
+    @apply pointer-events-none absolute inset-x-0 bottom-0 flex h-80 items-end justify-center pb-4 sm:h-130 sm:pb-8;
+    background: linear-gradient(to bottom, transparent, var(--canvas) 78%);
+  }
+
+  /* The page shows through, blurred. Opens and closes with a short fade. */
+  #viewer {
+    background: color-mix(in srgb, var(--canvas) 78%, transparent);
+    backdrop-filter: blur(24px);
+    opacity: 0;
+    transition:
+      opacity 180ms ease-out,
+      display 180ms allow-discrete,
+      overlay 180ms allow-discrete;
+  }
+  #viewer::backdrop {
+    background: none;
+  }
+  #viewer[open] {
+    opacity: 1;
+  }
+  .viewer-image img {
+    transition:
+      opacity 180ms ease-out,
+      scale 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  #viewer:not([open]) .viewer-image img,
+  .viewer-image img[data-loading] {
+    opacity: 0;
+    scale: 0.97;
+  }
+  @starting-style {
+    #viewer[open] {
+      opacity: 0;
+    }
+    #viewer[open] .viewer-image img {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #viewer,
+    .viewer-image img {
+      transition: none;
+    }
+  }
+  .viewer-image {
+    @apply mx-auto block w-fit cursor-zoom-in px-4 pb-6;
+  }
+  .viewer-image img {
+    @apply h-auto max-h-[calc(100dvh-5.5rem)] w-auto max-w-[calc(100dvw-2rem)] rounded-md;
+  }
+  .viewer-image:focus-visible {
+    outline: none;
+  }
+  .viewer-image:focus-visible img {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .viewer-image[data-full] {
+    @apply cursor-zoom-out px-0;
+  }
+  .viewer-image[data-full] img {
+    @apply max-h-none max-w-none rounded-none;
+  }
+}

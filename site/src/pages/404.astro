@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found, Hobbin" description="This page does not exist." index={false}>
+  <div class="flex flex-col items-start gap-5">
+    <h1 class="text-display-sm sm:text-display font-semibold">Page not found</h1>
+    <p class="text-lead text-muted">The address may have changed.</p>
+    <a href="/" class="button button-primary">Go to the home page</a>
+  </div>
+</Base>

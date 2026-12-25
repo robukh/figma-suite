@@ -1,0 +1,21 @@
+---
+// The home page grid. Wide screens take two columns. Positions are percentages, so it scales as one piece.
+import Shot from "./Shot.astro";
+import { homeGrid, type Screen } from "../lib/evals";
+const { wide, narrow } = homeGrid;
+const at = (list: typeof wide.placed, s: Screen) => list.find((p) => p.item === s);
+const screens = [...new Set([...wide.placed, ...narrow.placed].map((p) => p.item))];
+const n = (x: number) => +x.toFixed(3);
+---
+
+<div class="eval-grid" style={`--wide:${n(wide.ratio)};--narrow:${n(narrow.ratio)}`}>
+  {
+    screens.map((s, i) => {
+      const w = at(wide.placed, s);
+      const m = at(narrow.placed, s);
+      const vars = [w && `--l:${n(w.left)}%;--t:${n(w.top)}%;--w:${n(w.width)}%`, m && `--ml:${n(m.left)}%;--mt:${n(m.top)}%;--mw:${n(m.width)}%`].filter(Boolean).join(";");
+      return <Shot screen={s} group="home" eager={i < 2} style={vars} class={[!w && "sm:hidden", !m && "max-sm:hidden"].filter(Boolean).join(" ")} sizes={s.ratio > 1 ? "(min-width: 1248px) 592px, (min-width: 640px) 48vw, 92vw" : "(min-width: 1248px) 288px, (min-width: 640px) 23vw, 44vw"} />;
+    })
+  }
+  <div class="eval-grid-fade"><a href="/evals/" class="button button-secondary pointer-events-auto">See all</a></div>
+</div>

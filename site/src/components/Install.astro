@@ -1,0 +1,24 @@
+---
+import Icon from "./Icon.astro";
+import { INSTALL } from "../lib/site";
+---
+
+<div data-tabs class="flex max-w-180 flex-col gap-4">
+  <div role="tablist" aria-label="Your agent" class="flex">
+    {INSTALL.map((t, i) => <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} class="tab">{t.label}</button>)}
+  </div>
+  {INSTALL.map((t, i) => (
+    <div role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0} data-theme="dark" class="bg-surface text-ink rounded-lg py-4 pr-3 pl-6 sm:py-3">
+      {t.commands.map((c) => (
+        <div class="flex items-center gap-4 not-first:mt-4 sm:not-first:mt-0">
+          <code class="text-code min-w-0 flex-1 font-mono wrap-break-word">{c}</code>
+          <button type="button" data-copy={c} aria-label={`Copy: ${c}`} class="icon-button group">
+            <Icon name="copy" class="group-data-copied:hidden" /><Icon name="check" class="hidden group-data-copied:block" />
+          </button>
+        </div>
+      ))}
+    </div>
+  ))}
+  <p class="text-small text-muted">Run these in your terminal, one after the other. You also need Figma's official MCP server.</p>
+  <p role="status" data-copy-status class="text-small sr-only data-failed:not-sr-only"></p>
+</div>

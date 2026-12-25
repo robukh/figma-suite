@@ -1,0 +1,56 @@
+/*
+ * Design tokens. The Figma variables use the same names, so change both together.
+ * Primitives are raw values. Components use only the semantic names below them.
+ */
+:root {
+  /* Chalk: light neutrals */
+  --chalk-0: #ffffff;
+  --chalk-50: #fafbfa;
+  --chalk-100: #f0f2f1;
+  --chalk-200: #e1e4e2;
+  --chalk-300: #b4b9b6;
+
+  /* Cloth: dark neutrals */
+  --cloth-400: #8f9592;
+  --cloth-500: #606663;
+  --cloth-700: #262a28;
+  --cloth-800: #1a1d1b;
+  --cloth-900: #111312;
+  --cloth-950: #090a09;
+
+  /* Tape: measuring-tape yellow, used only for thread */
+  --tape-400: #ffd02e;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --canvas: var(--chalk-50);
+  --surface: var(--chalk-0);
+  --quiet: var(--chalk-100);
+  --ink: var(--cloth-950);
+  --muted: var(--cloth-500);
+  --line: var(--chalk-200);
+  --line-strong: var(--cloth-500);
+  --accent: var(--cloth-950);
+  --accent-hover: var(--cloth-700);
+  --on-accent: var(--chalk-0);
+  --stitch: var(--cloth-950);
+  --focus: var(--cloth-950);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: var(--cloth-950);
+  --surface: var(--cloth-900);
+  --quiet: var(--cloth-800);
+  --ink: var(--chalk-50);
+  --muted: var(--cloth-400);
+  --line: var(--cloth-700);
+  --line-strong: var(--cloth-500);
+  --accent: var(--chalk-50);
+  --accent-hover: var(--chalk-200);
+  --on-accent: var(--cloth-950);
+  --stitch: var(--tape-400);
+  --focus: var(--chalk-50);
+}

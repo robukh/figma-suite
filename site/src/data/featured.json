@@ -1,0 +1,18 @@
+{
+  "about": "The screens on the home page, in order. Change this list in a pull request. Each entry is a round folder in evals/rounds and a run id from its runs.jsonl. The grid arranges itself.",
+  "screens": [
+    { "round": "2026-12-25-color", "run": "r9-b6-Q-1" },
+    { "round": "2026-12-25-color", "run": "r9-b14-Q-1" },
+    { "round": "2026-12-25-color", "run": "r9-b1-Q-1" },
+    { "round": "2026-12-25-unseen", "run": "r7-b16-P-1" },
+    { "round": "2026-12-25-unseen", "run": "r7-b15-P-1" },
+    { "round": "2026-12-25-unseen", "run": "r7-b13-N-1" },
+    { "round": "2026-12-25-no-library", "run": "r5-b9-N-1" },
+    { "round": "2026-12-25-no-library", "run": "r5-b11-N-1" },
+    { "round": "2026-12-25-no-library", "run": "r5-b10-P-1" },
+    { "round": "2026-12-19-baseline-sonnet", "run": "r3-b5-S-1" },
+    { "round": "2026-12-19-baseline-sonnet", "run": "r3-b8-S-1" },
+    { "round": "2026-12-18-baseline-pilot", "run": "r3-b7-S-1" },
+    { "round": "2026-12-19-baseline-sonnet", "run": "r3-b3-S-1" }
+  ]
+}

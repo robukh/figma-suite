@@ -1,0 +1,20 @@
+---
+// One whole eval screen. Never cropped: the box always has the image's own proportions.
+import { imageUrl, srcset, type Screen } from "../lib/evals";
+
+interface Props { screen: Screen; sizes: string; href?: string; group?: string; eager?: boolean; class?: string; style?: string }
+const { screen, sizes, href, group, eager = false, class: extra, style } = Astro.props;
+const name = `${screen.title}, ${screen.version}`;
+---
+
+<a
+  href={href ?? imageUrl(screen, "full")}
+  data-shot={href ? undefined : group}
+  data-name={name}
+  data-width={screen.width}
+  data-height={screen.height}
+  class:list={["shot", extra]}
+  style={style}
+>
+  <img src={imageUrl(screen, screen.width > 640 ? 640 : "full")} srcset={srcset(screen)} sizes={sizes} width={screen.width} height={screen.height} alt={name} loading={eager ? "eager" : "lazy"} decoding="async" />
+</a>

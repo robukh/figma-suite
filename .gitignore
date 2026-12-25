@@ -3,3 +3,6 @@ evals/report/
 **/figma.local.json
 # Local notes, not published.
 docs/
+
+# Private plans and deployment notes, not published.
+internal/

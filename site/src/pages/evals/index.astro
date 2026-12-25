@@ -1,0 +1,27 @@
+---
+import Heading from "../../components/Heading.astro";
+import RoundPreview from "../../components/RoundPreview.astro";
+import Base from "../../layouts/Base.astro";
+import { roundPages } from "../../lib/evals";
+---
+
+<Base title="Evals, Hobbin" description="Tests of Hobbin on its own: one short brief, one run, no human edits. Every round is here, including the ones it lost." image="evals">
+  <div class="flex flex-col gap-4">
+    <Heading as="h1" name="Evals." text="Tests of Hobbin on its own: one short brief, one run, no human edits." />
+    <p class="text-lead text-muted max-w-160">In each round, agents get the same briefs with different versions of Hobbin, or without it. Every round is here, including the ones it lost.</p>
+  </div>
+  <div class="mt-16 sm:mt-20">
+    {roundPages.map((r) => (
+      <article class="border-line grid gap-3 border-t py-8 sm:grid-cols-[216px_minmax(0,1fr)] sm:gap-6 sm:py-10">
+        <p class="text-muted sm:pt-0.5">{r.date}</p>
+        <div class="flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <h2 class="text-title font-semibold"><a href={`/evals/${r.id}/`} class="underline-offset-4 hover:underline">{r.title}</a></h2>
+            <p class="text-muted">{r.result}</p>
+          </div>
+          <RoundPreview round={r} />
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

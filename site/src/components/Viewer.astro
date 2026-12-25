@@ -1,0 +1,20 @@
+---
+// Opens any [data-shot] link large: first fitted to the window, then at full size.
+// Without JavaScript the link still opens the image itself.
+import Icon from "./Icon.astro";
+---
+
+<dialog id="viewer" aria-labelledby="viewer-name" data-theme="dark" class="text-ink m-0 h-dvh max-h-none w-dvw max-w-none p-0">
+  <div class="flex h-full flex-col">
+    <div class="flex h-16 shrink-0 items-center justify-between gap-4 pr-4 pl-6">
+      <p id="viewer-name" class="truncate font-semibold"></p>
+      <button type="button" data-close aria-label="Close" class="icon-button"><Icon name="close" /></button>
+    </div>
+    <div data-stage tabindex="-1" class="min-h-0 flex-1 overflow-auto overscroll-contain outline-none">
+      <button type="button" data-zoom class="viewer-image"><img alt="" /></button>
+    </div>
+  </div>
+</dialog>
+<script>
+  import "../scripts/viewer";
+</script>

@@ -1,0 +1,72 @@
+{
+  "about": "Optional wording for the Evals pages. Everything here has an automatic fallback, so a new round needs no entry. hiddenBriefs are never shown on the site, but still count in the results.",
+  "hiddenBriefs": [
+    "b12"
+  ],
+  "versions": {
+    "2.4.0-color": "2.4 with new colors",
+    "2.0.0-rc1": "2.0, first draft",
+    "2.0.0-relaxed": "2.0, second draft",
+    "2.0.0-dev": "2.0, early",
+    "2.4.0-marketing": "2.4 with marketing rules"
+  },
+  "briefs": {
+    "b1": "Project dashboard",
+    "b2": "Tasks list",
+    "b3": "Billing",
+    "b4": "Empty workspace",
+    "b5": "Fitness",
+    "b6": "Restaurant menu",
+    "b7": "Bank account",
+    "b8": "Music player",
+    "b9": "Flight search",
+    "b10": "Time tracking landing page",
+    "b11": "Podcast editor",
+    "b13": "Plant care",
+    "b14": "Hike",
+    "b15": "Support inbox",
+    "b16": "Photo library",
+    "settings": "Team settings"
+  },
+  "rounds": {
+    "2026-12-25-rerun": {
+      "title": "The dashboard and the landing page again",
+      "lead": "Does the newest 2.4 beat 2.3 on a fresh dashboard, and do new marketing rules and photos make a good landing page?",
+      "result": "The maker narrowly preferred 2.3 on the dashboard, and found the new landing page much better than the one before."
+    },
+    "2026-12-25-unseen": {
+      "title": "Version 2.4 against 2.3, on five new briefs",
+      "lead": "Which version designs better screens for products it has not seen before? One run per version and brief, so this is not a statistical result."
+    },
+    "2026-12-25-color": {
+      "title": "Version 2.4 with new color rules",
+      "lead": "Do new color rules fix the AI look, without adding one new default color?"
+    },
+    "2026-12-25-no-library": {
+      "title": "Version 2.4 against 2.3, without a component library",
+      "lead": "Which version designs better screens when it starts from nothing? One run per version and brief, so this is not a statistical result."
+    },
+    "2026-12-25-direction": {
+      "title": "Version 2.4 against 2.3, with a component library",
+      "lead": "Which version designs better screens from the same components? One run per version and brief, so this is not a statistical result."
+    },
+    "2026-12-19-baseline-sonnet": {
+      "title": "Version 2.1 against Figma's official skills, on Sonnet",
+      "lead": "Does Hobbin help compared with Figma's official skills alone? One run each, so this is not a statistical result."
+    },
+    "2026-12-18-baseline-pilot": {
+      "title": "Version 2.1 against Figma's official skills",
+      "lead": "A first comparison with Figma's official skills alone, on two briefs. This is not a statistical result."
+    },
+    "2026-11-16-broad": {
+      "title": "Two drafts of version 2.0 against 1.4",
+      "lead": "Is the new design workflow better than 1.4? The first draft was not, so it was rewritten and tested again on the same ten briefs.",
+      "result": "The first draft lost, 2 briefs to 7. It was rewritten, and the second won 9 to 1."
+    },
+    "2026-11-16-smoke": {
+      "title": "First test run",
+      "lead": "One brief, to check that the scripts work on real Figma files.",
+      "result": "One brief, to check that the scripts work. No votes."
+    }
+  }
+}

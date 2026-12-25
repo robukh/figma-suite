@@ -1,0 +1,115 @@
+{
+  "about": "Short release notes for the website, newest first. The full notes are in CHANGELOG.md.",
+  "releases": [
+    {
+      "version": "2.4",
+      "date": "December 2026",
+      "summary": "Screens that look chosen for the product, on every kind of surface.",
+      "groups": [
+        {
+          "name": "Added",
+          "items": [
+            {
+              "title": "Direction before drawing",
+              "text": "The agent names the default layout, compares it with two that differ in structure, and picks one."
+            },
+            {
+              "title": "Surface profiles",
+              "text": "Short sections for marketing sites, web apps, iOS, Android, tablets and desktop apps."
+            },
+            {
+              "title": "Several apps in one repo",
+              "text": "Each app gets its own platform and mode."
+            },
+            {
+              "title": "Four scan checks",
+              "text": "Icon contrast on buttons, a leftover fill inside a card, dead space in a card, and a bar that does not match its number."
+            },
+            {
+              "title": "Corrections become decisions",
+              "text": "A correction that applies beyond one screen is proposed as a DESIGN.md decision."
+            }
+          ]
+        },
+        {
+          "name": "Changed",
+          "items": [
+            {
+              "title": "The design workflow went from nine phases to five steps",
+              "text": "Small edits have a light path."
+            },
+            {
+              "title": "The critic answers 13 yes/no checks",
+              "text": "It no longer scores six dimensions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "2.3",
+      "date": "23 December 2026",
+      "summary": "Support for Codex and other agents, and security fixes.",
+      "groups": [
+        {
+          "name": "Added",
+          "items": [
+            {
+              "title": "OpenAI Codex",
+              "text": "Install it as a Codex plugin or as a skill."
+            },
+            {
+              "title": "Cursor, GitHub Copilot, Gemini CLI and others",
+              "text": "They share one install folder."
+            }
+          ]
+        },
+        {
+          "name": "Security",
+          "items": [
+            {
+              "title": "Tests no longer ship with the skill",
+              "text": "They moved out of the installed folder."
+            },
+            {
+              "title": "A way back",
+              "text": "Hobbin saves a named version before it first writes to an existing design file."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "2.2",
+      "date": "19 December 2026",
+      "summary": "A build and design comparison, a scan fix, and a public eval log.",
+      "groups": [
+        {
+          "name": "Added",
+          "items": [
+            {
+              "title": "Build and design comparison",
+              "text": "Compares a Figma frame with a screenshot of the app and reports where they differ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "2.1",
+      "date": "19 December 2026",
+      "summary": "OpenCode support.",
+      "groups": [
+        {
+          "name": "Added",
+          "items": [
+            {
+              "title": "OpenCode installation",
+              "text": "The same skill installs in OpenCode."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

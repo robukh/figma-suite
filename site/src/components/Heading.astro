@@ -1,0 +1,7 @@
+---
+// One heading in two tones: a short name in full ink, then what it means in the same size, muted.
+interface Props { as?: "h1" | "h2"; name: string; text: string; class?: string }
+const { as: Tag = "h2", name, text, class: extra } = Astro.props;
+---
+
+<Tag class:list={["font-semibold text-pretty", Tag === "h1" ? "text-display-sm sm:text-display max-w-250" : "text-heading max-w-200", extra]}>{name}{" "}<span class="text-muted">{text}</span></Tag>

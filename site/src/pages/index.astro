@@ -1,0 +1,37 @@
+---
+import EvalGrid from "../components/EvalGrid.astro";
+import Heading from "../components/Heading.astro";
+import Install from "../components/Install.astro";
+import Viewer from "../components/Viewer.astro";
+import Base from "../layouts/Base.astro";
+import { COMMANDS } from "../lib/site";
+---
+
+<Base title="Hobbin, a design skill for AI agents" description="Hobbin teaches your AI agent to design screens in Figma with your own components, and to keep Figma and your code in sync. Works with Claude Code, Codex and others.">
+  <div class="flex flex-col gap-10 sm:gap-20">
+    <div class="flex flex-col gap-5">
+      <Heading as="h1" name="Hobbin is a design skill for AI agents." text="It designs screens in Figma with your own components, and keeps Figma and your code in sync." />
+      <p class="text-lead text-muted max-w-160">Install it once in Claude Code, Codex or another agent. Then ask for what you need in plain words.</p>
+    </div>
+    <Install />
+  </div>
+  <section class="mt-20 flex flex-col gap-6 sm:mt-30 sm:gap-8">
+    <Heading name="What it does." text="Four commands you run inside your agent." />
+    <dl>
+      {COMMANDS.map(([command, text]) => (
+        <div class="border-line grid gap-2 border-t py-5 sm:grid-cols-[376px_1fr] sm:gap-6 sm:py-6">
+          <dt class="text-code font-mono">{command}</dt>
+          <dd class="text-muted">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+  <section class="mt-20 flex flex-col gap-8 sm:mt-30 sm:gap-12">
+    <Heading name="Evals." text="Tests of Hobbin on its own: one short brief, one run, no human edits." />
+    <EvalGrid />
+  </section>
+  <Viewer />
+</Base>
+<script>
+  import "../scripts/install";
+</script>
