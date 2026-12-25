@@ -5,22 +5,24 @@ const here = Astro.url.pathname;
 const current = (href: string) => (here === href ? "page" : here.startsWith(href) ? "true" : undefined);
 ---
 
-<header class="flex items-center justify-between py-2 sm:py-4">
-  <a href="/" class="text-title py-3 font-semibold">Hobbin</a>
-  <div class="flex items-center sm:gap-4">
-    <nav aria-label="Main" class="hidden gap-8 sm:flex">
-      {NAV.map((l) => <a href={l.href} aria-current={current(l.href)} class="text-muted hover:text-ink aria-[current]:text-ink py-3">{l.label}</a>)}
-    </nav>
-    <button type="button" data-theme-toggle aria-label="Switch between light and dark" class="icon-button">
-      <Icon name="moon" class="dark:hidden" /><Icon name="sun" class="hidden dark:block" />
-    </button>
-    <details class="group relative sm:hidden">
-      <summary aria-label="Menu" class="icon-button cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-        <Icon name="menu" class="group-open:hidden" /><Icon name="close" class="hidden group-open:block" />
-      </summary>
-      <nav aria-label="Main" class="bg-quiet absolute right-0 z-10 flex w-48 flex-col rounded-lg py-2">
-        {NAV.map((l) => <a href={l.href} aria-current={current(l.href)} class="text-muted aria-[current]:text-ink px-5 py-3">{l.label}</a>)}
+<header class="site-header">
+  <div class="mx-auto flex max-w-312 items-center justify-between px-6 py-2 sm:py-3">
+    <a href="/" class="text-logo flex min-h-11 items-center font-semibold">Hobbin</a>
+    <div class="flex items-center sm:gap-4">
+      <nav aria-label="Main" class="hidden gap-8 sm:flex">
+        {NAV.map((l) => <a href={l.href} aria-current={current(l.href)} class="site-header-link">{l.label}</a>)}
       </nav>
-    </details>
+      <button type="button" data-theme-toggle aria-label="Switch between light and dark" class="icon-button">
+        <Icon name="moon" class="dark:hidden" /><Icon name="sun" class="hidden dark:block" />
+      </button>
+      <details class="group relative sm:hidden">
+        <summary aria-label="Menu" class="icon-button cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+          <Icon name="menu" class="group-open:hidden" /><Icon name="close" class="hidden group-open:block" />
+        </summary>
+        <nav aria-label="Main" class="bg-quiet absolute right-0 z-10 flex w-48 flex-col rounded-lg py-2">
+          {NAV.map((l) => <a href={l.href} aria-current={current(l.href)} class="text-muted aria-[current]:text-ink px-5 py-3">{l.label}</a>)}
+        </nav>
+      </details>
+    </div>
   </div>
 </header>

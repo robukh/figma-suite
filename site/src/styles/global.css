@@ -18,6 +18,9 @@
   --text-heading: 2rem;
   --text-heading--line-height: 1.25;
   --text-heading--letter-spacing: -0.01em;
+  --text-logo: 1.5rem;
+  --text-logo--line-height: 1.2;
+  --text-logo--letter-spacing: -0.01em;
   --text-title: 1.25rem;
   --text-title--line-height: 1.4;
   --text-lead: 1.25rem;
@@ -55,6 +58,8 @@
 @layer base {
   html {
     scrollbar-gutter: stable;
+    /* Keeps focused items and jump targets clear of the sticky header. */
+    scroll-padding-top: 5.5rem;
   }
   /* The page stays where it is while the image viewer is open. */
   html:has(dialog[open]) {
@@ -80,6 +85,17 @@
 }
 
 @layer components {
+  /* Stays at the top while the page scrolls under it, blurred. */
+  .site-header {
+    @apply sticky top-0 z-10;
+    background: color-mix(in srgb, var(--canvas) 80%, transparent);
+    backdrop-filter: blur(20px) saturate(1.4);
+  }
+  /* Stronger than muted text, so it stays readable over any screen that passes underneath. */
+  .site-header-link {
+    @apply hover:text-ink aria-[current]:text-ink py-3;
+    color: color-mix(in srgb, var(--ink) 72%, var(--canvas));
+  }
   /* Controls are filled, never outlined. */
   .button {
     @apply inline-flex min-h-11 w-fit items-center justify-center rounded-md px-4 font-semibold sm:min-h-10;

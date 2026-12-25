@@ -43,7 +43,7 @@ Flat. Surfaces separate by a small change of color and a hairline. No shadows or
 8px for buttons and screenshots, 12px for panels.
 
 ## Components
-- **Header:** the plain word Hobbin, three links and the theme toggle.
+- **Header:** the plain word Hobbin at 24px, three links and the theme toggle. It stays at the top. The page scrolls under it through the background color at 80% and a 20px blur. Its links are stronger than muted text, so they stay readable over any screen.
 - **Install:** one tab per host. Terminal commands only, one per line, each with its own copy button. Pasting all lines at once must also work.
 - **Command list:** the command on the left, one plain sentence on the right.
 - **Eval grid:** screenshots only, with no container and no caption. Four columns on desktop, two on phones. A screen that is wider than it is tall takes two columns; every other screen takes one. Picked by hand in `src/data/featured.json`. The grid ends in a fade from transparent to the background, with one "See all" button over it that opens the Evals page.

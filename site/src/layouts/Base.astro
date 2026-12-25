@@ -38,8 +38,8 @@ const og = new URL(`/og/${image}.png`, Astro.site).href;
   </head>
   <body>
     <a href="#main" class="button button-primary sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-20">Skip to content</a>
-    <div class="mx-auto flex min-h-dvh max-w-312 flex-col px-6">
-      <Header />
+    <Header />
+    <div class="mx-auto flex min-h-[calc(100dvh-3.75rem)] sm:min-h-[calc(100dvh-4.625rem)] max-w-312 flex-col px-6">
       <main id="main" class="flex-1 pt-10 pb-20 sm:pt-20 sm:pb-30"><slot /></main>
       <Footer />
     </div>

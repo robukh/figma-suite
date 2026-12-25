@@ -15,4 +15,6 @@ npm run check
 
 **Add release notes.** Add a short entry to `src/data/changelog.json`.
 
+**Analytics.** Cloudflare Web Analytics counts visits. Its script is the only outside address that `public/_headers` allows. Add no other trackers.
+
 The design rules are in `DESIGN.md`. Never crop a screenshot. Never commit Figma links or deployment details.
