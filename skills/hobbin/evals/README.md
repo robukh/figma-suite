@@ -1,6 +1,6 @@
 # Evals
 
-Three layers, from cheapest to most expensive.
+Four layers. The first is free; the others run agents.
 
 ## 1. Deterministic tests (no Figma, run any time)
 
@@ -8,6 +8,9 @@ The tests live in the repo-root `tests/` folder, outside the installed skill. Fr
 
 ```bash
 node tests/contract.test.mjs    # check-contract.mjs: seeded breaks + freshness
+node tests/house.test.mjs       # what a project is made of, and the note for other agents
+node tests/rename.test.mjs      # renaming old figma-suite projects
+node tests/package.test.mjs     # what ships to each host
 node tests/compare.test.mjs     # compare.mjs: build-vs-design diff
 node tests/slop-scan.test.mjs   # slop-scan.js and its minified build against a mock Figma node tree
 node skills/hobbin/evals/check-links.mjs   # every relative markdown link and #anchor resolves
@@ -32,6 +35,10 @@ Accept the new skill when: every gate and correctness assertion matches or beats
 - Judge bias: check whether the critic prefers denser variants; if scores rise as screens get busier, down-weight the total and trust Restraint and the scan.
 - Cost: tokens and `use_figma` calls.
 - `slop-scan` false positives: log every finding a human rejects; tune thresholds and keep unproven checks at `advisory`.
+
+## 4. Everyday tasks in code (no Figma)
+
+Agents get ordinary UI tasks that never mention design or Hobbin, with and without it installed. Runner and sample projects: [evals/README.md](../../../evals/README.md#everyday-tasks-in-code). First results: [2026-12-26](results/2026-12-26-helper.md).
 
 ## Recording results
 

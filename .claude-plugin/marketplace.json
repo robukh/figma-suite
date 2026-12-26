@@ -4,7 +4,7 @@
     "name": "robukh"
   },
   "metadata": {
-    "description": "Hobbin, a design skill for AI agents: code-to-Figma sync, DESIGN.md, and anti-slop screen design."
+    "description": "Hobbin is a design skill for AI agents. It helps them design and build interfaces in your code, in quick mockups and in Figma."
   },
   "renames": {
     "figma-suite": "hobbin"
@@ -13,7 +13,7 @@
     {
       "name": "hobbin",
       "source": "./",
-      "description": "Helps any UI task in a project, in code, as an HTML mockup or in Figma, like a senior product designer, and keeps code and Figma in sync.",
+      "description": "Helps AI agents design and build interfaces in your code, in quick mockups and in Figma, and keeps code and Figma in sync.",
       "keywords": ["figma", "design-system", "components", "tokens", "design"],
       "license": "MPL-2.0"
     }
