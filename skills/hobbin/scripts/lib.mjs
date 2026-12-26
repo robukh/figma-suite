@@ -533,6 +533,8 @@ export function setupChecklist(ws, projectRoot) {
 
 const PNG_SIG = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const PNG_CHANNELS = { 0: 1, 2: 3, 4: 2, 6: 4 };
+// A screenshot is far below this. A file that claims more is broken or built to use up memory.
+const PNG_MAX_PIXELS = 100_000_000;
 
 export function decodePng(buf) {
   if (buf.length < 8 || !buf.subarray(0, 8).equals(PNG_SIG)) throw new Error("not a PNG file");
@@ -543,6 +545,7 @@ export function decodePng(buf) {
     const len = buf.readUInt32BE(pos);
     const kind = buf.toString("latin1", pos + 4, pos + 8);
     const body = buf.subarray(pos + 8, pos + 8 + len);
+    if (kind === "IHDR" && body.length < 13) throw new Error("corrupt PNG: IHDR is too short");
     if (kind === "IHDR") hdr = { width: body.readUInt32BE(0), height: body.readUInt32BE(4), depth: body[8], type: body[9], interlace: body[12] };
     else if (kind === "IDAT") idat.push(body);
     else if (kind === "IEND") break;
@@ -555,8 +558,16 @@ export function decodePng(buf) {
     const what = type === 3 ? "palette" : depth !== 8 ? `${depth}-bit` : interlace ? "interlaced" : `colour type ${type}`;
     throw new Error(`unsupported PNG (${what}): re-export as 8-bit RGBA, non-interlaced`);
   }
-  const raw = inflateSync(Buffer.concat(idat));
+  if (!width || !height) throw new Error("corrupt PNG: width or height is 0");
+  if (width * height > PNG_MAX_PIXELS) throw new Error(`PNG is too large (${width}x${height}): the limit is ${PNG_MAX_PIXELS / 1e6} million pixels`);
   const stride = width * ch;
+  // The header says how much data to expect, so compressed data that unpacks to more is refused, not unpacked.
+  let raw;
+  try {
+    raw = inflateSync(Buffer.concat(idat), { maxOutputLength: (stride + 1) * height });
+  } catch (e) {
+    throw new Error(e.code === "ERR_BUFFER_TOO_LARGE" ? "corrupt PNG: more image data than its size allows" : `corrupt PNG: ${e.message}`);
+  }
   if (raw.length < (stride + 1) * height) throw new Error("corrupt PNG: image data is truncated");
   const px = new Uint8Array(stride * height);
   const zero = new Uint8Array(stride);

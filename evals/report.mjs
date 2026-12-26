@@ -253,9 +253,10 @@ export function metricNames(round) {
  */
 export function headToHead(rounds) {
   const versions = [...new Set(rounds.flatMap((r) => r.arms.map((a) => a.version)))].sort(versionOrder);
-  const rec = {};
-  const seen = {};
-  const cell = (a, b) => ((rec[a] ??= {})[b] ??= { human: { w: 0, l: 0, t: 0 }, ai: { w: 0, l: 0, t: 0 } });
+  // No prototype: a version named "__proto__" stays an ordinary key.
+  const rec = Object.create(null);
+  const seen = Object.create(null);
+  const cell = (a, b) => ((rec[a] ??= Object.create(null))[b] ??= { human: { w: 0, l: 0, t: 0 }, ai: { w: 0, l: 0, t: 0 } });
   for (const round of rounds) {
     const ver = Object.fromEntries(round.arms.map((a) => [a.id, a.version]));
     for (const v of round.votes) {
@@ -265,7 +266,7 @@ export function headToHead(rounds) {
         if (v.winner === "tie") c.t++;
         else if (v.winner === a) c.w++;
         else if (v.winner === b) c.l++;
-        ((seen[ver[a]] ??= {})[ver[b]] ??= new Set()).add(round.id);
+        ((seen[ver[a]] ??= Object.create(null))[ver[b]] ??= new Set()).add(round.id);
       }
     }
   }
@@ -319,7 +320,7 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".png": "image/png", ".jpg"
 export function serve(root, port, home = "/") {
   return new Promise((resolveP, reject) => {
     const server = createServer((req, res) => {
-      const refuse = (status, text) => { res.writeHead(status, { "content-type": "text/plain" }).end(text); };
+      const refuse = (status, text) => { res.writeHead(status, { "content-type": "text/plain", "x-content-type-options": "nosniff" }).end(text); };
       // Another website could point its own name at 127.0.0.1 and read these files through the visitor's browser.
       if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host ?? "")) return refuse(403, "forbidden");
       let path;
@@ -330,7 +331,11 @@ export function serve(root, port, home = "/") {
       if (req.method !== "GET" || relative(root, file).startsWith("..") || basename(file).toLowerCase() === LOCAL_FIGMA || !TYPES[ext] || !existsSync(file) || !statSync(file).isFile()) {
         return refuse(404, "not found");
       }
-      res.writeHead(200, { "content-type": TYPES[ext], "cache-control": "no-store" }).end(readFileSync(file));
+      // A link inside the repo must not lead out of it, or to the private Figma links under another name.
+      const real = realpathSync(file);
+      const inside = relative(realpathSync(root), real);
+      if (inside.startsWith("..") || isAbsolute(inside) || basename(real).toLowerCase() === LOCAL_FIGMA) return refuse(404, "not found");
+      res.writeHead(200, { "content-type": TYPES[ext], "cache-control": "no-store", "x-content-type-options": "nosniff" }).end(readFileSync(real));
     });
     server.once("error", reject);
     server.listen(port, "127.0.0.1", () => resolveP(server));

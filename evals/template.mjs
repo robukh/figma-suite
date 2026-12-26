@@ -12,7 +12,11 @@ const value = (v) => v == null || v === false ? "" : v instanceof Safe ? v.s
   : Array.isArray(v) ? v.map(value).join("") : String(v).replace(/[&<>"']/g, (c) => ESC[c]);
 export const html = (strings, ...vals) => new Safe(strings.reduce((out, s, i) => out + value(vals[i - 1]) + s));
 
-const TAILWIND = "https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4";
+// An exact version with its hash: the browser refuses the script if the CDN ever serves other bytes.
+// To update: take the new version's dist/index.global.js from npm and run
+//   openssl dgst -sha384 -binary index.global.js | openssl base64 -A
+const TAILWIND = "https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js";
+const TAILWIND_HASH = "sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j";
 
 /** Compact, locale-independent number: 146028 -> 146k, 5.63 -> 5.6, 1234 -> 1,234. */
 export function num(x) {
@@ -55,7 +59,7 @@ function page(title, body) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${value(title)}</title>
-<script src="${TAILWIND}"></script>
+<script src="${TAILWIND}" integrity="${TAILWIND_HASH}" crossorigin="anonymous"></script>
 </head>
 <body class="bg-white text-sm leading-relaxed text-stone-700 antialiased">
 <main class="mx-auto max-w-[1600px] px-8 py-10">
