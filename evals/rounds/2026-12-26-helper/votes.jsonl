@@ -1,0 +1,18 @@
+{"brief":"billing","winner":"S","between":["S","K"],"by":"ai","judge":"ranking judge (sonnet), first order","blind":true,"confidence":1,"reason":"Failed payment, near limit and expiring card are visible together at the top. The version without Hobbin cuts off the status column on phones and gives no warnings."}
+{"brief":"billing","winner":"S","between":["N","S"],"by":"ai","judge":"ranking judge (sonnet), first order","blind":true,"confidence":1,"reason":"Ranked S, K, N."}
+{"brief":"billing","winner":"K","between":["N","K"],"by":"ai","judge":"ranking judge (sonnet), first order","blind":true,"confidence":1,"reason":"Ranked S, K, N."}
+{"brief":"billing","winner":"S","between":["S","K"],"by":"ai","judge":"ranking judge (sonnet), reversed order","blind":true,"confidence":2,"reason":"The same, and very close to the other Hobbin version."}
+{"brief":"billing","winner":"S","between":["N","S"],"by":"ai","judge":"ranking judge (sonnet), reversed order","blind":true,"confidence":2,"reason":"Ranked S, K, N."}
+{"brief":"billing","winner":"K","between":["N","K"],"by":"ai","judge":"ranking judge (sonnet), reversed order","blind":true,"confidence":2,"reason":"Ranked S, K, N."}
+{"brief":"today","winner":"K","between":["S","K"],"by":"ai","judge":"ranking judge (sonnet), first order","blind":true,"confidence":2,"reason":"The count is the title, and water has its own 5 of 8 with plus and minus."}
+{"brief":"today","winner":"K","between":["N","K"],"by":"ai","judge":"ranking judge (sonnet), first order","blind":true,"confidence":2,"reason":"Ranked K, S, N."}
+{"brief":"today","winner":"S","between":["N","S"],"by":"ai","judge":"ranking judge (sonnet), first order","blind":true,"confidence":2,"reason":"Ranked K, S, N."}
+{"brief":"today","winner":"K","between":["N","K"],"by":"ai","judge":"ranking judge (sonnet), reversed order","blind":true,"confidence":2,"reason":"The same. Done checks look a little like open ones."}
+{"brief":"today","winner":"K","between":["S","K"],"by":"ai","judge":"ranking judge (sonnet), reversed order","blind":true,"confidence":2,"reason":"Ranked K, N, S."}
+{"brief":"today","winner":"N","between":["N","S"],"by":"ai","judge":"ranking judge (sonnet), reversed order","blind":true,"confidence":2,"reason":"Ranked K, N, S."}
+{"brief":"pricing","winner":"S","between":["N","S"],"by":"ai","judge":"ranking judge (sonnet), first order","blind":true,"confidence":2,"reason":"Columns compare fastest and the buttons are clear, though the phone header breaks. The row layout is complete but slower to compare."}
+{"brief":"pricing","winner":"S","between":["S","K"],"by":"ai","judge":"ranking judge (sonnet), first order","blind":true,"confidence":2,"reason":"Ranked S, N, K."}
+{"brief":"pricing","winner":"N","between":["N","K"],"by":"ai","judge":"ranking judge (sonnet), first order","blind":true,"confidence":2,"reason":"Ranked S, N, K."}
+{"brief":"pricing","winner":"K","between":["S","K"],"by":"ai","judge":"ranking judge (sonnet), reversed order","blind":true,"confidence":2,"reason":"The number of stands leads, yearly totals are shown, one main button. The version without Hobbin never says yearly means two months free."}
+{"brief":"pricing","winner":"K","between":["N","K"],"by":"ai","judge":"ranking judge (sonnet), reversed order","blind":true,"confidence":2,"reason":"Ranked K, S, N."}
+{"brief":"pricing","winner":"S","between":["N","S"],"by":"ai","judge":"ranking judge (sonnet), reversed order","blind":true,"confidence":2,"reason":"Ranked K, S, N."}

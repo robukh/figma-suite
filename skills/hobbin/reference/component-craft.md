@@ -4,6 +4,8 @@ The craft layer for components and tokens: why a senior designs this way and wha
 
 Screen-level composition, hierarchy and copy judgment lives in craft-floor.md and anti-slop.md.
 
+**The floor.** Mechanics are in [plugin-api-deltas.md](plugin-api-deltas.md) and [component-contracts.md](component-contracts.md). Every component has: a TEXT property plus a Show toggle per text layer; a native SLOT or INSTANCE_SWAP per content region (decided per region); variables bound on every fill, stroke, radius, padding side, gap (the role-correct semantic token, never a primitive); Text Styles with variables bound on the style; auto-layout on every container of related children; hug by default; variants only for real anatomy changes; no text glyphs as icons; and a verification table from `verify-component.js`. Skipped items are reported as exceptions with a reason, never silently.
+
 ## Contents
 
 1. [Token judgment](#1-token-judgment)

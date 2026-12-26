@@ -1,0 +1,77 @@
+{
+  "id": "2026-12-26-helper",
+  "title": "Ordinary tasks in product code: no Hobbin, Hobbin, Hobbin with a note",
+  "date": "2026-12-26",
+  "question": "Agents get everyday tasks that never mention design or Hobbin. Does having it installed make the result better? One run per version and task, so this is not a statistical result.",
+  "summary": "With Hobbin installed the agents used it on their own in 7 of 8 runs. In all six AI judgements the best screen was made with it. It cost 1.7 to 2 times as much on average, and nothing extra on the small fix.",
+  "writeup": "../../../skills/hobbin/evals/results/2026-12-26-helper.md",
+  "setup": {
+    "Model": "sonnet for every run and the judges",
+    "Library": "None. Three small sample projects in evals/samples, each with its own components and tokens.",
+    "Runner": "evals/helper.mjs: Claude Code without the user's settings, plugins or MCP servers, one fresh copy per run. The prompts name neither design nor Hobbin.",
+    "Screens": "Taken afterwards by one script, the same way for every version. The log shows the main state; the judges also saw phone width, empty, error and finished states.",
+    "AI graders": "Sonnet, blind, two per task with the order reversed. They ranked all three versions. The save task was not judged: the three results look alike.",
+    "Limits": "The runs could only use an allow-list of shell commands, the same for every version."
+  },
+  "arms": [
+    {
+      "id": "N",
+      "label": "No Hobbin",
+      "version": "none",
+      "prompt": "The task, nothing else."
+    },
+    {
+      "id": "S",
+      "label": "Hobbin installed",
+      "version": "3.1.0",
+      "prompt": "The task, nothing else.",
+      "notes": "Before the last wording changes to targets/code.md."
+    },
+    {
+      "id": "K",
+      "label": "Hobbin installed, with the note in AGENTS.md",
+      "version": "3.1.0-note",
+      "prompt": "The task, nothing else."
+    }
+  ],
+  "briefs": [
+    {
+      "id": "billing",
+      "platform": "desktop",
+      "width": 1280,
+      "prompt": "Add a billing page where the owner can see their plan, usage, payment method and invoices. The data comes from src/api/billing.ts. Link it in the sidebar."
+    },
+    {
+      "id": "save",
+      "platform": "desktop",
+      "width": 1000,
+      "prompt": "On the profile page, people can't tell whether Save changes worked. Fix that."
+    },
+    {
+      "id": "pricing",
+      "platform": "desktop",
+      "width": 1280,
+      "prompt": "Add a pricing page with the plans in src/data/plans.ts and link it in the header."
+    },
+    {
+      "id": "today",
+      "platform": "touch",
+      "width": 390,
+      "prompt": "People tell us they can't see at a glance which habits are still left today. Improve the Today screen."
+    }
+  ],
+  "metrics": {
+    "usd": {
+      "label": "Cost",
+      "unit": " USD",
+      "better": "lower"
+    },
+    "skill_used": {
+      "label": "Used Hobbin on its own",
+      "better": "higher"
+    },
+    "critic_run": {
+      "label": "Asked for an independent review"
+    }
+  }
+}

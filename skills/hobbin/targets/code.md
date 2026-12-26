@@ -10,7 +10,7 @@ Building or changing UI in the real app: a site, a web app, a mobile or desktop 
 
 ## Place
 
-The request is the go-ahead for the change it asks for. Ask only when the direction is open and the choice is the user's ([how much](../workflows/design-screen.md#where-and-how-much)). Stay inside the task: a problem you notice elsewhere is one line at the end, not an edit.
+The request is the go-ahead for the change it asks for. Ask only when the direction is open and the choice is the user's ([how much](../workflows/design-screen.md#where-and-how-much)). Stay inside the task: a problem you notice elsewhere is one line at the end, not an edit. What your change breaks is inside it: a new link that wraps the header on a phone is yours to fix.
 
 ## Build
 
@@ -28,6 +28,7 @@ Code that compiles is not a design that works. See it running before you call it
 
 - **Web:** the dev server the project already uses, in a [browser you have](html.md#look), at 375 and at full width (and between, if the layout changes there). Go through the main path once by keyboard. Force the empty and error states.
 - **Mobile and desktop apps:** a preview, emulator, simulator or device that is already set up. An Expo app's web build shows layout, not native controls.
+- On a phone, what people came for (a price, a total, a status) comes before the details, and no column they need is cut off.
 - Compare with a neighbouring screen: same spacing, same words, same patterns.
 - Cannot run it? Say so in the answer. Never describe a screen you have not seen.
 

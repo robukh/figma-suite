@@ -127,3 +127,7 @@ Keep screenshots at 1x and only the judged frame. They are the only large files 
 ```bash
 ffmpeg -i shot.png -c:v libwebp -lossless 1 -compression_level 6 shot.webp
 ```
+
+## Everyday tasks in code
+
+`evals/helper.mjs <folder outside this repo>` runs the tasks in `samples/tasks.json` with Claude Code, with and without Hobbin. Each run gets its own copy of a sample project and none of your settings. It uses your Claude account. The prompts never mention design or Hobbin, because that is the question: does it help when nobody asks for it? Results: `rounds/2026-12-26-helper/`.

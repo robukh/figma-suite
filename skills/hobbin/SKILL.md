@@ -105,13 +105,9 @@ Workspace = `{project-root}/.hobbin/` (default, shareable) or `<HOME>/.hobbin/{p
 - **Proactive by default.** Do the work, take the recommended default, mark it `inferred`, and ask once at the end. Do not stop to ask before writing files that do not exist yet.
 - **Ask well.** Use the host's question UI when available (for example `AskUserQuestion` in Claude Code), with the recommended option first and at most 3 questions per round. If the host has no question tool, ask a short numbered question in plain text. Infer from code and Figma before asking; the user should only answer what cannot be derived. When no user can answer (an autonomous or delegated run), choose the recommended default, state the assumption in the report, and continue. A default never stands in for an approval: without one, `sync` and a full `build-library` stop at the dry-run report, and nothing is deleted or published.
 
-## Figma component rules (the floor)
-
-The reasoning and the reject list live in [component-craft.md](reference/component-craft.md); mechanics in [plugin-api-deltas.md](reference/plugin-api-deltas.md) and [component-contracts.md](reference/component-contracts.md). In short, every component has: a TEXT property plus a Show toggle per text layer; a native SLOT or INSTANCE_SWAP per content region (decided per region); variables bound on every fill, stroke, radius, padding side, gap (the role-correct semantic token, never a primitive); Text Styles with variables bound on the style; auto-layout on every container of related children; hug by default; variants only for real anatomy changes; no text glyphs as icons; and a verification table from `verify-component.js`. Skipped items are reported as exceptions with a reason, never silently.
-
 ## Design quality
 
-Screens start from a brief and a chosen direction, follow the conventions of their surface ([surfaces.md](reference/surfaces.md): site, web app, iOS, Android, tablet, desktop app), and end with proof: a look at full size, a fresh-context critic, and the scan. **A new screen nobody looked at and no critic reviewed is an unverified draft; say so.** In Figma the scan counts belong to the proof too. Read [craft-floor.md](reference/craft-floor.md) before drawing. Project taste overrides generic defaults, in this order: `DESIGN.md` project decisions → [anti-slop.md](reference/anti-slop.md) defaults → general judgment. Bans can be waived only with a written reason.
+**A new screen nobody looked at and no critic reviewed is an unverified draft; say so.** In Figma the scan counts belong to the proof too. Project taste overrides generic defaults, in this order: `DESIGN.md` project decisions → [anti-slop.md](reference/anti-slop.md) defaults → general judgment. Bans can be waived only with a written reason.
 
 ## Naming
 

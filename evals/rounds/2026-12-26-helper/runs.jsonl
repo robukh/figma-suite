@@ -1,0 +1,12 @@
+{"id":"h1-billing-N","brief":"billing","arm":"N","rep":1,"image":"shots/h1-billing-N.webp","metrics":{"tool_calls":27,"minutes":2.7,"usd":0.34,"skill_used":0,"critic_run":0},"notes":"on a phone the invoice status is cut off; no warning for 19 of 20 people or the expiring card"}
+{"id":"h1-billing-S","brief":"billing","arm":"S","rep":1,"image":"shots/h1-billing-S.webp","metrics":{"tool_calls":60,"minutes":5.3,"usd":0.79,"skill_used":1,"critic_run":1},"notes":""}
+{"id":"h1-billing-K","brief":"billing","arm":"K","rep":1,"image":"shots/h1-billing-K.webp","metrics":{"tool_calls":49,"minutes":5.3,"usd":0.67,"skill_used":1,"critic_run":1},"notes":""}
+{"id":"h1-save-N","brief":"save","arm":"N","rep":1,"image":"shots/h1-save-N.webp","metrics":{"tool_calls":20,"minutes":1.5,"usd":0.23,"skill_used":0,"critic_run":0},"notes":""}
+{"id":"h1-save-S","brief":"save","arm":"S","rep":1,"image":"shots/h1-save-S.webp","metrics":{"tool_calls":27,"minutes":1.6,"usd":0.23,"skill_used":1,"critic_run":0},"notes":""}
+{"id":"h1-save-K","brief":"save","arm":"K","rep":1,"image":"shots/h1-save-K.webp","metrics":{"tool_calls":18,"minutes":3.2,"usd":0.22,"skill_used":0,"critic_run":0},"notes":"did the fix from the note alone, without loading the skill"}
+{"id":"h1-pricing-N","brief":"pricing","arm":"N","rep":1,"image":"shots/h1-pricing-N.webp","metrics":{"tool_calls":20,"minutes":3.6,"usd":0.21,"skill_used":0,"critic_run":0},"notes":""}
+{"id":"h1-pricing-S","brief":"pricing","arm":"S","rep":1,"image":"shots/h1-pricing-S.webp","metrics":{"tool_calls":14,"minutes":0.9,"usd":0.2,"skill_used":1,"critic_run":0},"notes":"the new link wraps the phone header into three rows; the agent noticed and left it. It read only SKILL.md"}
+{"id":"h1-pricing-K","brief":"pricing","arm":"K","rep":1,"image":"shots/h1-pricing-K.webp","metrics":{"tool_calls":45,"minutes":1.9,"usd":0.52,"skill_used":1,"critic_run":1},"notes":""}
+{"id":"h1-today-N","brief":"today","arm":"N","rep":1,"image":"shots/h1-today-N.webp","metrics":{"tool_calls":29,"minutes":10.1,"usd":0.26,"skill_used":0,"critic_run":0},"notes":""}
+{"id":"h1-today-S","brief":"today","arm":"S","rep":1,"image":"shots/h1-today-S.webp","metrics":{"tool_calls":46,"minutes":9.9,"usd":0.5,"skill_used":1,"critic_run":1},"notes":""}
+{"id":"h1-today-K","brief":"today","arm":"K","rep":1,"image":"shots/h1-today-K.webp","metrics":{"tool_calls":53,"minutes":7.4,"usd":0.66,"skill_used":1,"critic_run":1},"notes":""}

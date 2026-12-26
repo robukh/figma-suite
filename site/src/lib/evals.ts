@@ -41,7 +41,7 @@ rounds.sort((a, b) => b.date.localeCompare(a.date) || lastRun(b) - lastRun(a));
 
 /** "2.4.0" -> "2.4", "2.0.0-rc1" -> "2.0-rc1", "official" -> "Figma's official skills" */
 export const shortVersion = (v: string) => versionNames[v] ?? (v === "official" ? "Figma's official skills" : v.replace(/^(\d+\.\d+)\.0(?=$|-)/, "$1"));
-const versionLabel = (v: string) => (v === "official" ? shortVersion(v) : `Version ${shortVersion(v)}`);
+const versionLabel = (v: string) => (v === "none" ? "Without Hobbin" : v === "official" ? shortVersion(v) : `Version ${shortVersion(v)}`);
 const briefName = (id: string) => briefNames[id] ?? `Brief ${id.replace(/^b/, "")}`;
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const firstSentence = (s: unknown) => (typeof s === "string" ? (/^.*?[.](?=\s|$)/s.exec(s)?.[0] ?? s) : undefined);

@@ -3,7 +3,7 @@
   "screens": [
     { "image": "keepframe.webp", "title": "Photo library", "version": "Version 2.3" },
     { "image": "r10-b1-P-1.webp", "title": "Project dashboard", "version": "Version 2.3" },
-    { "image": "r11-b18-H-1.webp", "title": "Trading app", "version": "Version 3.0" },
+    { "image": "r13-b18-T-1.webp", "title": "Trading app", "version": "Version 3.1" },
     { "image": "r5-b11-P-1.webp", "title": "Podcast editor", "version": "Version 2.3" },
     { "image": "r8-b15-M-1.webp", "title": "Support inbox", "version": "Version 2.4" },
     { "image": "r9-b14-Q-1.webp", "title": "Hike", "version": "Version 2.4 with new colors" },

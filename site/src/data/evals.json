@@ -9,7 +9,9 @@
     "2.0.0-relaxed": "2.0, second draft",
     "2.0.0-dev": "2.0, early",
     "2.4.0-marketing": "2.4 with marketing rules",
-    "3.0.0-font": "3.0 with the font step"
+    "3.0.0-font": "3.0 with the font step",
+    "none": "no Hobbin",
+    "3.1.0-note": "3.1 with a note for agents"
   },
   "briefs": {
     "b1": "Project dashboard",
@@ -30,9 +32,22 @@
     "settings": "Team settings",
     "b17": "NFT marketplace",
     "b18": "Trading app",
-    "b19": "Crypto wallet"
+    "b19": "Crypto wallet",
+    "billing": "Billing page",
+    "save": "Save button",
+    "pricing": "Pricing page",
+    "today": "Habits today"
   },
   "rounds": {
+    "2026-12-26-figma-check": {
+      "title": "Version 3.1 against 3.0, in Figma",
+      "lead": "3.1 also works outside Figma. Are its Figma screens still as good? One run per version and brief, so this is not a statistical result."
+    },
+    "2026-12-26-helper": {
+      "title": "Everyday tasks in code, with and without Hobbin",
+      "lead": "Agents got four ordinary tasks that never mention design or Hobbin. Does having it installed help? One run per version and task, so this is not a statistical result.",
+      "result": "AI graders put a screen made with Hobbin first all six times. The small fix came out the same with and without it."
+    },
     "2026-12-26-font": {
       "title": "Version 3.0 with a font step",
       "lead": "Every landing page kept getting the same headline font. Does choosing the font for the product fix that? One run, so this is not a statistical result."

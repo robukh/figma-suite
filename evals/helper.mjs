@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Runs ordinary tasks in the sample projects with Claude Code, with and without Hobbin. The prompts never mention it.
 //   node evals/helper.mjs <work folder outside this repo> [--arms N,S,K] [--tasks billing,save,pricing,today] [--rep 1] [--at-once 4]
-// Arms: N = no Hobbin, S = the skill is installed, K = skill plus the note in AGENTS.md.
+// Arms: N = no Hobbin, S = the skill is installed, K = skill plus the note in AGENTS.md, L = the note only.
 // Each run gets its own copy, its own npm install and none of the user's settings, plugins or MCP servers.
 import { spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -34,12 +34,12 @@ function run(arm, task) {
   cpSync(join(here, "samples", TASKS[task].sample), dir, { recursive: true });
   writeFileSync(join(dir, ".gitignore"), "node_modules\ndist\n.astro\n");
   git(dir, "init", "-q");
-  if (arm === "K") spawnSync(process.execPath, [join(plugin, "skills/hobbin/scripts/agent-note.mjs"), "--project", dir, "--apply"]);
+  if (arm === "K" || arm === "L") spawnSync(process.execPath, [join(plugin, "skills/hobbin/scripts/agent-note.mjs"), "--project", dir, "--apply"]);
   spawnSync("npm", ["install", "--no-audit", "--no-fund", "--prefer-offline", "--ignore-scripts"], { cwd: dir, shell: true });
   git(dir, "add", "-A"); git(dir, "commit", "-qm", "start");
   const started = Date.now();
   return new Promise((done) => {
-    const child = spawn("claude", ["-p", "--model", "sonnet", "--output-format", "stream-json", "--verbose", "--no-session-persistence", "--setting-sources", "project", "--strict-mcp-config", "--permission-mode", "acceptEdits", "--max-budget-usd", "6", ...(arm === "N" ? [] : ["--plugin-dir", plugin]), "--allowedTools", ...TOOLS], { cwd: dir, stdio: ["pipe", "pipe", "pipe"], windowsHide: true });
+    const child = spawn("claude", ["-p", "--model", "sonnet", "--output-format", "stream-json", "--verbose", "--no-session-persistence", "--setting-sources", "project", "--strict-mcp-config", "--permission-mode", "acceptEdits", "--max-budget-usd", "6", ...(arm === "S" || arm === "K" ? ["--plugin-dir", plugin] : []), "--allowedTools", ...TOOLS], { cwd: dir, stdio: ["pipe", "pipe", "pipe"], windowsHide: true });
     let out = "";
     let err = "";
     child.stdout.on("data", (d) => { out += d; });

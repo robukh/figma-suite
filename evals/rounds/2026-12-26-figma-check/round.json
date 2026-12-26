@@ -1,0 +1,80 @@
+{
+  "id": "2026-12-26-figma-check",
+  "title": "Figma check: 3.0.0 vs 3.1.0",
+  "date": "2026-12-26",
+  "question": "3.1.0 moves the Figma steps into their own file and adds the font step. Are Figma screens still at least as good? One run per version; not a statistical result.",
+  "summary": "The AI graders picked 3.1.0 on all three, in both orders, at 1.04x the tokens. No page used the old reflex headline font.",
+  "writeup": "../../../skills/hobbin/evals/results/2026-12-26-helper.md",
+  "setup": {
+    "Model": "sonnet for every run and the graders",
+    "Library": "None, as in the trading round. No generated images.",
+    "Runner": "T runs are new. H runs are reused from the trading round.",
+    "Judged": "Main frame only",
+    "AI graders": "Sonnet, blind, two judges with the order swapped. The owner has not voted."
+  },
+  "arms": [
+    {
+      "id": "H",
+      "label": "Hobbin 3.0.0",
+      "version": "3.0.0",
+      "commit": "160851b",
+      "prompt_file": "prompts/run.md",
+      "notes": "git archive snapshot of main (3.0.0 plus a line-ending fix), design workflow."
+    },
+    {
+      "id": "T",
+      "label": "Hobbin 3.1.0",
+      "version": "3.1.0",
+      "prompt_file": "prompts/run.md",
+      "notes": "Working tree before the release commit."
+    }
+  ],
+  "briefs": [
+    {
+      "id": "b17",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design the marketing homepage of an NFT marketplace: hero, live and upcoming drops, trending collections with their prices, how buying and selling works, featured creators, and a final call to action."
+    },
+    {
+      "id": "b18",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design the main window of a desktop app for trading forex and other assets: a watchlist with currency pairs, metals, indices, stocks and crypto, the price chart of the selected instrument, a ticket to buy or sell it, and the open positions with their profit and loss."
+    },
+    {
+      "id": "b19",
+      "platform": "touch",
+      "width": 402,
+      "prompt": "Design the home screen of a crypto wallet mobile app: the total balance, the coins held with their value and price change, ways to send, receive and swap, and recent activity."
+    }
+  ],
+  "metrics": {
+    "auto_layout": {
+      "label": "Auto-layout frames",
+      "unit": "%",
+      "better": "higher"
+    },
+    "library_instances": {
+      "label": "Library instances used",
+      "better": "lower"
+    },
+    "scan_run": {
+      "label": "Ran the scan",
+      "better": "higher"
+    },
+    "critic_run": {
+      "label": "Ran the critic",
+      "better": "higher"
+    },
+    "texts_under_12px": {
+      "label": "Texts under 12px",
+      "better": "lower"
+    },
+    "spacing_on_scale": {
+      "label": "Spacing on the 4px scale",
+      "unit": "%",
+      "better": "higher"
+    }
+  }
+}
