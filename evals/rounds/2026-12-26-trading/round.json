@@ -1,0 +1,85 @@
+{
+  "id": "2026-12-26-trading",
+  "title": "Trading and crypto, no library: official Figma skills vs Hobbin 3.0.0",
+  "date": "2026-12-26",
+  "question": "On three new trading and crypto briefs, does the latest Hobbin design better screens than a plain prompt with Figma's official skills? One run per arm; not a statistical result.",
+  "setup": {
+    "Model": "sonnet for every run and the graders",
+    "Library": "None. Runs may not use or search for any existing component, variable or style, and may not create file-wide variables or styles. Local components on the run's own page are allowed. The scan rule for unbound values (S22) is waived.",
+    "Runner": "One fresh subagent per run, no user to ask, at most three at once. Each run builds on its own page r11-<brief>-<arm>-1.",
+    "Held out": "All three. b17 to b19 were written for this round, after 3.0.0.",
+    "Judged": "Main frame only",
+    "AI graders": "Sonnet, blind. One grader per brief does the checklist and picks a winner; another sees the pair in swapped order.",
+    "Protocol": "skills/hobbin/evals/baseline/README.md",
+    "Blind pairs": "Side-by-side images for the owner vote (left and right randomized): blind-pairs/<brief>.webp. The key is blind-pairs/key.json; open it only after voting.",
+    "Generated images": "Not allowed for either arm.",
+    "Slop": "make-measure.mjs (working tree) on every main frame, S22 left out of the counts. Arm H scans itself while designing, so its numbers are not independent. Run by a Sonnet helper."
+  },
+  "arms": [
+    {
+      "id": "O",
+      "label": "Official Figma skills only",
+      "version": "official",
+      "prompt_file": "prompts/O.md",
+      "notes": "Loads figma-use and figma-generate-design; Hobbin is not loaded."
+    },
+    {
+      "id": "H",
+      "label": "Hobbin 3.0.0",
+      "version": "3.0.0",
+      "commit": "160851b",
+      "prompt_file": "prompts/H.md",
+      "notes": "git archive snapshot of main (3.0.0 plus a line-ending fix), design workflow."
+    }
+  ],
+  "briefs": [
+    {
+      "id": "b17",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design the marketing homepage of an NFT marketplace: hero, live and upcoming drops, trending collections with their prices, how buying and selling works, featured creators, and a final call to action."
+    },
+    {
+      "id": "b18",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design the main window of a desktop app for trading forex and other assets: a watchlist with currency pairs, metals, indices, stocks and crypto, the price chart of the selected instrument, a ticket to buy or sell it, and the open positions with their profit and loss."
+    },
+    {
+      "id": "b19",
+      "platform": "touch",
+      "width": 402,
+      "prompt": "Design the home screen of a crypto wallet mobile app: the total balance, the coins held with their value and price change, ways to send, receive and swap, and recent activity."
+    }
+  ],
+  "metrics": {
+    "auto_layout": {
+      "label": "Auto-layout frames",
+      "unit": "%",
+      "better": "higher"
+    },
+    "library_instances": {
+      "label": "Library instances used",
+      "better": "lower"
+    },
+    "scan_run": {
+      "label": "Ran the scan",
+      "better": "higher"
+    },
+    "critic_run": {
+      "label": "Ran the critic",
+      "better": "higher"
+    },
+    "texts_under_12px": {
+      "label": "Texts under 12px",
+      "better": "lower"
+    },
+    "spacing_on_scale": {
+      "label": "Spacing on the 4px scale",
+      "unit": "%",
+      "better": "higher"
+    }
+  },
+  "summary": "The owner picked Hobbin on 2 of 3 (NFT page, wallet) and the official skills on the trading app. AI graders picked Hobbin on the NFT page and trading app. Hobbin used 1.39x the tokens. The owner found the NFT page font AI-looking; both arms chose the same one.",
+  "writeup": "../../../skills/hobbin/evals/results/2026-12-26-trading.md"
+}

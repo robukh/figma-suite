@@ -42,3 +42,7 @@ Same protocol, briefs b1, b6, b9, b10 and b11 (new: a macOS app), one run per ar
 Briefs and arm definitions: [briefs.json](briefs.json).
 
 The same day the five briefs ran again without a library: no existing component, variable or style. Prompt: repo-root `evals/rounds/2026-12-25-no-library/prompts/run.md`. [Results](../results/2026-12-25-no-library.md).
+
+## Trading round (2026-12-26): official skills vs 3.0.0
+
+Three new briefs, b17 to b19, without a library, one run per arm on Sonnet. Prompts: repo-root `evals/rounds/2026-12-26-trading/prompts/`. [Results](../results/2026-12-26-trading.md).

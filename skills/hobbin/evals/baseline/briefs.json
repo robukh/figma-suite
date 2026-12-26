@@ -102,6 +102,24 @@
       "platform": "desktop",
       "width": 1280,
       "brief": "Design the main window of a Windows app for sorting and tagging a large photo library: folders and albums, the photo grid with several photos selected, and a panel to tag and rate the selection."
+    },
+    {
+      "id": "b17",
+      "platform": "desktop",
+      "width": 1440,
+      "brief": "Design the marketing homepage of an NFT marketplace: hero, live and upcoming drops, trending collections with their prices, how buying and selling works, featured creators, and a final call to action."
+    },
+    {
+      "id": "b18",
+      "platform": "desktop",
+      "width": 1440,
+      "brief": "Design the main window of a desktop app for trading forex and other assets: a watchlist with currency pairs, metals, indices, stocks and crypto, the price chart of the selected instrument, a ticket to buy or sell it, and the open positions with their profit and loss."
+    },
+    {
+      "id": "b19",
+      "platform": "touch",
+      "width": 402,
+      "brief": "Design the home screen of a crypto wallet mobile app: the total balance, the coins held with their value and price change, ways to send, receive and swap, and recent activity."
     }
   ],
   "pilot": [

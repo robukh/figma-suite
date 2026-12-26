@@ -27,7 +27,7 @@ An independent review of a finished screen, used by `design` (step 4) and `audit
 > 6. Every bar, ring, count, total, date and status agrees with the numbers and text around it.
 > 7. Edges line up, and gaps are consistent: larger between groups than inside them.
 > 8. Nothing overlaps, clips, wraps badly or is cut off.
-> 9. Text, icons and surfaces are all easy to see against what is behind them, and the color looks chosen: not one hue washed over background, cards, text and borders without a reason in the product.
+> 9. Text, icons and surfaces are all easy to see against what is behind them, and the color and typeface look chosen for this product: not one hue washed over background, cards, text and borders, and not a font any generated page could have, without a reason.
 > 10. No leftover defaults, placeholders, repeated facts or filler copy.
 > 11. No box inside a box, and no icon, badge, border or caption you could remove without loss.
 > 12. Controls look native to the platform and match DESIGN.md.

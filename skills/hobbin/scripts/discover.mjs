@@ -2,9 +2,9 @@
 // Prints a project/workspace snapshot for the router. Never throws.  node discover.mjs [--project DIR]
 
 import { existsSync, readdirSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { detectApps } from "./apps.mjs";
-import { findWorkspace, loadMappings, loadState, parseDesignMd, projectRootOf, readText, resolveDesignMd, sameHash, setupChecklist, suiteVersion, tokenSourceFiles } from "./lib.mjs";
+import { findWorkspace, loadMappings, loadState, oldNames, parseDesignMd, projectRootOf, readText, resolveDesignMd, sameHash, setupChecklist, suiteVersion, tokenSourceFiles } from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const i = args.indexOf("--project");
@@ -75,7 +75,9 @@ try {
     const missing = setupChecklist(ws, projectRoot).filter((it) => !it.ok).map((it) => it.id);
     const was = c.skill?.version ?? c.generatedAt?.slice(0, 10) ?? "unknown";
     line(`hobbin: ${suiteVersion() ?? "manual copy"} | workspace last set up with: ${was}`);
-    line(missing.length ? `NEXT: setup (upgrade; incomplete: ${missing.join(", ")})` : stale.length ? "NEXT: sync" : "NEXT: none (fresh)");
+    const renaming = oldNames(ws, projectRoot).length > 0;
+    if (basename(ws.workspace) === ".hobbin" && existsSync(join(dirname(ws.workspace), ".figma-suite", "config.json"))) line("!! an older .figma-suite workspace sits next to .hobbin and is not used. A teammate may still be on the old version.");
+    line(renaming ? `NEXT: setup (rename from figma-suite${missing.length > 1 ? `; incomplete: ${missing.filter((id) => id !== "old-name").join(", ")}` : ""})` : missing.length ? `NEXT: setup (upgrade; incomplete: ${missing.join(", ")})` : stale.length ? "NEXT: sync" : "NEXT: none (fresh)");
   }
 } catch (e) {
   line(`discover.mjs: ${e.message}`);

@@ -30,7 +30,7 @@ Read before drawing (and again in a long session, which drifts). Each line is a 
 - One primary action per section. At most 4 visible options per decision point. (L01, L02)
 - Group with spacing and alignment before borders; cards for units the user acts on. (L04, L07)
 - One accent color, status never by color alone, contrast 4.5:1 body and 3:1 large and UI. Neutrals look neutral: do not tint background, cards, text and borders all with the accent. (T01, T03, T13)
-- At most 4 text sizes on product screens; consumer and marketing screens may add one display size. Use the product's font. (T04, T09)
+- At most 4 text sizes on product screens; consumer and marketing screens may add one display size. Use the product's font. If it has none, choose one for this product against two others; do not take the first that comes to mind. (T04, T09)
 - **Fill the screen with what the product would really show.** Realistic, populated content for the platform; no empty bottom third on mobile, no sparse sketch. (L14)
 - **When the system lacks a token, do not flatten the design to fit.** Use an on-scale raw value (multiples of 4 or 8) for larger spacing, display type or extra radii, record it as an exception, and report the library gap. Landing and consumer screens need display type and 64 to 120px section spacing. (T12)
 - Buttons are verb + object. Errors say what failed and what to do. Empty states: why, then one action. (C04, C06)

@@ -1,0 +1,67 @@
+{
+  "id": "2026-12-26-font",
+  "title": "NFT page again, with the font step",
+  "date": "2026-12-26",
+  "question": "With no project font, does the new font step stop the reflex choice (Bricolage Grotesque)?",
+  "summary": "The page chose Gloock with Hanken Grotesk, after comparing them with three others. One run; not voted on yet.",
+  "setup": {
+    "Model": "sonnet",
+    "Library": "None, as in the trading round. No generated images.",
+    "Runner": "F is new. H is reused from the trading round.",
+    "Judged": "Main frame only. No AI graders.",
+    "Blind": "No: the owner had seen H and asked for the font change."
+  },
+  "arms": [
+    {
+      "id": "H",
+      "label": "Hobbin 3.0.0",
+      "version": "3.0.0",
+      "commit": "160851b",
+      "prompt_file": "prompts/run.md",
+      "notes": "git archive snapshot of main (3.0.0 plus a line-ending fix), design workflow."
+    },
+    {
+      "id": "F",
+      "label": "3.0.0 with the font step",
+      "version": "3.0.0-font",
+      "prompt_file": "prompts/run.md",
+      "notes": "Working tree before the commit that adds this round."
+    }
+  ],
+  "briefs": [
+    {
+      "id": "b17",
+      "platform": "desktop",
+      "width": 1440,
+      "prompt": "Design the marketing homepage of an NFT marketplace: hero, live and upcoming drops, trending collections with their prices, how buying and selling works, featured creators, and a final call to action."
+    }
+  ],
+  "metrics": {
+    "auto_layout": {
+      "label": "Auto-layout frames",
+      "unit": "%",
+      "better": "higher"
+    },
+    "library_instances": {
+      "label": "Library instances used",
+      "better": "lower"
+    },
+    "scan_run": {
+      "label": "Ran the scan",
+      "better": "higher"
+    },
+    "critic_run": {
+      "label": "Ran the critic",
+      "better": "higher"
+    },
+    "texts_under_12px": {
+      "label": "Texts under 12px",
+      "better": "lower"
+    },
+    "spacing_on_scale": {
+      "label": "Spacing on the 4px scale",
+      "unit": "%",
+      "better": "higher"
+    }
+  }
+}

@@ -84,7 +84,7 @@ Rules that keep generated UI from looking like generated UI. Each rule has a sta
 | T06 | default | No accent on a single heading word; no tracked ALL-CAPS micro-labels unless the project allows | | S11 |
 | T07 | default | Tabular numerals for number columns; monospace only for code and data | | — |
 | T08 | default | Body text ≥12px (product body ≥14 recommended); functional UI text ≥11px | | S17 |
-| T09 | default | Use the product's font from DESIGN.md or the codebase; do not default to Inter unless it is the product font | Assert the font after the build | S13 |
+| T09 | default | Use the product's font from DESIGN.md or the codebase. Without one, choose it for this product: name the reflex font, compare it with two of a different kind on the real headline and data, and give a reason | No font is banned; an unexplained one is the problem. In the December 2026 rounds without a library, 6 of 8 landing pages had the same headline font, Bricolage Grotesque, whichever skill made them. Native apps start from the platform font. Assert the font after the build | S13, critic |
 | T10 | default | Targets ≥24px on desktop and ≥44px on touch | | S23 |
 | T11 | default | Bind to semantic tokens where a token exists; no off-token hex, no off-scale spacing or radius | | S14, S22 |
 | T12 | default | When the system has no token for what the screen needs (larger spacing steps, display type, extra radii), use an on-scale raw value (multiples of 4 or 8), record it as an exception and report the library gap. Never flatten the layout to fit the tokens available | Landing and consumer screens need display type and 64 to 120px section spacing; the fix for the library is `sync` or `build-library`, not a worse screen | S22 |

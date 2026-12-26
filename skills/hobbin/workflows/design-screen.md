@@ -29,9 +29,10 @@ Decide on paper. This is the step that keeps the screen from looking like everyo
 3. **Two alternatives** that differ from it in structure: what leads, how content is grouped (by time, person, object, urgency), the navigation model, or the density. A different color or copy is not a different layout.
 4. **Pick one** and say why in a sentence. Keep the default only if you can say why it serves this user better.
 5. **Color**, only when the project has no palette. Say where it comes from: the brand, the subject's real colors, or the photos on the screen. The habit to notice is one hue poured over everything: greenish white background, greenish black text, green borders, green accent, usually teal, forest green or rust, with a standard blue as the next reflex. Start from neutrals that look neutral and let the accent do a few jobs. A tinted background is a fine choice when it says something about this product; then keep cards, text and borders neutral so the tint is seen once.
-6. **Focal point:** the one thing the user must notice first, and how it wins (size, position or color).
-7. **One idea of its own:** an element that shows this product's subject in the form that suits it (a route as a line, a week as a rhythm, a balance against its limit). It must carry real information, not look like something else (a grey bar reads as a loading skeleton), use the project's tokens and standard controls, and fail this test: could it move to an unrelated product unchanged? On `operate` screens it is a better way to see the data, never a costume.
-8. **Images:** would a photo, illustration or background picture do a real job here? Always ask this for marketing pages and visual consumer screens. If yes, follow [images.md](../reference/images.md): you can generate them, with the user's go-ahead.
+6. **Typeface**, only when the project has none. Say what the words on this screen need: who speaks, how formal, how many numbers, how long the text runs, which languages. Name the font you would reach for without thinking; it is often Bricolage Grotesque, Instrument Sans, IBM Plex, Manrope, Figtree, Inter, Geist or Fraunces. Then take two others of a different kind (not a second geometric or grotesque sans) from `listAvailableFontsAsync()`. Set this screen's real headline and one line of its real data in all three on your page, look at them side by side, pick, and remove the test. Keep the reflex only for a reason that would not fit an unrelated product. Native apps start from the platform's own font, and dense tools may choose a quiet one: "it reads best at 12px in a table" is a good reason, "modern and clean" is not.
+7. **Focal point:** the one thing the user must notice first, and how it wins (size, position or color).
+8. **One idea of its own:** an element that shows this product's subject in the form that suits it (a route as a line, a week as a rhythm, a balance against its limit). It must carry real information, not look like something else (a grey bar reads as a loading skeleton), use the project's tokens and standard controls, and fail this test: could it move to an unrelated product unchanged? On `operate` screens it is a better way to see the data, never a costume.
+9. **Images:** would a photo, illustration or background picture do a real job here? Always ask this for marketing pages and visual consumer screens. If yes, follow [images.md](../reference/images.md): you can generate them, with the user's go-ahead.
 
 **Checkpoint:** show the brief, the content, the direction and any images to generate (how many, what for, that they use Figma AI credits) in one short message and get one go-ahead. If no user can answer, state the assumptions in the report and continue. When the user wants to choose visually, build two directions as frames, not more than three.
 
@@ -62,7 +63,7 @@ A screen is a draft until this step has run. Its outputs go into the report.
 
 Compact, in this order:
 
-- **Result:** frame links or ids, and the direction in one sentence with the alternatives you rejected.
+- **Result:** frame links or ids, and the direction in one sentence with the alternatives you rejected. With no project font: the typeface, the two it beat, and why.
 - **Proof:** critic verdict and open findings; scan errors and advisories after the last edit; waivers with reasons. If either did not run, start the report with **"Unverified draft"** and say why.
 - **System:** what was reused, exceptions and library gaps.
 - **Not verified:** dark mode, other widths, real data, prototype.

@@ -8,7 +8,8 @@
     "2.0.0-rc1": "2.0, first draft",
     "2.0.0-relaxed": "2.0, second draft",
     "2.0.0-dev": "2.0, early",
-    "2.4.0-marketing": "2.4 with marketing rules"
+    "2.4.0-marketing": "2.4 with marketing rules",
+    "3.0.0-font": "3.0 with the font step"
   },
   "briefs": {
     "b1": "Project dashboard",
@@ -26,9 +27,20 @@
     "b14": "Hike",
     "b15": "Support inbox",
     "b16": "Photo library",
-    "settings": "Team settings"
+    "settings": "Team settings",
+    "b17": "NFT marketplace",
+    "b18": "Trading app",
+    "b19": "Crypto wallet"
   },
   "rounds": {
+    "2026-12-26-font": {
+      "title": "Version 3.0 with a font step",
+      "lead": "Every landing page kept getting the same headline font. Does choosing the font for the product fix that? One run, so this is not a statistical result."
+    },
+    "2026-12-26-trading": {
+      "title": "Version 3.0 against Figma's official skills",
+      "lead": "Three new briefs about trading and crypto, without a component library. One run per version and brief, so this is not a statistical result."
+    },
     "2026-12-25-rerun": {
       "title": "The dashboard and the landing page again",
       "lead": "Does the newest 2.4 beat 2.3 on a fresh dashboard, and do new marketing rules and photos make a good landing page?",

@@ -120,5 +120,27 @@
     "Several photos are shown as selected.",
     "A panel to tag the selection is visible.",
     "A way to rate the selection is visible."
+  ],
+  "b17": [
+    "A hero with a headline and a primary call to action is visible.",
+    "Live drops and upcoming drops are visible.",
+    "Trending collections with prices are visible.",
+    "How buying and selling works is explained.",
+    "Featured creators are visible.",
+    "A final call to action near the end is visible."
+  ],
+  "b18": [
+    "It reads as a desktop app window (window controls, title bar or toolbar), not a web page.",
+    "A watchlist covers currency pairs, metals, indices, stocks and crypto.",
+    "The selected instrument is marked in the watchlist.",
+    "A price chart of the selected instrument is visible.",
+    "A ticket to buy or sell the selected instrument is visible.",
+    "Open positions with their profit and loss are visible."
+  ],
+  "b19": [
+    "The total balance is visible.",
+    "The coins held are visible with their value and price change.",
+    "Send, receive and swap actions are visible.",
+    "Recent activity with several entries is visible."
   ]
 }

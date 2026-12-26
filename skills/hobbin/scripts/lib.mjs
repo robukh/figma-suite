@@ -2,7 +2,7 @@
 
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { basename, dirname, isAbsolute, join, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateSync, inflateSync } from "node:zlib";
 
@@ -390,11 +390,12 @@ export function loadMappings(dir) {
 
 // Workspace discovery
 
-const home = () => process.env.USERPROFILE || process.env.HOME || "";
+export const home = () => process.env.USERPROFILE || process.env.HOME || "";
 
-/** Workspace folder names, newest first. ".figma-suite" is from before the rename; it is used in place, never moved. */
+/** Workspace folder names, newest first. ".figma-suite" is from before the rename: read as is until setup renames it. */
 const WORKSPACE_DIRS = [".hobbin", ".figma-suite"];
 const isProjectWorkspace = (dir) => WORKSPACE_DIRS.includes(basename(dir));
+const homeBases = () => [...WORKSPACE_DIRS.map((n) => join(home(), n)), join(home(), ".claude", "figma-suite")];
 
 /** Returns { workspace, config, projectPath } or null. cwd = project root to search from. */
 export function findWorkspace(cwd, explicit) {
@@ -417,7 +418,7 @@ export function findWorkspace(cwd, explicit) {
     if (existsSync(join(d, ".git")) || d === dirname(d) || (home() && d === resolve(home()))) break;
   }
   // Host-neutral locations first; the old Claude-specific one stays as a fallback for existing workspaces.
-  for (const base of [...WORKSPACE_DIRS.map((n) => join(home(), n)), join(home(), ".claude", "figma-suite")]) {
+  for (const base of homeBases()) {
     if (!existsSync(base)) continue;
     for (const name of readdirSync(base)) {
       const d = join(base, name);
@@ -429,14 +430,32 @@ export function findWorkspace(cwd, explicit) {
   return null;
 }
 
-/** Project root: absolute config.projectPath, or relative to the folder that contains the workspace. */
+/** What still carries the old name, figma-suite, in the parts Hobbin owns. rename-workspace.mjs changes it. */
+export function oldNames(ws, projectRoot) {
+  const found = [];
+  if (basename(ws.workspace) === ".figma-suite" || ["figma-suite", ".figma-suite"].includes(basename(dirname(ws.workspace)))) found.push("workspace folder");
+  const base = projectRoot ?? ws.workspace;
+  const files = [resolveDesignMd(ws, projectRoot), ...(Array.isArray(ws.config?.apps) ? ws.config.apps : []).filter((a) => a?.designMdPath).map((a) => resolve(base, a.designMdPath))];
+  for (const f of new Set(files)) if (existsSync(f) && /figma-suite:generated/.test(readText(f))) found.push(basename(f));
+  return found;
+}
+
+/** True when `path` is `folder` or inside it. */
+export const isInside = (folder, path) => { const r = relative(folder, path); return r === "" || (!isAbsolute(r) && !/^\.\.([\\/]|$)/.test(r)); };
+
+/**
+ * Project root: config.projectPath, absolute or relative to the folder that contains the workspace.
+ * A workspace inside a project never leads out of it: an absolute path to somewhere else means this is a copy
+ * or a git worktree, and following it would read and write the other checkout.
+ */
 export function projectRootOf(ws, cwd) {
   const c = ws.config ?? {};
   if (c.mode === "standalone" && !c.projectPath) return null;
   if (!c.projectPath) return isProjectWorkspace(ws.workspace) ? resolve(ws.workspace, "..") : cwd;
-  if (isAbsolute(c.projectPath)) return c.projectPath;
-  const base = isProjectWorkspace(ws.workspace) ? resolve(ws.workspace, "..") : ws.workspace;
-  return resolve(base, c.projectPath);
+  const own = isProjectWorkspace(ws.workspace) && !homeBases().includes(dirname(ws.workspace));
+  const base = own ? resolve(ws.workspace, "..") : ws.workspace;
+  const path = resolve(base, c.projectPath);
+  return own && isAbsolute(c.projectPath) && !isInside(base, path) ? base : path;
 }
 
 /** DESIGN.md lives at the project root (codebase mode) or in the workspace (standalone). */
@@ -496,7 +515,9 @@ export function setupChecklist(ws, projectRoot) {
   const designPath = resolveDesignMd(ws, projectRoot);
   const rulesPath = isAbsolute(c.codeRulesPath ?? "") ? c.codeRulesPath : join(w, c.codeRulesPath ?? "code-rules.md");
   const invalid = mappings.entries.filter((m) => m.errors.length).length;
+  const old = oldNames(ws, projectRoot);
   return [
+    item("old-name", old.length === 0, `still named figma-suite: ${old.join(", ")}. Run rename-workspace.mjs`),
     item("config", !ws.configError && (c.libraries?.length > 0 || c.designFiles?.length > 0), ws.configError ? `config.json unreadable: ${ws.configError}` : "config.json has no libraries or design files"),
     item("mappings", !mappings.missingDir && mappings.entries.length > 0 && invalid === 0 && !mappings.metaError, mappings.missingDir ? "component-mappings/ missing" : invalid ? `${invalid} mapping file(s) invalid` : "no mapping files"),
     item("generated-docs", ["token-map.generated.md", "component-contracts.generated.md"].every((f) => existsSync(join(w, f))), "token-map.generated.md or component-contracts.generated.md missing"),
