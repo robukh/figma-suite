@@ -1,6 +1,6 @@
 {
   "name": "hobbin",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "description": "Hobbin is a design skill for AI agents. It helps them design and build interfaces in your code, in quick mockups and in Figma. It also keeps code and Figma in sync.",
   "author": {
     "name": "robukh"

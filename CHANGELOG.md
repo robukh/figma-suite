@@ -2,6 +2,17 @@
 
 All notable changes to Hobbin, called `figma-suite` before 3.0.0.
 
+## 3.1.2
+
+### Changed
+
+- **Hobbin says what it did.** The "Stay invisible" rule told agents not to mention the skill, and a security audit flagged it as hiding work from the user. Agents still skip the ceremony, but now report what they changed and every file they wrote, and name the skill and the rule when you ask.
+- `setup` tells you what a rename will move and edit before it starts, and says when it updated the note in `AGENTS.md` or `CLAUDE.md`.
+
+### Fixed
+
+- **Broken or oversized screenshots.** `compare.mjs` refuses a PNG over 100 million pixels, or one that unpacks to more data than its size allows, instead of using up memory.
+
 ## 3.1.1
 
 ### Fixed
