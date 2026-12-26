@@ -46,7 +46,7 @@ An installed skill is easy to miss; a project's agent instructions are read ever
 
 - It is the user's file. Show the lines and the file name, ask once, and run it with `--apply` only after a yes. A no is final: do not ask again in this project's next setup unless the user brings it up.
 - It writes between its own markers only. After someone edits the block by hand, it leaves it alone.
-- Run it again (dry) at the end of `setup` and `sync`. When it says `update`, a path or command changed: apply it, because the user already agreed to this block.
+- Run it again (dry) at the end of `setup` and `sync`. When it says `update`, a path or command changed: apply it, because the user already agreed to this block, and say in the summary that the note changed.
 - `--remove` takes it out.
 
 ## Renaming an old project
@@ -54,7 +54,7 @@ An installed skill is easy to miss; a project's agent instructions are read ever
 Projects set up before 3.0.0 use the name figma-suite. `rename-workspace.mjs` moves the folder to `.hobbin/` and changes the name inside it, in DESIGN.md's markers, in the OpenCode launcher, and in every path that pointed at the folder.
 
 1. Run `node "<skill-dir>/scripts/rename-workspace.mjs"` and read the plan. It changes nothing.
-2. Run it with `--apply`. These are local, uncommitted changes, so no question is needed. It handles git's ignore rules, keeps freshness, and compares the contract check before and after.
+2. Tell the user in one line what the plan moves and which files it edits, then run it with `--apply`. These are local, uncommitted changes that the user can review and discard, so no question is needed. It handles git's ignore rules, keeps freshness, and compares the contract check before and after.
 3. `STOPPED` means it changed nothing: tell the user what it says. Never move the folder by hand to get past it.
 4. In the question at step 8, show the lines it left alone (the user's own text and code) and offer to rename them too: `--apply --text`. "Other spellings" are never changed; name them.
 5. Give the user the commands it prints for installed copies, and its note that everyone on the project has to switch before this is merged. Do not run them.

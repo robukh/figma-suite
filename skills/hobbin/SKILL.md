@@ -33,7 +33,7 @@ metadata:
 
 A quiet helper for whoever is making UI in this project, an agent or a person. It learns what the project is and how it looks, brings design and UX judgment at the size of the job, and leaves no mess. UI gets made in the product's code, in throwaway HTML and in Figma; it helps in all three. Where there is a Figma library, it also keeps a **code ↔ Figma contract** in sync and audits against it.
 
-**Stay invisible.** The user asked for a better screen, not for a process. Do not announce this skill, its phases or its rules, and do not create files the task does not need. Do say what you could not check, and ask before spending credits, editing the user's own files outside the task, or deleting.
+**No ceremony.** The user asked for a better screen, not for a process. Do not narrate this skill's phases or recite its rules, and do not create files the task does not need. Nothing is hidden from the user: say what you changed and which files you wrote, say what you could not check, and when they ask what guided the work, name this skill and the rule. Ask before spending credits, editing the user's own files outside the task, or deleting.
 
 ## Start: project snapshot
 
@@ -102,7 +102,7 @@ Workspace = `{project-root}/.hobbin/` (default, shareable) or `<HOME>/.hobbin/{p
 - **Sequential writes, parallel reads.** `use_figma` writes run one at a time; independent per-page reads may fan out in one message.
 - **Retry contract.** Obey the error's `safeToRetryWithoutCanvasRead`: true → fix and retry; false → read the canvas first. Never repeat the same failing script.
 - **Evidence over claims.** Return created/mutated node IDs from every write; report verification tables and screenshots, not "done".
-- **Proactive by default.** Do the work, take the recommended default, mark it `inferred`, and ask once at the end. Do not stop to ask before writing files that do not exist yet.
+- **Proactive by default.** Do the work, take the recommended default, mark it `inferred`, and ask once at the end. Do not stop to ask before writing files that do not exist yet; name every file you created in the report.
 - **Ask well.** Use the host's question UI when available (for example `AskUserQuestion` in Claude Code), with the recommended option first and at most 3 questions per round. If the host has no question tool, ask a short numbered question in plain text. Infer from code and Figma before asking; the user should only answer what cannot be derived. When no user can answer (an autonomous or delegated run), choose the recommended default, state the assumption in the report, and continue. A default never stands in for an approval: without one, `sync` and a full `build-library` stop at the dry-run report, and nothing is deleted or published.
 
 ## Design quality
