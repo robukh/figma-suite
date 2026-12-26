@@ -1,0 +1,6 @@
+{
+  "billing": { "sample": "webapp", "prompt": "Add a billing page where the owner can see their plan, usage, payment method and invoices. The data comes from src/api/billing.ts. Link it in the sidebar." },
+  "save": { "sample": "webapp", "prompt": "On the profile page, people can't tell whether Save changes worked. Fix that." },
+  "pricing": { "sample": "website", "prompt": "Add a pricing page with the plans in src/data/plans.ts and link it in the header." },
+  "today": { "sample": "phone", "prompt": "People tell us they can't see at a glance which habits are still left today. Improve the Today screen." }
+}

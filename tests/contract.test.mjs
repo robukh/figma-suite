@@ -116,7 +116,7 @@ const dirs = [];
   const ok = check(v1, "--setup", "--write-state");
   expect("upgraded v1 workspace passes --setup", ok.code === 0 && existsSync(join(v1ws, "state.json")));
   expect("upgraded v1 workspace: NEXT is none", next(v1) === "none (fresh)");
-  expect("no workspace: NEXT is setup", next(mkdtempSync(join(tmpdir(), "hobbin-empty-"))) === "setup");
+  expect("no workspace: UI work does not wait for setup", next(mkdtempSync(join(tmpdir(), "hobbin-empty-")))?.startsWith("none (UI work can start"));
 }
 
 // standalone lint of a lone DESIGN.md (no workspace)

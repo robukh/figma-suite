@@ -1,0 +1,19 @@
+---
+const links = [["/", "Product"], ["/workshops", "Workshops"]];
+const here = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/">Halden</a>
+    <nav aria-label="Main">{links.map(([href, label]) => <a href={href} aria-current={here === href ? "page" : undefined}>{label}</a>)}</nav>
+    <a class="button" href="/start">Try it free</a>
+  </div>
+</header>
+<style>
+  header { border-bottom: 1px solid var(--rule); }
+  .bar { display: flex; align-items: center; gap: 28px; min-height: 76px; flex-wrap: wrap; padding-block: 12px; }
+  .logo { font: 700 26px/1 var(--font); text-decoration: none; }
+  nav { display: flex; gap: 22px; flex: 1; }
+  nav a { text-decoration: none; font-weight: 600; padding: 10px 0; }
+  nav a[aria-current] { box-shadow: inset 0 -3px var(--signal); }
+</style>

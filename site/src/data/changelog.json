@@ -2,6 +2,43 @@
   "about": "Short release notes for the website, newest first. The full notes are in CHANGELOG.md.",
   "releases": [
     {
+      "version": "3.1",
+      "date": "December 2026",
+      "summary": "Hobbin helps wherever UI is made, with or without Figma.",
+      "groups": [
+        {
+          "name": "Added",
+          "items": [
+            {
+              "title": "Help in your product's code",
+              "text": "Ask for a page or a fix in plain words. Hobbin uses your components, covers every state and looks at the result."
+            },
+            {
+              "title": "Throwaway mockups",
+              "text": "Wireframes and options in one HTML file, without setup or Figma."
+            },
+            {
+              "title": "A note for other agents",
+              "text": "If you agree, setup adds ten lines to AGENTS.md or CLAUDE.md, so every agent follows your design rules."
+            },
+            {
+              "title": "Fonts chosen for the product",
+              "text": "With no project font, Hobbin compares three on the real headline instead of taking its usual one."
+            }
+          ]
+        },
+        {
+          "name": "Changed",
+          "items": [
+            {
+              "title": "Setup renames old projects",
+              "text": "The .figma-suite folder becomes .hobbin, with every path that pointed there. Everyone on a project has to switch before you merge it."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "3.0",
       "date": "December 2026",
       "summary": "figma-suite is now called Hobbin.",

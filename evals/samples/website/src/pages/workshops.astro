@@ -1,0 +1,8 @@
+---
+import Page from "../layouts/Page.astro";
+const shops = [["Sykkelhjørnet", "Moss", "2 stands"], ["Hjulmakeren", "Bergen", "5 stands"], ["Oslo Sykkelklinikk", "Oslo, three shops", "14 stands"]];
+---
+<Page title="Workshops that use Halden" description="From two stands to three shops.">
+  <section class="section"><div class="wrap"><h1>From two stands to three shops</h1><ul>{shops.map(([n, p, s]) => <li><h2>{n}</h2><p>{p}</p><p>{s}</p></li>)}</ul></div></section>
+</Page>
+<style>ul { list-style: none; padding: 0; margin-top: 56px; } li { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; align-items: baseline; border-top: 1px solid var(--rule); padding: 24px 0; } @media (max-width: 640px) { li { grid-template-columns: 1fr; gap: 4px; } }</style>

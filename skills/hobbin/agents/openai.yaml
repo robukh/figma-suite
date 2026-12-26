@@ -1,7 +1,7 @@
 # Codex and ChatGPT metadata. Other hosts ignore this file.
 interface:
   display_name: "Hobbin"
-  short_description: "Sync code with Figma, design and audit screens"
+  short_description: "Better UI in code, mockups and Figma, kept in sync"
   default_prompt: "Use $hobbin to show the project snapshot and the workflow menu."
 
 dependencies:

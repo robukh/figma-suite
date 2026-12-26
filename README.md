@@ -4,9 +4,12 @@
 
 [hobbin.design](https://hobbin.design)
 
-A portable Agent Skill for Claude Code, OpenAI Codex, OpenCode, Cursor, GitHub Copilot, Gemini CLI and other hosts that read `SKILL.md`, for teams that have both a codebase and a Figma file. It keeps tokens, components and design guidance in sync between the two, and it designs screens the way a careful senior product designer would: complete first, then clear, then restrained.
+A portable Agent Skill for Claude Code, OpenAI Codex, OpenCode, Cursor, GitHub Copilot, Gemini CLI and other hosts that read `SKILL.md`, that quietly helps whoever makes UI in a project, an agent or a person. It learns what the project is and how it looks, and brings the judgment of a careful senior product designer to the task at hand: complete first, then clear, then restrained. It works in the product's code, in throwaway HTML mockups and in Figma. For teams with a Figma file, it also keeps tokens, components and design guidance in sync between code and Figma.
 
-It builds on Figma's official skills instead of copying them, and adds:
+In Figma it builds on Figma's official skills instead of copying them. What it adds:
+
+- **Help where the UI is made.** Ask for a page, a fix or a mockup in plain words. Small jobs stay small: a button fix gets no process. A new screen gets a direction, all its states and an honest look at the result.
+- **Knowledge for every agent.** `setup` writes `DESIGN.md` from your code and, if you agree, a ten-line note in `AGENTS.md` or `CLAUDE.md`, so agents without Hobbin follow the same rules.
 
 - **One contract, kept in sync.** Token values, validated component mappings (`component-mappings/`, code prop ↔ Figma property) and a project `DESIGN.md` each have one owner. `sync` covers all four lanes (tokens, components, mapping, DESIGN.md), shows the cascade of a change in one dry run, and records hashes so any workflow can tell if the contract is stale.
 - **A screen workflow with taste.** Brief → a direction chosen from real alternatives → build from your own components → proof: a full-size look, a review by a separate agent and a mechanical slop scan. It follows the conventions of the surface you design for: marketing site, web app, iOS, Android, tablet or desktop app. It targets the generic-AI tells (an icon in every button, a description under every title, eyebrows, nested cards, badge spam, filler copy) without stripping platform chrome, icons the platform expects, or density.
@@ -15,8 +18,8 @@ It builds on Figma's official skills instead of copying them, and adds:
 ## Requirements
 
 - A host that supports [Agent Skills](https://agentskills.io) and remote MCP servers, such as [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex), [OpenCode](https://opencode.ai/), Cursor, GitHub Copilot or Gemini CLI. Figma lists the clients its server supports in the [MCP catalog](https://www.figma.com/mcp-catalog/)
-- The official [Figma MCP server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/). Claude Code also needs its official skills: `claude plugin install figma@claude-plugins-official`
-- Figma files with edit access
+- Only for work in Figma: the official [Figma MCP server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/). Claude Code also needs its official skills: `claude plugin install figma@claude-plugins-official`
+- Only for work in Figma: files with edit access
 - Node 18+ for the bundled checks (no `npm install`). The `npx skills` installer itself requires Node 22.20+
 
 ## Install and update
@@ -121,16 +124,18 @@ claude plugin install hobbin@hobbin
 
 In other agents, remove the old `figma-suite` skill or plugin and install Hobbin as above. Never keep both.
 
-Your projects need no changes. Hobbin finds `.figma-suite/` folders and reads old DESIGN.md files where they are. Only the command changes: `/hobbin` instead of `/figma-suite`.
+Then run `/hobbin setup` once in each project. It renames `.figma-suite/` to `.hobbin/` and changes the name in its own files, in DESIGN.md and in every path that pointed there. It shows where your own text still says figma-suite and asks before changing it. Nothing is deleted, the changes stay uncommitted, and files git ignores stay ignored. Until you run it, old projects keep working.
+
+**Working in a team?** Everyone on the project has to switch before you merge the rename. figma-suite cannot see `.hobbin/` and would set the project up a second time.
 
 ## Usage
 
 ```
 /hobbin                    # first run: setup; afterwards: menu + project snapshot
-/hobbin setup              # scan code + Figma, write the workspace and DESIGN.md (also upgrades 1.x); done when check-contract --setup passes
+/hobbin setup              # write DESIGN.md and the note for other agents; with a Figma file also the workspace; renames and upgrades old projects
 /hobbin sync               # tokens + components + mapping + DESIGN.md, one approval
 /hobbin sync --tokens | --components | --to-figma | --to-code
-/hobbin design <desc>      # design a screen or flow
+/hobbin design <desc>      # design or improve UI: in code, as an HTML mockup, or in Figma
 /hobbin design-md          # create or refresh the project DESIGN.md
 /hobbin build-library      # build or update the component library in Figma
 /hobbin audit              # read-only review of a screen, page or component
@@ -144,7 +149,7 @@ In Codex, write `$hobbin` in place of `/hobbin`. In OpenCode, use the same argum
 Use Hobbin to design a settings screen for the Acme file
 ```
 
-The commands and behavior are identical across hosts; only the invocation differs.
+The commands and behavior are identical across hosts; only the invocation differs. You rarely need them for UI work: ask for what you want, and say "in Figma" or "as a mockup" when that is where you want it.
 
 ## How it works
 
@@ -168,8 +173,9 @@ opencode/commands/     optional OpenCode slash-command template
 skills/hobbin/
 ├── SKILL.md           router, contract, safety rules (agents start here)
 ├── workflows/         setup, sync, build-library, design-screen, design-md, audit, update-guidelines
+├── targets/           how to build, look and check in product code, HTML and Figma
 ├── reference/         one topic per file; each workflow names the ones it needs
-├── scripts/           check-contract, discover, compare, slop-scan(.min), verify-component (no dependencies)
+├── scripts/           discover, agent-note, rename-workspace, check-contract, compare, slop-scan(.min), verify-component (no dependencies)
 ├── schema/            JSON Schemas
 ├── agents/            openai.yaml: display name and MCP dependency for Codex
 └── evals/             behavior evals, fixtures, recorded results
@@ -178,17 +184,17 @@ evals/                 every eval round as plain files; report.mjs builds the HT
 site/                  the website, hobbin.design (Astro); see site/README.md
 ```
 
-`setup` writes a workspace to `{project}/.hobbin/` (or `~/.hobbin/{project}/`): `config.json`, `component-mappings/`, generated notes and `state.json`. Workspaces from before the rename still work where they are: `.figma-suite/` (in the project or the home folder) and `~/.claude/figma-suite/`. `DESIGN.md` lives at the project root.
+With a Figma file, `setup` writes a workspace to `{project}/.hobbin/` (or `~/.hobbin/{project}/`): `config.json`, `component-mappings/`, generated notes and `state.json`. Workspaces from before the rename, `.figma-suite/` and `~/.claude/figma-suite/`, still work until `setup` renames them. `DESIGN.md` lives at the project root.
 
 Upgrading from 1.x: `setup` migrates `design-rules.md` into `DESIGN.md` (after asking). The zod validator is replaced by `check-contract.mjs`; existing mapping files stay valid. See the [CHANGELOG](CHANGELOG.md).
 
 ## Security
 
-The only external runtime dependency is the [official Figma MCP server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) (`https://mcp.figma.com/mcp`), operated by Figma. `use_figma` sends Plugin API code there to run in your authenticated Figma session, limited to files you can edit. The skill never sees or stores credentials. Bundled scripts are local and read-only, except `check-contract.mjs --write-state`, which writes `state.json`, and `compare.mjs --out DIR`, which writes two PNGs into `DIR`. The skill does not install anything or change host or MCP configuration; connecting Figma is a step you run yourself. Before writing to an existing design file it saves a named version you can restore. Tools that publish or upload are not pre-approved and prompt every time. Report issues through a private security advisory on this repository.
+The only external runtime dependency is the [official Figma MCP server](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) (`https://mcp.figma.com/mcp`), operated by Figma. `use_figma` sends Plugin API code there to run in your authenticated Figma session, limited to files you can edit. The skill never sees or stores credentials. Bundled scripts are local and read-only, except `check-contract.mjs --write-state`, which writes `state.json`, and `compare.mjs --out DIR`, which writes two PNGs into `DIR`, and two that `setup` runs: `rename-workspace.mjs --apply` and `agent-note.mjs --apply`. Those two only edit files inside the project, or the project's own folder in your home folder. The skill does not install anything or change host or MCP configuration; connecting Figma is a step you run yourself. Before writing to an existing design file it saves a named version you can restore. Tools that publish or upload are not pre-approved and prompt every time. Report issues through a private security advisory on this repository.
 
 ## Contributing
 
-Run `node tests/package.test.mjs` (what ships to each host), `node tests/contract.test.mjs` (it covers project, host-neutral global and legacy global workspace discovery), `node tests/compare.test.mjs`, `node tests/slop-scan.test.mjs` (it checks the readable and the minified build), `node skills/hobbin/evals/check-links.mjs` and `node evals/test.mjs`. To change the screens on the website's home page, edit `site/src/data/featured.json` ([site/README.md](site/README.md)). Eval rounds are recorded in [evals/](evals/README.md): `node evals/report.mjs --open` shows every round in the browser, with side-by-side screenshots, prompts, configuration and votes. Maintainers: `plugin.json` sets an explicit `version`, so users only receive a change when that string is bumped (and the release is tagged); a push without a bump changes nothing for them. After editing `slop-scan.js`, rebuild the minified file with `node skills/hobbin/scripts/build-slop-scan-min.mjs` (needs `bun`).
+Run `node tests/package.test.mjs` (what ships to each host), `node tests/contract.test.mjs` (it covers project, host-neutral global and legacy global workspace discovery), `node tests/rename.test.mjs`, `node tests/house.test.mjs`, `node tests/compare.test.mjs`, `node tests/slop-scan.test.mjs` (it checks the readable and the minified build), `node skills/hobbin/evals/check-links.mjs` and `node evals/test.mjs`. To change the screens on the website's home page, edit `site/src/data/featured.json` ([site/README.md](site/README.md)). Eval rounds are recorded in [evals/](evals/README.md): `node evals/report.mjs --open` shows every round in the browser, with side-by-side screenshots, prompts, configuration and votes. Maintainers: `plugin.json` sets an explicit `version`, so users only receive a change when that string is bumped (and the release is tagged); a push without a bump changes nothing for them. After editing `slop-scan.js`, rebuild the minified file with `node skills/hobbin/scripts/build-slop-scan-min.mjs` (needs `bun`).
 
 ## License
 

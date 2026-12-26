@@ -3,6 +3,7 @@
 
 import { existsSync, readdirSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
+import { describeHouse, nearestDesignMd, repoRoot } from "./house.mjs";
 import { detectApps } from "./apps.mjs";
 import { findWorkspace, loadMappings, loadState, oldNames, parseDesignMd, projectRootOf, readText, resolveDesignMd, sameHash, setupChecklist, suiteVersion, tokenSourceFiles } from "./lib.mjs";
 
@@ -13,18 +14,29 @@ const out = [];
 const line = (s = "") => out.push(s);
 const appList = (apps) => apps.map((a) => `${a.path} (${[a.platform, a.designMode].filter(Boolean).join(", ")})`).join("; ");
 
+/** What this project is made of, one line per app, and which instructions other agents read. */
+function house(config) {
+  const root = repoRoot(cwd);
+  for (const a of describeHouse(root, config)) {
+    const known = [a.components && `components: ${a.components}`, a.tokens.length && `tokens: ${a.tokens.join(", ")}`, a.run && `run: ${a.run}`].filter(Boolean);
+    line(`ui: ${a.path} (${[a.platform, a.designMode].filter(Boolean).join(", ")}) | ${known.join(" | ") || "no components or tokens found, read the code"}`);
+  }
+  const files = ["AGENTS.md", "CLAUDE.md", ".claude/CLAUDE.md"].filter((f) => existsSync(join(root, f)));
+  line(`agent instructions: ${files.length ? files.map((f) => `${f}${readText(join(root, f)).includes("<!-- hobbin:note") ? " (has the UI note)" : ""}`).join(", ") : "none"}`);
+}
+
 try {
   const ws = findWorkspace(cwd);
   if (!ws) {
-    line("hobbin workspace: NONE found");
-    line("NEXT: setup");
+    line("hobbin workspace: none. Not needed for UI work.");
+    house(null);
     const hints = [];
     for (const p of ["design-tokens", "tokens", "tailwind.config.ts", "tailwind.config.js", "src/global.css", "src/styles/globals.css", "app/globals.css", "theme.ts", "theme.js", "DESIGN.md"]) {
       if (existsSync(join(cwd, p))) hints.push(p);
     }
     line(`token/design hints in ${cwd}: ${hints.length ? hints.join(", ") : "none"}`);
-    const apps = detectApps(cwd);
-    if (apps.length) line(`apps detected (inferred): ${appList(apps)}`);
+    line(`DESIGN.md: ${nearestDesignMd(cwd) ?? "none, take the look from the code"}`);
+    line("NEXT: none (UI work can start; setup adds DESIGN.md, a note for other agents and the Figma link)");
   } else {
     const c = ws.config ?? {};
     const projectRoot = projectRootOf(ws, cwd);
@@ -39,6 +51,7 @@ try {
       const apps = detectApps(projectRoot);
       if (apps.length > 1) line(`apps detected (inferred, not in config.apps): ${appList(apps)}`);
     }
+    house(c);
     line(`libraries: ${(c.libraries ?? []).map((l) => `${l.name || "?"} (${l.fileKey})`).join(", ") || "none"}`);
     line(`design files: ${(c.designFiles ?? []).map((l) => `${l.name || "?"} (${l.fileKey})`).join(", ") || "none"}`);
 

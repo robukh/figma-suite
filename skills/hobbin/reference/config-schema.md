@@ -11,7 +11,7 @@ The project config and the workspace folder around it. Every workflow resolves t
 | Project-level | `{project-root}/.hobbin/` | codebase projects (shareable via git) |
 | Global | `<HOME>/.hobbin/{project-name}/` | standalone (no codebase); personal setups |
 
-`<HOME>` is `~` on macOS/Linux and `%USERPROFILE%` on Windows. A global folder is named by the kebab-cased project name, not a Figma file key, because a project can span several Figma files. Discovery order: project-level first, then `~/.hobbin/` matching `projectPath`. The names from before the rename are still searched after each of these: `.figma-suite/` in the project, `~/.figma-suite/`, and `~/.claude/figma-suite/`. Existing workspaces need no migration and stay where they are; new ones use `.hobbin/`.
+`<HOME>` is `~` on macOS/Linux and `%USERPROFILE%` on Windows. A global folder is named by the kebab-cased project name, not a Figma file key, because a project can span several Figma files. Discovery order: project-level first, then `~/.hobbin/` matching `projectPath`. The names from before the rename are still searched after each of these: `.figma-suite/` in the project, `~/.figma-suite/`, and `~/.claude/figma-suite/`. They keep working, and [setup](../workflows/setup.md#renaming-an-old-project) renames them; new ones use `.hobbin/`. Mockups, when there are any, sit in `.hobbin/mockups/` and stay out of git.
 
 ```
 {workspace}/

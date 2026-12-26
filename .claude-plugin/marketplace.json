@@ -13,7 +13,7 @@
     {
       "name": "hobbin",
       "source": "./",
-      "description": "Keeps code and Figma in sync (tokens, components, mapping, DESIGN.md) and designs screens like a senior product designer, with an anti-slop gate.",
+      "description": "Helps any UI task in a project, in code, as an HTML mockup or in Figma, like a senior product designer, and keeps code and Figma in sync.",
       "keywords": ["figma", "design-system", "components", "tokens", "design"],
       "license": "MPL-2.0"
     }

@@ -38,5 +38,5 @@ Read before drawing (and again in a long session, which drifts). Each line is a 
 - Bind to variables and instance existing components where they exist. (T11, P04)
 
 ## Before you finish
-- Look at it full size, get an independent review, remove only what you can name as redundant, then run the slop scan (zero errors). Without the review and the scan it is an unverified draft. (P05, P08)
+- Look at it full size, get an independent review, remove only what you can name as redundant, then run the scan where the target has one (in Figma: zero errors). Without the review it is an unverified draft. (P05, P08)
 - Report what was not verified.

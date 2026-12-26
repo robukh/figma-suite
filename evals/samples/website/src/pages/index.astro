@@ -1,0 +1,19 @@
+---
+import Quote from "../components/Quote.astro";
+import Page from "../layouts/Page.astro";
+const jobs = [["Tue 08:30", "Gazelle Orange C7", "Brake bleed, front", "Ready"], ["Tue 09:15", "Trek Domane AL 2", "New chain and cassette", "Waiting for part"], ["Tue 10:00", "Child seat, Thule", "Fit to customer's bike", "On the stand"]];
+---
+<Page title="Halden, repair software for bicycle workshops" description="Book repairs, track parts and text customers when the bike is ready.">
+  <section class="section"><div class="wrap hero">
+    <div><h1>Every bike in the shop, and what it is waiting for</h1><p class="lead">Halden keeps repairs, parts and customers in one list, so nobody has to ask the person at the stand.</p><p class="cta"><a class="button" href="/start">Try it free</a></p></div>
+    <table aria-label="Example of a day in Halden"><tbody>{jobs.map((j) => <tr><td>{j[0]}</td><td><strong>{j[1]}</strong><br />{j[2]}</td><td>{j[3]}</td></tr>)}</tbody></table>
+  </div></section>
+  <section class="section band"><div class="wrap"><Quote from="Solveig Aas, Sykkelhjørnet, Moss">The phone rang forty times a day. Now it rings when someone wants a new bike.</Quote></div></section>
+</Page>
+<style>
+  .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: center; }
+  .lead { margin: 22px 0 30px; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; }
+  td { border-top: 1px solid var(--rule); padding: 16px 12px 16px 0; vertical-align: top; }
+  tr:last-child td { border-bottom: 1px solid var(--rule); }
+</style>

@@ -97,7 +97,7 @@ Repository evidence is a hypothesis: mark every derived fact `inferred` until th
 - Every ban in [anti-slop.md](anti-slop.md) needs a positive decision here: say what to use, not only what to avoid ("flat cards with no border" beats "no shadows").
 - Overrides name the rule: "K02: icon on Add task button (confirmed)".
 - Keep it short and non-obvious. Do not restate what the code already says; long files cost tokens without improving output.
-- Files written before the rename use `figma-suite:generated` markers. They still work; `sync` replaces them with `hobbin:generated` when it next rewrites the block.
+- Files written before the rename use `figma-suite:generated` markers. They still work, and `setup` renames them.
 - Hand edits belong in authored sections. Edits inside generated blocks are overwritten by sync and flagged by the contract check.
 
 ## Checks

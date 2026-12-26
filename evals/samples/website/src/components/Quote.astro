@@ -1,0 +1,8 @@
+---
+interface Props { from: string }
+---
+<figure><blockquote><slot /></blockquote><figcaption>{Astro.props.from}</figcaption></figure>
+<style>
+  blockquote { font: 400 clamp(26px, 3.4vw, 38px)/1.3 var(--font); max-width: 26ch; }
+  figcaption { margin-top: 20px; color: #cdd3e1; }
+</style>

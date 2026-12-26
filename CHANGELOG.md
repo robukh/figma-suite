@@ -2,6 +2,30 @@
 
 All notable changes to Hobbin, called `figma-suite` before 3.0.0.
 
+## 3.1.0
+
+Hobbin helps wherever UI is made, with or without Figma.
+
+### Added
+
+- **Help in the product's code.** Any UI task can use Hobbin now: a page, a form, a fix. It reads the project's components, tokens and existing screens, covers every state, and looks at the running result. A small fix gets no process and no report.
+- **Throwaway HTML mockups.** Wireframes, mockups and two or three options in one file, kept out of git. No setup, account or Figma needed.
+- **A note for other agents.** After you agree, `setup` adds about ten lines on UI work to `AGENTS.md` or `CLAUDE.md`: where the look is written down, which components and tokens to use, how to see the result. It updates only its own lines, and leaves them alone once you edit them.
+- **Setup without Figma.** It writes DESIGN.md from the code and offers the note. No workspace.
+- **A font step.** With no project font, `design` names the font it would reach for by reflex, compares it with two of a different kind on the real headline, and says why it picked one. Before this, 6 of 8 test landing pages had the same headline font.
+- **Designing a whole new app:** a map first, then the most-used screen in a few structures, then the rest.
+- The project snapshot shows each app's components, tokens and dev command.
+
+### Changed
+
+- **`setup` renames old projects.** `.figma-suite/` becomes `.hobbin/`, and the name changes in Hobbin's files, in DESIGN.md and in every path that pointed there. Your own text is listed, and changed only after a yes. In 3.0.0 old folders stayed where they were. They still work until you run `setup`. In a team, everyone has to switch before the rename is merged.
+- The Figma server is needed only for work in Figma.
+- The design workflow is split into the shared process and one short file per place: `targets/code.md`, `targets/html.md` and `targets/figma.md`.
+
+### Fixed
+
+- **A copied project or git worktree no longer leads back to the original.** When `config.json` held the absolute path of another folder, Hobbin read, and could change, that other folder.
+
 ## 3.0.0
 
 figma-suite is now called Hobbin.

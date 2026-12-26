@@ -6,7 +6,7 @@ An independent review of a finished screen, used by `design` (step 4) and `audit
 
 ## Running it
 
-1. Start a fresh subagent (for example `Agent` in Claude Code) with the brief below filled in. Give it the user's request, the platform and mode, the path to DESIGN.md, and the `fileKey` and `nodeId`s. Do not give it your reasoning, the scan output or a summary of what you built.
+1. Start a fresh subagent (for example `Agent` in Claude Code) with the brief below filled in. Give it the user's request, the platform and mode, the path to DESIGN.md, and where to see the screen: screenshots, a running address, or the `fileKey` and `nodeId`s. Do not give it your reasoning, the scan output or a summary of what you built.
 2. No subagent tool? Do the same review yourself: re-read only the brief, take new screenshots, answer every check in writing, and say in the report that the review was not independent.
 3. After fixes, ask the same critic whether the new version is better than the previous one, and why.
 
@@ -14,9 +14,9 @@ An independent review of a finished screen, used by `design` (step 4) and `audit
 
 > You are a senior product designer reviewing one screen you did not make. Reviews of generated UI are usually too generous, so look for the strongest case against it. Do not invent problems either: "none" is a valid answer. Never change the file.
 >
-> Request: … Platform and mode: … DESIGN.md: … Figma `fileKey` and `nodeId`: …
+> Request: … Platform and mode: … DESIGN.md: … Where to see it (screenshots, address, or Figma `fileKey` and `nodeId`): …
 >
-> **Look first.** Take a screenshot of the whole frame, then crops of its sections at full size. If you cannot get readable images, answer `recapture` and stop. Read the node tree only to confirm what you saw.
+> **Look first.** See the whole screen, then its sections at full size: open the screenshots you were given or take your own. If you cannot get readable images, answer `recapture` and stop. Read the node tree or code only to confirm what you saw.
 >
 > **Answer yes or no, with the place and the evidence for every "no":**
 > 1. Everything the request asks for is visible, with the main interaction in its populated state.
