@@ -103,7 +103,9 @@ function mentions() {
 
 const allDesign = [resolveDesignMd(ws, codeRoot), ...(ws.config?.apps ?? []).filter((a) => a?.designMdPath).map((a) => resolve(codeRoot ?? source, a.designMdPath))].map((p) => resolve(p));
 const mayEdit = (f) => (root !== null && isInside(root, f)) || isInside(source, f);
-const designFiles = new Set(allDesign.filter(mayEdit));
+/** One spelling per file: Windows paths differ in case (d:\\ and D:\\) and still name the same file. */
+const key = (f) => (process.platform === "win32" ? resolve(f).toLowerCase() : resolve(f));
+const designFiles = new Map(allDesign.filter(mayEdit).map((f) => [key(f), f]));
 for (const f of allDesign) if (!mayEdit(f) && existsSync(f)) report.notes.push(`${slash(f)} is outside this project, so it was not changed.`);
 const isIgnoreFile = (f) => /^\.\w+ignore$/.test(basename(f));
 const edits = []; // { file, to, next, ignore }
@@ -128,7 +130,7 @@ for (const file of mentions()) {
 
   if (!mayEdit(file)) continue;
   let next = renameFolder(text, personal);
-  if (designFiles.has(resolve(file))) next = renameMarkers(next);
+  if (designFiles.has(key(file))) next = renameMarkers(next);
   const lines = next.split("\n");
   lines.forEach((l, i) => {
     if (l.match(NAME)) report.text.push({ file: path, line: i + 1, text: l.trim().slice(0, 160) });
@@ -140,8 +142,8 @@ for (const file of mentions()) {
 
 const inside = walk(source, new Set()).filter((f) => !/\.bak$/.test(f)).map((f) => ({ file: f, text: load(f) })).filter((f) => f.text !== null && renameAll(f.text) !== f.text);
 // A DESIGN.md outside the project folder (personal and standalone setups) is not found by the search above.
-for (const f of designFiles) {
-  if (edits.some((e) => e.file === f) || slash(f).startsWith(`${slash(source)}/`)) continue;
+for (const f of designFiles.values()) {
+  if (edits.some((e) => key(e.file) === key(f)) || isInside(source, f)) continue;
   const text = load(f);
   if (text !== null && renameMarkers(text) !== text) edits.push({ file: f, next: renameMarkers(text) });
 }

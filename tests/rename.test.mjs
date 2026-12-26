@@ -184,6 +184,17 @@ for (const base of [".figma-suite", ".claude/figma-suite"]) {
   expect("a DESIGN.md outside the project is named, not edited", snapshot(original) === was && o.notes.some((n) => /outside this project/.test(n)));
 }
 
+// Windows: the config may spell the drive letter in the other case
+if (process.platform === "win32") {
+  const d = old("drive letter");
+  const other = (d[0] === d[0].toLowerCase() ? d[0].toUpperCase() : d[0].toLowerCase()) + d.slice(1);
+  const cfg = JSON.parse(read(d, ".figma-suite/config.json"));
+  write(JSON.stringify({ ...cfg, projectPath: other.replaceAll("\\", "/") }, null, 2), d, ".figma-suite/config.json");
+  write(read(d, "DESIGN.md") + "\nMappings: `.figma-suite/component-mappings/`\n", d, "DESIGN.md");
+  const r = rename(d, ["--apply"]);
+  expect("another drive letter case: DESIGN.md is changed once and completely", r.code === 0 && !/figma-suite/.test(read(d, "DESIGN.md")) && r.files.filter((f) => /DESIGN\.md$/.test(f.file)).length === 1);
+}
+
 {
   const d = tmp("empty");
   const r = rename(d, ["--apply"]);

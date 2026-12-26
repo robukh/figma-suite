@@ -2,6 +2,12 @@
 
 All notable changes to Hobbin, called `figma-suite` before 3.0.0.
 
+## 3.1.1
+
+### Fixed
+
+- **Renaming an old project on Windows.** When `config.json` spelled the drive letter in another case (`d:` instead of `D:`), DESIGN.md could end up only partly renamed.
+
 ## 3.1.0
 
 Hobbin helps wherever UI is made, with or without Figma.
